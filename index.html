@@ -266,6 +266,25 @@ html,body{background:#bfe4ff}
 .gbar{height:9px;border-radius:6px;background:rgba(160,140,255,.3);overflow:hidden;margin-top:3px}.gbar i{display:block;height:100%;background:linear-gradient(90deg,#4fe08a,#ffd84a)}
 .gtip{margin-top:7px;font-weight:900;font-size:13px;color:#e8590c}#card .gtip{color:#fff3a8}#card .goal{background:rgba(255,255,255,.18);border-radius:16px;padding:8px 12px}
 .goalnew{margin-top:8px;font-weight:900;background:#fff3bf;color:#8a5a00;border-radius:12px;padding:6px 10px}
+#pt{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);width:min(880px,calc(100% - 20px));padding:10px 14px 14px;max-height:62vh;overflow:auto;background:linear-gradient(160deg,#7d8bff 0%,#9b72ff 55%,#d67bff 100%);border:4px solid #fff;border-radius:28px;box-shadow:0 10px 0 rgba(90,60,190,.45),0 18px 40px rgba(70,40,150,.35)}
+#ptTag{font-family:'Lilita One','Huninn','Noto Sans TC',sans-serif;color:#fff;font-size:15px;text-shadow:0 2px 0 rgba(75,47,184,.6)}#ptQ{font-weight:900;font-size:clamp(16px,2.2vw,20px);margin:2px 0 8px}#ptPlay{padding:7px 14px;font-size:15px}
+#ptPal,#ptObj{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}
+.ptc{display:flex;align-items:center;gap:5px;background:#fff;color:var(--ink);border:3px solid #fff;border-radius:999px;padding:5px 11px 5px 6px;font-weight:900;font-size:15px;box-shadow:0 4px 0 #b9a8ff}.ptc i{width:22px;height:22px;border-radius:50%;background:var(--c);border:2px solid #3b2a6b}
+.ptc.on{background:#ffd84a;box-shadow:0 4px 0 #d19a00}
+#ptWrite{display:flex;gap:8px;margin:8px 0}#ptWrite input{flex:1;min-width:0;padding:10px 12px;border-radius:14px;border:3px solid #d9ceff;font-size:22px;font-weight:900;text-transform:uppercase;letter-spacing:2px}#ptWrite .btn{padding:8px 14px;font-size:16px}
+#ptTr{margin-top:10px;background:rgba(255,255,255,.2);border-radius:16px;padding:10px 12px;font-weight:700}#ptTr mark{background:var(--yellow);color:var(--ink);border-radius:4px;padding:0 3px}
+@media (min-width:900px){#pt{left:auto;right:12px;top:64px;bottom:12px;transform:none;width:min(430px,36vw);max-height:none}}
+@media (max-width:899px){#pt{max-height:46vh}}
+#rd{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);width:min(880px,calc(100% - 20px));padding:10px 14px 14px;max-height:62vh;overflow:auto;background:linear-gradient(160deg,#7d8bff 0%,#9b72ff 55%,#d67bff 100%);border:4px solid #fff;border-radius:28px;box-shadow:0 10px 0 rgba(90,60,190,.45),0 18px 40px rgba(70,40,150,.35)}
+#rdTag{font-family:'Lilita One','Huninn','Noto Sans TC',sans-serif;color:#fff;font-size:15px;text-shadow:0 2px 0 rgba(75,47,184,.6)}#rdQ{font-weight:900;font-size:clamp(15px,2vw,18px);margin:2px 0 8px}#rdPlay{padding:7px 14px;font-size:15px}
+#rdForm{background:#fff;color:var(--ink);border-radius:18px;padding:10px 12px;margin:10px 0;box-shadow:0 5px 0 #3a22a8}
+.rdTitle{font-family:'Lilita One','Huninn',sans-serif;font-size:20px;color:#6d4ff2;margin-bottom:4px}
+.rdRow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:5px 0;border-bottom:1px dashed #e5e0ff;font-weight:900}.rdRow span{min-width:150px}
+.rdRow input{flex:1;min-width:120px;padding:8px 10px;border-radius:12px;border:3px solid #d9ceff;font-size:18px;font-weight:900}.rdRow input.ok{border-color:#4fe08a;background:#e9fbef}.rdRow input.no{border-color:#ff8a9d;background:#fff0f3}
+.rdAns{color:#1f9c55}#rdCheck{width:100%}
+#rdTr{margin-top:10px;background:rgba(255,255,255,.2);border-radius:16px;padding:10px 12px;font-weight:700}#rdTr mark{background:var(--yellow);color:var(--ink);border-radius:4px;padding:0 3px}
+@media (min-width:900px){#rd{left:auto;right:12px;top:64px;bottom:12px;transform:none;width:min(430px,36vw);max-height:none}}
+@media (max-width:899px){#rd{max-height:52vh}}
 </style>
 </head>
 <body>
@@ -293,6 +312,8 @@ html,body{background:#bfe4ff}
 </div>
 
 <div id="map" class="hidden"><div class="topbar"><div class="logo" style="font-size:36px">ISLAND <span>MAP</span></div><button class="btn go back" id="mapBack">🏰 回基地</button></div><div class="small">選一座島出發，也可以直接點 3D 的島</div><div class="small" id="mapHint"></div><div id="mapList"></div></div>
+<div id="rd" class="hidden"><div id="rdTag"></div><div id="rdQ"></div><button class="btn" id="rdPlay"></button><div id="rdForm"></div><button class="btn go" id="rdCheck">✔ 檢查表格</button><div id="rdTr" class="hidden"></div></div>
+<div id="pt" class="hidden"><div id="ptTag"></div><div id="ptQ"></div><button class="btn" id="ptPlay"></button><div id="ptPal"></div><div id="ptObj"></div><div id="ptWrite" class="hidden"><input id="ptIn" maxlength="14" autocomplete="off" placeholder="把聽到的字打在這裡"><button class="btn go" id="ptOk">✔ 寫上去</button></div><div id="ptTr" class="hidden"></div></div>
 <div id="pz" class="hidden"><div id="pzTag"></div><div id="pzQ"></div><button class="btn" id="pzPlay"></button><div class="small" style="margin-top:6px">名字：</div><div id="pzNames"></div><div class="small">人：</div><div id="pzPeople"></div><div id="pzTr" class="hidden"></div></div>
 <div id="lq" class="hidden"><div id="lqTag"></div><div id="lqQ"></div><button class="btn" id="lqPlay"></button><div id="lqOpts"></div><div id="lqTr" class="hidden"></div></div>
 <div id="hud" class="hidden"><button id="quit" class="quitb">✖ 離開</button><div id="hearts"></div><div id="wave"></div><div class="combo"><div id="comboFill"></div><div id="comboTxt"></div></div><div id="hudCoin"></div></div>
@@ -665,7 +686,7 @@ function update(dt){
   // 扭蛋動畫
   if (G.eggT > 0) { G.eggT -= dt; egg.position.y = 2.2; egg.rotation.z = Math.sin(G.time*38)*.32*(1.6-G.eggT); spot.intensity = 3+Math.sin(G.time*20)*1.6; if (G.eggT <= 0) { G.eggT = 0; revealEgg(); } }
   updateFx(dt); if (active !== mapS && camera.view && camera.view.enabled) camera.clearViewOffset();
-  if (active === scene) updateCamera(dt); else if (active === mapS) mapUpdate(dt); else if (active === avS) wardUpdate(dt); else if (active === boardS) boardUpdate(dt); else if (active === wordS) villageUpdate(dt); else if (active === teamS) teamUpdate(dt); else if (active === plazaS) plazaUpdate(dt); else portalUpdate(dt);
+  if (active === scene) updateCamera(dt); else if (active === mapS) mapUpdate(dt); else if (active === avS) wardUpdate(dt); else if (active === boardS) boardUpdate(dt); else if (active === wordS) villageUpdate(dt); else if (active === teamS) teamUpdate(dt); else if (active === plazaS) plazaUpdate(dt); else if (active === paintS) paintUpdate(dt); else if (active === radioS) radioUpdate(dt); else portalUpdate(dt);
 }
 const dyingList = [];
 const camPos = new THREE.Vector3(14,10,20), camLook = new THREE.Vector3(0,3,1);
@@ -723,8 +744,8 @@ const ISLANDS = [
   { id:'tower',   icon:'🏰', zh:'塔防要塞', sub:'閱讀 Part 1・2・4', ready:true },
   { id:'portal',  icon:'🌀', zh:'傳送門島', sub:'聽力：聽完選圖', ready:true },
   { id:'plaza',   icon:'👥', zh:'人物廣場', sub:'聽力 Part 1：聽描述連名字', ready:true },
-  { id:'paint',   icon:'🎨', zh:'彩繪工廠', sub:'聽力：塗色寫字', ready:false },
-  { id:'radio',   icon:'📻', zh:'無線電塔', sub:'聽寫・故事填空', ready:false },
+  { id:'paint',   icon:'🎨', zh:'彩繪工廠', sub:'聽力 Part 5：聽指令塗顏色、寫字', ready:true },
+  { id:'radio',   icon:'📻', zh:'無線電塔', sub:'聽力 Part 2：聽電話，填表格', ready:true },
   { id:'cinema',  icon:'🎬', zh:'電影院',   sub:'寫作：看圖寫故事', ready:false },
   { id:'station', icon:'🛰️', zh:'太空站',   sub:'口說 4 個部分', ready:false },
   { id:'volcano', icon:'🌋', zh:'魔王火山', sub:'完整模擬考', ready:false },
@@ -744,8 +765,8 @@ ISLANDS.forEach((isl, i) => {
   const rock = M(cone(4.6,7,7), isl.ready ? 0xc8946e : 0xd8c8b4); rock.rotation.x = Math.PI; rock.position.y = -3.5; g.add(rock);
   const top = M(cyl(4.8,4.6,1.2,9), isl.ready ? 0x5fdc6f : 0xffe2a0); top.position.y = .6; g.add(top);
   isl.trees = []; for (let k = 0; k < 3; k++) { const t = M(cone(.7,1.8,6),[0x2fbf5a,0xff8fc8,0x4fc3ff][k]); t.position.set(Math.cos(k*2.1)*3.2,1.9,Math.sin(k*2.1)*3.2); t.visible = !!isl.ready; g.add(t); isl.trees.push(t); }
-  const ic = canvasSprite(256,256); drawSprite(ic, isl.ready ? isl.icon : '🚧', { size:190 }); ic.scale.set(5.4,5.4,1); ic.position.y = 4.6; g.add(ic);
-  const lb = canvasSprite(512,128); drawSprite(lb, isl.ready ? isl.zh : isl.zh + '・施工中', isl.ready ? { bg:'#6a3dff', stroke:'#2a1470', size:62 } : { bg:'rgba(255,255,255,.95)', color:'#e8590c', size:50 }); lb.scale.set(8,2,1); lb.position.y = 8.4; g.add(lb);
+  const ic = canvasSprite(256,256); drawSprite(ic, isl.ready ? isl.icon : '🔒', { size:190 }); ic.scale.set(5.4,5.4,1); ic.position.y = 4.6; g.add(ic);
+  const lb = canvasSprite(512,128); drawSprite(lb, isl.ready ? isl.zh : isl.zh + '・解鎖任務', isl.ready ? { bg:'#6a3dff', stroke:'#2a1470', size:62 } : { bg:'rgba(255,255,255,.95)', color:'#7a3dff', size:50 }); lb.scale.set(8,2,1); lb.position.y = 8.4; g.add(lb);
   [rock, top, ic, lb].forEach(o => { o.userData.id = isl.id; mapHits.push(o); }); Object.assign(isl, { ic, lb, top, rock });
   mapS.add(g); isl.g = g;
 });
@@ -757,13 +778,13 @@ function mapUpdate(dt){
 }
 function goMap(){
   closeModal(); G.mode = 'map'; G.locked = true; active = mapS; if ('speechSynthesis' in window) speechSynthesis.cancel();
-  ['#home','#hud','#q','#lq','#radar','#wv','#pz'].forEach(s => $(s).classList.add('hidden')); $('#fever').classList.remove('on');
+  ['#home','#hud','#q','#lq','#radar','#wv','#pz','#pt','#rd'].forEach(s => $(s).classList.add('hidden')); $('#fever').classList.remove('on');
   const news = checkUnlocks(); refreshMapMarks();
   $('#mapList').innerHTML = ISLANDS.map(i => { const open = isOpen(i);
-    return `<button class="isl ${open ? '' : 'soon'}" data-id="${i.id}"><span>${open ? i.icon : i.ready ? '🔒' : '🚧'}</span><div><b>${i.zh}</b><small>${open ? i.sub : (i.ready ? '🔒 完成任務就能解鎖' : questDone(i.id) ? '✅ 任務完成！蓋好就能進去' : '🚧 施工中・可以先做任務') + '・' + i.sub}</small>${open ? '' : `<div class="qmini">${questRows(i.id).map(([c, n, t]) => `${c >= n ? '✅' : '⬜'} ${t}（${Math.min(c, n)}/${n}）`).join('<br>')}</div>`}</div></button>`; }).join('');
+    return `<button class="isl ${open ? '' : 'soon'}" data-id="${i.id}"><span>${open ? i.icon : '🔒'}</span><div><b>${i.zh}</b><small>${open ? i.sub : (questDone(i.id) ? '✅ 任務完成！新島即將開放' : '🔒 完成下面的任務就能解鎖') + '・' + i.sub}</small>${open ? '' : `<div class="qmini">${questRows(i.id).map(([c, n, t]) => `${c >= n ? '✅' : '⬜'} ${t}（${Math.min(c, n)}/${n}）`).join('<br>')}</div>`}</div></button>`; }).join('');
   const nxt = ISLANDS.find(i => !questDone(i.id));
   $('#mapHint').innerHTML = nxt ? `💡 下一個解鎖任務：<b>${nxt.zh}</b>（${questRows(nxt.id).filter(([c, n]) => c >= n).length}/${questRows(nxt.id).length} 項完成）。中途離開的回合不算喔！` : '🎉 所有解鎖任務都完成了！';
-  if (news.length) after(.3, () => { SFX.win(); bigCelebrate(); openModal(`<div class="big">🔓</div><div class="title">新島嶼解鎖！</div>${news.map(i => `<div class="qbox" style="text-align:center"><span style="font-size:34px">${i.icon}</span><br><b style="font-size:20px">${i.zh}</b><div class="small">${i.ready ? '現在就可以去玩了！' : '任務完成！這座島還在施工，蓋好就能直接進去'}</div></div>`).join('')}<div class="row"><button class="btn go" id="unOk">太棒了！</button></div>`); $('#unOk').onclick = closeModal; });
+  if (news.length) after(.3, () => { SFX.win(); bigCelebrate(); openModal(`<div class="big">🔓</div><div class="title">新島嶼解鎖！</div>${news.map(i => `<div class="qbox" style="text-align:center"><span style="font-size:34px">${i.icon}</span><br><b style="font-size:20px">${i.zh}</b><div class="small">${i.ready ? '現在就可以去玩了！' : '任務完成！新島即將開放，敬請期待！'}</div></div>`).join('')}<div class="row"><button class="btn go" id="unOk">太棒了！</button></div>`); $('#unOk').onclick = closeModal; });
   document.querySelectorAll('.isl').forEach(b => b.onclick = () => enterIsland(b.dataset.id));
   $('#map').classList.remove('hidden');
 }
@@ -771,7 +792,7 @@ function enterIsland(id){
   const isl = ISLANDS.find(i => i.id === id); SFX.click();
   if (!isOpen(isl)) return showQuest(isl);
   $('#map').classList.add('hidden');
-  if (id === 'tower') startBattle(); else if (id === 'portal') startPortal(); else if (id === 'village') openVillage(); else if (id === 'factory') { openVillage(); startVillage('', 'build'); } else if (id === 'plaza') startPlaza();
+  if (id === 'tower') startBattle(); else if (id === 'portal') startPortal(); else if (id === 'village') openVillage(); else if (id === 'factory') { openVillage(); startVillage('', 'build'); } else if (id === 'plaza') startPlaza(); else if (id === 'paint') startPaint(); else if (id === 'radio') startRadio();
 }
 canvas.addEventListener('pointerdown', e => {
   if (active !== mapS && active !== porS) return;
@@ -947,7 +968,7 @@ function setSession(s){ SESSION = s; try { s ? localStorage.setItem(SESS_KEY, JS
 
 /* ---------- 登入畫面 ---------- */
 let regMode = false, needCode = false;
-function hideAll(){ ['#home','#map','#hud','#q','#lq','#pz','#radar','#ward','#auth','#board','#wv','#wvUnits','#team'].forEach(s => $(s).classList.add('hidden')); $('#fever').classList.remove('on'); closeModal(); }
+function hideAll(){ ['#home','#map','#hud','#q','#lq','#pz','#pt','#rd','#radar','#ward','#auth','#board','#wv','#wvUnits','#team'].forEach(s => $(s).classList.add('hidden')); $('#fever').classList.remove('on'); closeModal(); }
 function showAuth(){
   hideAll(); G.mode = 'auth'; G.locked = true; active = scene; $('#auth').classList.remove('hidden'); setRegMode(false);
   $('#aGuest').classList.toggle('hidden', !!API_URL);
@@ -1610,9 +1631,9 @@ setInterval(() => { if (!SESSION || SESSION.guest || !API_URL || document.visibi
   if (G.mode === 'team') teamCall('get'); else if ((G.mode === 'home' || G.mode === 'map') && (TM.poll = (TM.poll + 1) % 3) === 0) teamCall('get'); }, 10000);
 
 /* ================= 中途離開（扣回這一輪的金幣，不算解鎖進度）================= */
-function roundEarned(md){ return md === 'battle' ? G.earned : md === 'portal' ? PL.earned : md === 'village' ? WV.earned : md === 'plaza' ? PZ.earned : 0; }
+function roundEarned(md){ return md === 'battle' ? G.earned : md === 'portal' ? PL.earned : md === 'village' ? WV.earned : md === 'plaza' ? PZ.earned : md === 'paint' ? PT.earned : md === 'radio' ? RD.earned : 0; }
 function quitRound(){
-  const md = G.mode; if (!['battle','portal','village','plaza'].includes(md) || !$('#modal').classList.contains('hidden')) return;
+  const md = G.mode; if (!['battle','portal','village','plaza','paint','radio'].includes(md) || !$('#modal').classList.contains('hidden')) return;
   const answered = (G.roundAns || 0) > 0, earned = answered ? roundEarned(md) || 0 : 0, left = Math.max(0, D.coins - earned), fine = answered ? Math.min(left, Math.max(20, Math.min(100, Math.round(left * .1)))) : 0, lk = G.locked;
   G.locked = true; if ('speechSynthesis' in window) speechSynthesis.cancel(); SFX.click();
   openModal(`<div class="big">🏳️</div><div class="title">要中途離開嗎？</div>
@@ -1621,7 +1642,7 @@ function quitRound(){
   $('#qStay').onclick = () => { closeModal(); if (G.mode === md) G.locked = lk; };
   $('#qLeave').onclick = () => {
     closeModal(); const cut = Math.min(D.coins, earned + fine); if (cut > 0) D.coins -= cut; G.combo = 0;
-    if (md === 'battle') { G.mons.forEach(m => scene.remove(m.g)); G.mons = []; G.earned = 0; } else if (md === 'portal') PL.earned = 0; else if (md === 'village') WV.earned = 0; else PZ.earned = 0;
+    if (md === 'battle') { G.mons.forEach(m => scene.remove(m.g)); G.mons = []; G.earned = 0; } else if (md === 'portal') PL.earned = 0; else if (md === 'village') WV.earned = 0; else if (md === 'plaza') PZ.earned = 0; else if (md === 'paint') PT.earned = 0; else RD.earned = 0;
     G.mode = 'quit'; save(); toast(cut ? `🏳️ 已離開，扣了 🪙 ${cut}` : '🏳️ 已離開（還沒作答，不扣金幣）', 2600); goMap();
   };
 }
@@ -1655,21 +1676,21 @@ function goalHtml(home){
   let h = met.length ? `<div class="goalnew">🔓 ${met.map(i => i.icon + ' ' + i.zh).join('、')} 的任務完成了！${home ? '去地圖看看！' : '回地圖看看！'}</div>` : '';
   if (!g) return h + '<div class="goal"><b>🎉 所有解鎖任務都完成了！</b></div>';
   const rows = questRows(g.id), need = rows.find(([c, n]) => c < n);
-  return h + `<div class="goal"><b>🎯 下一個目標：解鎖 ${g.icon} ${g.zh}</b>${g.ready ? '' : '<div class="small">（這座島還在施工，先把任務完成，蓋好就能直接進去）</div>'}
+  return h + `<div class="goal"><b>🎯 下一個目標：解鎖 ${g.icon} ${g.zh}</b>
     ${rows.map(([c, n, t]) => `<div class="grow ${c >= n ? 'ok' : ''}"><span>${c >= n ? '✅' : '⬜'} ${t}</span><b>${Math.min(c, n)}/${n}</b></div><div class="gbar"><i style="width:${Math.round(Math.min(1, n ? c / n : 1) * 100)}%"></i></div>`).join('')}
     ${need ? `<div class="gtip">👉 還差：${need[2]}（再 ${need[1] - need[0]}）${home ? '・點這裡看地圖' : ''}</div>` : ''}</div>`;
 }
 function showQuest(isl){
   const done = questDone(isl.id);
-  openModal(`<div class="big">${isl.ready ? '🔒' : '🚧'}</div><div class="title">${isl.zh}</div><div class="small">${esc(isl.sub)}</div>
+  openModal(`<div class="big">🔒</div><div class="title">${isl.zh}</div><div class="small">${esc(isl.sub)}</div>
     <div class="qbox"><b>🔓 解鎖任務</b>${questHtml(isl.id)}</div>
-    <div class="small" style="font-size:14px">${done ? (isl.ready ? '' : '✅ 任務完成了！這座島還在施工，蓋好就能直接進去。') : isl.ready ? '完成上面的任務就能進去！中途離開的回合不算喔。' : '這座島還在施工，可以先把任務完成，蓋好就能馬上進去！'}</div>
+    <div class="small" style="font-size:14px">${done ? (isl.ready ? '' : '✅ 任務完成了！新島即將開放，敬請期待！') : '完成上面的任務就能解鎖這座島！中途離開的回合不算喔。'}</div>
     <div class="row"><button class="btn go" id="qkOk">知道了</button></div>`);
   $('#qkOk').onclick = closeModal;
 }
 
 /* ================= 劍橋盾牌預估（依最近的作答，非官方）================= */
-const SKILL_OF = { '傳送門':'L', '人物廣場':'L', '彩繪工廠':'L' };
+const SKILL_OF = { '傳送門':'L', '人物廣場':'L', '彩繪工廠':'L', '無線電塔':'L' };
 const SHIELD_CUT = [.42, .58, .72, .85];
 function shieldOf(k){
   const s = (D.sk || {})[k] || ''; if (s.length < 20) return { n:0, need:20 - s.length };
@@ -1804,18 +1825,241 @@ canvas.addEventListener('pointerdown', e => {
 
 /* 地圖：依任務狀態更新 3D 名牌 */
 function refreshMapMarks(){
-  ISLANDS.forEach(isl => { if (!isl.ic) return; const open = isOpen(isl), lock = isl.ready && !open;
-    drawSprite(isl.ic, open ? isl.icon : lock ? '🔒' : '🚧', { size:190 });
-    drawSprite(isl.lb, open ? isl.zh : isl.zh + (lock ? '・解鎖任務' : '・施工中'), open ? { bg:'#6a3dff', stroke:'#2a1470', size:62 } : { bg:'rgba(255,255,255,.95)', color: lock ? '#7a3dff' : '#e8590c', size:50 });
+  ISLANDS.forEach(isl => { if (!isl.ic) return; const open = isOpen(isl), lock = !open;
+    drawSprite(isl.ic, open ? isl.icon : '🔒', { size:190 });
+    drawSprite(isl.lb, open ? isl.zh : isl.zh + '・解鎖任務', open ? { bg:'#6a3dff', stroke:'#2a1470', size:62 } : { bg:'rgba(255,255,255,.95)', color: lock ? '#7a3dff' : '#e8590c', size:50 });
     isl.top.material.color.setHex(open ? 0x5fdc6f : lock ? 0xd8ccff : 0xffe2a0); isl.rock.material.color.setHex(open ? 0xc8946e : 0xd8c8b4); isl.trees.forEach(t => { t.visible = open; }); });
 }
 
+/* ================= 🎨 彩繪工廠（聽力 Part 5：聽指令塗顏色、寫字）================= */
+const paintS = new THREE.Scene(); paintS.fog = new THREE.Fog(0xe2f7ff, 45, 110); skyDome(paintS, 0x5cbcff, 0xe8f8ff, 0xc8f0ff);
+paintS.add(new THREE.HemisphereLight(0xffffff, 0xd8c0ff, .65)); { const l = new THREE.DirectionalLight(0xfff4dd, .8); l.position.set(8,20,12); paintS.add(l); }
+const PT_SIGN = (() => { const c = document.createElement('canvas'); c.width = 256; c.height = 96; const t = new THREE.CanvasTexture(c); return { c, t }; })();
+function ptDrawSign(text, col){ const x = PT_SIGN.c.getContext('2d'); x.fillStyle = '#fffdf5'; x.fillRect(0,0,256,96); x.strokeStyle = '#3b2a6b'; x.lineWidth = 8; x.strokeRect(4,4,248,88);
+  if (text) { x.fillStyle = col || '#2a1f5c'; x.font = '900 52px "Lilita One","Noto Sans TC",sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(text, 128, 52); } PT_SIGN.t.needsUpdate = true; }
+{ const gr = M(cyl(30,28,2,48), 0x7fe08a); gr.position.y = -1; paintS.add(gr);
+  // 樹、長椅、房子（有招牌）、池塘：這些是「位置」的參考，本身不用塗色
+  const tree = new THREE.Group(); tree.add(at(M(cyl(.5,.7,3.2,12),0xa86e4a),0,1.6,0)); tree.add(at(M(ball(2.2),0x5fd36f),0,4.2,0)); tree.position.set(-8,0,-3); paintS.add(tree);
+  const bench = new THREE.Group(); bench.add(at(M(box(3.8,.3,1.3),0xffb36b),0,2,0)); [-1.6,1.6].forEach(dx => bench.add(at(M(box(.3,2,1.1),0x8a5a3b),dx,1,0))); bench.position.set(-2.5,0,2); paintS.add(bench);
+  const house = new THREE.Group(); house.add(at(M(box(5,3.6,4),0xffe0b8),0,1.8,0)); house.add(at(M(cone(3.9,2.4,4),0xff8fa8),0,4.8,0)).rotation.y = Math.PI/4; house.add(at(M(box(1.2,1.9,.2),0x8a5a3b),0,.95,2.05));
+  const sign = new THREE.Mesh(new THREE.PlaneGeometry(2.8,1.05), new THREE.MeshBasicMaterial({ map:PT_SIGN.t })); sign.position.set(0,2.6,2.08); house.add(sign); house.position.set(6,0,-5); paintS.add(house);
+  const pond = M(cyl(2.6,2.6,.15,32),0x6fd0ff,{ ol:false }); pond.position.set(5,.08,3.2); paintS.add(pond); ptDrawSign('', null); }
+// 位置：[英文說法, x, y, z]
+const PT_SLOTS = { tree:['under the tree',-7.2,0,-1.2], intree:['in the tree',-6.3,4.6,-1.4], onbench:['on the bench',-2.5,2.15,2], underbench:['under the bench',-2.5,0,2], house:['next to the house',2.4,0,-3.2], roof:['on the roof',6,6.3,-4.4], pond:['next to the pond',8.4,0,3.2] };
+const PT_TYPES = {
+  ball:     ['ball', ['tree','onbench','underbench','house','pond','roof']],
+  kite:     ['kite', ['intree','roof','house']],
+  cat:      ['cat', ['tree','onbench','roof','house','pond']],
+  bird:     ['bird', ['intree','roof','onbench','pond']],
+  box:      ['box', ['tree','onbench','house','pond']],
+  hat:      ['hat', ['onbench','underbench','tree','pond']],
+  umbrella: ['umbrella', ['house','pond','tree']],
+};
+const PT_COLORS = { red:0xff4b4b, blue:0x2d7dff, green:0x3cc85a, yellow:0xffd23f, pink:0xff8fcf, purple:0x9a5cff, orange:0xff8a2a, brown:0x9a5a2e, gray:0x8f96a8, black:0x2a2a33 };
+const PT_COLOR_ZH = { red:'紅色', blue:'藍色', green:'綠色', yellow:'黃色', pink:'粉紅色', purple:'紫色', orange:'橘色', brown:'咖啡色', gray:'灰色', black:'黑色' };
+const PT_WORDS = ['SHOP','CAFE','HOTEL','PARK','BANK','MUSEUM','LIBRARY','BAKERY','FARM','STATION'];
+function ptModel(type){
+  const g = new THREE.Group(), parts = [], W = 0xffffff, p = (m, x, y, z) => { g.add(at(m, x, y, z)); parts.push(m); return m; };
+  if (type === 'ball') p(M(ball(.55), W), 0, .55, 0);
+  if (type === 'kite') { const k = p(M(box(1.2,1.2,.12), W), 0, .9, 0); k.rotation.z = Math.PI/4; g.add(at(M(cyl(.03,.03,1.2,6),0x3b2a6b,{ ol:false }),.1,-.2,0)); }
+  if (type === 'cat') { p(M(ball(.5), W), 0, .5, 0); p(M(ball(.4), W), 0, 1.15, .1); [-1,1].forEach(d => { const e = p(M(cone(.14,.32,8), W), d*.22, 1.5, .1); e.rotation.z = -d*.3; }); [-.13,.13].forEach(x => g.add(at(M(ball(.06),0x1b1430,{ ol:false }),x,1.2,.46))); }
+  if (type === 'bird') { p(M(ball(.42), W), 0, .45, 0); p(M(ball(.28), W), 0, .85, .2); g.add(at(M(cone(.08,.24,8),0xffb02e),0,.85,.5)).rotation.x = Math.PI/2; [-1,1].forEach(d => { const w = p(M(box(.1,.4,.5), W), d*.42, .5, 0); w.rotation.z = d*.4; }); }
+  if (type === 'box') p(M(box(1,1,1), W), 0, .5, 0);
+  if (type === 'hat') { p(M(cyl(.75,.75,.1,24), W), 0, .05, 0); p(M(cyl(.42,.46,.7,20), W), 0, .45, 0); }
+  if (type === 'umbrella') { p(M(new THREE.SphereGeometry(1.1,24,12,0,Math.PI*2,0,Math.PI/2), W), 0, 1.9, 0); g.add(at(M(cyl(.05,.05,1.9,8),0x3b2a6b,{ ol:false }),0,.95,0)); }
+  return { g, parts };
+}
+function ptMakeRound(){
+  for (let tries = 0; tries < 200; tries++) {
+    const types = shuffle(Object.keys(PT_TYPES)).slice(0, 3), used = new Set(), objs = [];
+    let ok = true;
+    types.forEach(t => { const free = shuffle(PT_TYPES[t][1].filter(s => !used.has(s))); if (free.length < 2) { ok = false; return; } free.slice(0, 2).forEach(s => { used.add(s); objs.push({ type:t, slot:s }); }); });
+    if (!ok) continue;
+    const order = shuffle(objs.map((o, i) => i)).slice(0, 4), colors = shuffle(Object.keys(PT_COLORS)).slice(0, 4);
+    const items = order.map((oi, k) => { const o = objs[oi], c = colors[k], ph = `${PT_TYPES[o.type][0]} ${PT_SLOTS[o.slot][0]}`;
+      const T = [
+        [['M', `Can you see the ${ph}?`], ['F', 'Yes, I can.'], ['M', `Color it ${c}, please.`]],
+        [['F', `Now look at the ${ph}.`], ['M', 'What color should I make it?'], ['F', `Make it ${c}.`]],
+        [['M', `There's ${/^[aeiou]/.test(ph) ? 'an' : 'a'} ${ph}. Can you see it?`], ['F', 'Yes.'], ['M', `Good. Color that one ${c}.`]],
+      ][Math.floor(Math.random() * 3)];
+      return { kind:'color', oi, c, ph, s:T }; });
+    const w = shuffle(PT_WORDS)[0];
+    items.splice(1 + Math.floor(Math.random() * 3), 0, { kind:'write', w, s:[['F', 'Can you see the sign on the house?'], ['M', 'Yes. What should I write on it?'], ['F', `Please write the word ${w.toLowerCase()}.`], ['M', 'How do you spell that?'], ['F', w.split('').join(', ') + '.']] });
+    return { objs, items };
+  }
+}
+const PT = { g:new THREE.Group(), objs:[], items:[], i:-1, sel:{ c:null, o:null }, correct:0, earned:0, plays:0, run:0 };
+paintS.add(PT.g);
+PT.ring = M(new THREE.TorusGeometry(1.1,.12,10,40), 0xffd84a, { ol:false, emissive:0xffd84a, emissiveIntensity:.8 }); PT.ring.rotation.x = Math.PI/2; PT.ring.visible = false; paintS.add(PT.ring);
+function startPaint(){
+  G.roundAns = 0; SFX.click(); hideAll(); active = paintS; G.mode = 'paint'; G.combo = 0; G.locked = true; PT.correct = 0; PT.earned = 0; PT.i = -1;
+  const R = ptMakeRound(); PT.objs = R.objs; PT.items = R.items; PT.g.clear(); ptDrawSign('', null);
+  PT.objs.forEach((o, k) => { const md = ptModel(o.type), [, x, y, z] = PT_SLOTS[o.slot]; md.g.position.set(x, y, z); md.g.scale.setScalar(1.4); md.g.traverse(m => { m.userData.pt = k; }); PT.g.add(md.g); o.md = md;
+    const tag = canvasSprite(128,128); drawSprite(tag, String(k + 1), { bg:'#6a3dff', stroke:'#2a1470', size:80 }); tag.scale.set(1.3,1.3,1); tag.position.set(x, y + (o.type === 'umbrella' ? 4.6 : 3.1), z); PT.g.add(tag); });
+  $('#hud').classList.remove('hidden'); $('#pt').classList.remove('hidden'); $('#pt').style.visibility = 'hidden'; paintHud(); showBanner('LISTENING PART 5');
+  const run = PT.run = PT.run + 1; after(1.4, () => { if (PT.run === run) nextPaint(); });
+}
+function paintHud(){ $('#hearts').textContent = '🎨'; $('#wave').textContent = `Q ${Math.min(PT.i + 1, PT.items.length) || 1}/${PT.items.length}`; $('#hudCoin').textContent = '🪙 ' + PT.earned;
+  $('#comboFill').style.width = Math.min(100, G.combo/5*100) + '%'; $('#comboTxt').textContent = G.combo ? 'COMBO ' + G.combo : ''; }
+function nextPaint(){
+  if (G.mode !== 'paint') return; PT.i++; if (PT.i >= PT.items.length) return endPaint();
+  PT.it = PT.items[PT.i]; PT.sel = { c:null, o:null }; PT.plays = 0; PT.ring.visible = false; const wr = PT.it.kind === 'write';
+  $('#pt').style.visibility = ''; $('#ptTag').textContent = 'Listening Part 5 · Listen and color and write';
+  $('#ptQ').innerHTML = wr ? '聽對話，把聽到的字<b>寫在房子的招牌上</b>' : '聽對話：先選<b>顏色</b>，再點要塗的<b>東西</b>（3D 的東西或號碼）';
+  $('#ptPal').innerHTML = wr ? '' : Object.keys(PT_COLORS).map(c => `<button class="ptc" data-c="${c}" style="--c:#${PT_COLORS[c].toString(16).padStart(6,'0')}"><i></i>${c}</button>`).join('');
+  $('#ptObj').innerHTML = wr ? '' : PT.objs.map((o, k) => `<button class="pzp" data-k="${k}">${k + 1}</button>`).join('');
+  $('#ptWrite').classList.toggle('hidden', !wr); $('#ptIn').value = '';
+  document.querySelectorAll('.ptc').forEach(b => b.onclick = () => ptPickColor(b.dataset.c));
+  document.querySelectorAll('#ptObj .pzp').forEach(b => b.onclick = () => ptPickObj(+b.dataset.k));
+  $('#ptTr').classList.add('hidden'); G.locked = false; G.away = false; G.awayAt = 0; paintHud(); ptPlayBtn();
+  const run = PT.run, ii = PT.i; after(.5, () => { if (PT.run === run && PT.i === ii) playPaint(); });
+}
+function playPaint(){ if (G.mode !== 'paint' || G.locked || PT.plays >= 2) return; PT.plays++; ptPlayBtn(); speakSeq(PT.it.s); }
+function ptPlayBtn(){ const b = $('#ptPlay'); b.disabled = PT.plays >= 2; b.textContent = PT.plays >= 2 ? '🔊 已經聽 2 次了（和考試一樣）' : `🔊 再聽一次（還可以 ${2 - PT.plays} 次）`; }
+function ptMark(){ document.querySelectorAll('.ptc').forEach(b => b.classList.toggle('on', b.dataset.c === PT.sel.c)); document.querySelectorAll('#ptObj .pzp').forEach(b => b.classList.toggle('on', +b.dataset.k === PT.sel.o)); }
+function ptPickColor(c){ if (G.locked || G.mode !== 'paint' || PT.it.kind !== 'color') return; SFX.click(); PT.sel.c = c; ptMark(); ptTry(); }
+function ptPickObj(k){ if (G.locked || G.mode !== 'paint' || PT.it.kind !== 'color') return; SFX.click(); PT.sel.o = k; const g = PT.objs[k].md.g; PT.ring.position.set(g.position.x, g.position.y + .08, g.position.z); PT.ring.visible = true; ptMark(); ptTry(); }
+function ptPaintObj(k, c){ PT.objs[k].md.parts.forEach(m => m.material.color.setHex(PT_COLORS[c])); }
+function ptTry(){
+  const it = PT.it; if (it.kind === 'color' && (PT.sel.c == null || PT.sel.o == null)) return;
+  let ok, said;
+  if (it.kind === 'color') { ok = PT.sel.c === it.c && PT.sel.o === it.oi; said = PT.sel.c + '→' + (PT.sel.o + 1); }
+  else { const v = $('#ptIn').value.trim().toUpperCase().replace(/\s+/g, ''); if (!v) return toast('先把聽到的字打上去喔！'); ok = v === it.w; said = v; }
+  G.locked = true; if ('speechSynthesis' in window) speechSynthesis.cancel();
+  const cheat = ok && G.away; logQ('彩繪工廠', it.kind === 'color' ? it.ph + '·' + it.c : 'write·' + it.w, ok && !cheat, (cheat ? '⚠離開 ' : '') + said);
+  if (it.kind === 'color') ptPaintObj(it.oi, it.c); else ptDrawSign(it.w, ok && !cheat ? '#1f9c55' : '#d6336c');
+  const g = it.kind === 'color' ? PT.objs[it.oi].md.g : null, pos = g ? g.position.clone().add(new THREE.Vector3(0, 1.5, 0)) : new THREE.Vector3(6, 3, -3);
+  if (cheat) { G.combo = 0; paintHud(); return ptTranscript('🤔 作答時離開了畫面，這題不算，也沒有金幣。'); }
+  if (ok) { G.combo++; PT.correct++; const gain = coinGain(); D.coins += gain; PT.earned += gain; save(); burst(pos, 30, [PT_COLORS[it.c] || 0x22b35e, 0xffffff, 0xffd23f]); SFX.coin(G.combo); floatText(pos.clone().add(new THREE.Vector3(0,1.5,0)), '+' + gain + ' 🪙', 'coin'); paintHud(); ptTranscript('🎉 答對了！'); }
+  else { G.combo = 0; SFX.hurt(); paintHud(); ptTranscript('💥 不對喔！'); }
+}
+function ptTranscript(head){
+  const it = PT.it, key = it.kind === 'color' ? `<b>${it.ph}</b> 要塗 <b>${it.c}（${PT_COLOR_ZH[it.c]}）</b>，是 ${it.oi + 1} 號` : `招牌要寫 <b>${it.w}</b>`;
+  const hi = t => esc(t).replace(it.ph || '¤', `<mark>${it.ph}</mark>`).replace(new RegExp('\\b(' + (it.c || it.w.toLowerCase()) + ')\\b', 'i'), '<mark>$1</mark>');
+  $('#ptTr').innerHTML = `<b>${esc(head)}</b> 正確答案：${key}<div class="tr">${it.s.map(l => `<div>${l[0] === 'M' ? '👨' : '👩'} ${hi(l[1])}</div>`).join('')}</div>
+    <div class="row" style="justify-content:flex-end;margin-top:8px"><button class="btn" id="ptSay" style="padding:7px 12px;font-size:15px">🔊 再聽對話</button><button class="btn go" id="ptNext" style="padding:7px 14px;font-size:15px">${PT.i + 1 < PT.items.length ? '下一題 ▶' : '看結果 ▶'}</button></div>`;
+  $('#ptTr').classList.remove('hidden'); $('#ptSay').onclick = () => speakSeq(it.s); $('#ptNext').onclick = () => { if ('speechSynthesis' in window) speechSynthesis.cancel(); nextPaint(); };
+}
+function endPaint(){
+  G.mode = 'result'; G.locked = true; const bonus = PT.correct >= 4 ? 30 : 0; D.coins += bonus; PT.earned += bonus; roundDone('paint', PT.correct);
+  $('#pt').classList.add('hidden'); $('#hud').classList.add('hidden'); $('#fever').classList.remove('on'); PT.ring.visible = false; SFX.win();
+  openModal(`<div class="big">🎨</div><div class="title en">COLOR CLEAR!</div><p style="font-weight:900;font-size:19px">答對 ${PT.correct} / ${PT.items.length} 題・🪙 +${PT.earned}</p>
+    <div class="small">${bonus ? '答對 4 題以上，額外獎勵 🪙 30！' : '答對 4 題以上會有額外獎勵喔'}</div>${goalHtml()}<div class="row"><button class="btn go" id="ptAgain">再玩一次</button><button class="btn" id="ptMap">回地圖</button></div>`);
+  $('#ptAgain').onclick = () => { closeModal(); startPaint(); }; $('#ptMap').onclick = goMap;
+}
+function paintUpdate(dt){
+  const side = innerWidth >= 900, port = innerWidth < innerHeight, cx = side ? 4 : 0;
+  camera.position.set(cx, port ? 12 : 8.5, port ? 26 : 16.5); camera.lookAt(cx, port ? 2 : 2.4, -1.5);
+  PT.objs.forEach((o, k) => { if (o.md) o.md.g.rotation.y = Math.sin(G.time + k) * .15; });
+  if (PT.ring.visible) PT.ring.rotation.z += dt * 2;
+}
+canvas.addEventListener('pointerdown', e => {
+  if (active !== paintS || G.mode !== 'paint') return;
+  const ray = new THREE.Raycaster(); ray.setFromCamera(new THREE.Vector2(e.clientX/innerWidth*2-1, -(e.clientY/innerHeight)*2+1), camera);
+  const h = ray.intersectObjects(PT.objs.map(o => o.md && o.md.g).filter(Boolean), true)[0]; if (h && h.object.userData.pt != null) ptPickObj(h.object.userData.pt);
+});
+
+/* ================= 📻 無線電塔（聽力 Part 2：聽對話，填表格）================= */
+const radioS = new THREE.Scene(); radioS.fog = new THREE.Fog(0xe2f7ff, 45, 110); skyDome(radioS, 0x4fa8ff, 0xd8f3ff, 0xbfe8ff);
+radioS.add(new THREE.HemisphereLight(0xffffff, 0xd8c0ff, .65)); { const l = new THREE.DirectionalLight(0xfff4dd, .8); l.position.set(8,20,12); radioS.add(l); }
+const RD = { waves:[], light:null, correct:0, earned:0, plays:0, run:0, forms:[], fi:-1 };
+{ const gr = M(cyl(30,28,2,48), 0x7fe08a); gr.position.y = -1; radioS.add(gr);
+  const tw = new THREE.Group(); tw.add(at(M(cyl(1.6,2.2,1.2,16),0xb8a0ff),0,.6,0)); tw.add(at(M(cyl(.45,.7,9,12),0xff8fb8),0,5.6,0)); [3,6].forEach(y => tw.add(at(M(cyl(1.1,1.1,.3,16),0xffffff),0,y,0)));
+  tw.add(at(M(cyl(.08,.08,2.4,8),0x3b2a6b,{ ol:false }),0,11.2,0)); RD.light = M(ball(.45),0xff4b4b,{ emissive:0xff2020, emissiveIntensity:1 }); RD.light.position.set(0,12.6,0); tw.add(RD.light); tw.position.set(-6,0,-4); radioS.add(tw);
+  const hut = new THREE.Group(); hut.add(at(M(box(5,3.2,4),0xfff0d0),0,1.6,0)); hut.add(at(M(cone(3.8,2.2,4),0x6fb8ff),0,4.3,0)).rotation.y = Math.PI/4; hut.add(at(M(box(1.1,1.8,.2),0x8a5a3b),-.9,.9,2.05)); hut.add(at(M(box(1.4,1,.2),0x9fe6ff),1.1,1.9,2.05)); hut.position.set(3,0,-5); radioS.add(hut);
+  for (let i = 0; i < 4; i++) { const w = M(new THREE.TorusGeometry(1, .07, 8, 40), 0x7fd8ff, { ol:false, emissive:0x7fd8ff, emissiveIntensity:.6, transparent:true, opacity:.8 }); w.rotation.x = Math.PI/2; w.position.set(-6, 12.6, -4); w.userData.t = i * .5; radioS.add(w); RD.waves.push(w); } }
+const RD_NUMW = ['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty'];
+const RD_SURN = ['Brown','Green','White','Hill','Black','Wood','Lane','Rose','Field','Stone','Grant','Wells','Clark','Moore','Price'];
+const RD_FIRST = { g:['Anna','Emma','Lucy','Sally','Grace','Katy','Holly','Daisy'], b:['Tom','Jack','Sam','Ben','Fred','Nick','Harry','Paul'] };
+const RD_DAYS = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const RD_TOPICS = [
+  ['Swimming Club', ['towel','swimsuit','bottle','hat']], ['Art Club', ['pencil','glue','bottle','umbrella']], ['Summer Camp', ['tent','jacket','blanket','map']],
+  ['Music Lessons', ['guitar','drum','ticket','sandwich']], ['Football Club', ['ball','helmet','jacket','bottle']], ['Science Club', ['camera','dictionary','pencil','backpack']],
+];
+function rdMakeForm(){
+  const [topic, items] = RD_TOPICS[Math.floor(Math.random()*RD_TOPICS.length)], sx = Math.random() < .5 ? 'g' : 'b', first = shuffle(RD_FIRST[sx])[0], sur = shuffle(RD_SURN)[0];
+  const age = 8 + Math.floor(Math.random()*5), sib = shuffle([6,7,13,14,15].filter(n => n !== age))[0];
+  const [day, notDay] = shuffle(RD_DAYS).slice(0, 2), [item, notItem] = shuffle(items).slice(0, 2);
+  const many = Math.random() < .5, n4 = many ? 3 + Math.floor(Math.random()*10) : 10 + Math.floor(Math.random()*11), n4x = shuffle([3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20].filter(n => n !== n4))[0];
+  const fields = [
+    { lab:'Family name', ans:sur, ok:[sur.toLowerCase()], s:[['F', "What's your family name?"], ['M', `It's ${sur}.`], ['F', 'How do you spell that?'], ['M', sur.toUpperCase().split('').join(', ') + '.']] },
+    { lab:'Age', ans:String(age), ok:[String(age), RD_NUMW[age]], s:[['F', 'And how old are you?'], ['M', `My brother is ${RD_NUMW[sib]}, but I'm ${RD_NUMW[age]}.`]] },
+    { lab:'Day', ans:day, ok:[day.toLowerCase()], s:[['F', `Can you come on ${notDay}?`], ['M', `No, sorry. ${day} is better for me.`], ['F', `OK, ${day} then.`]] },
+    many ? { lab:'How many friends', ans:String(n4), ok:[String(n4), RD_NUMW[n4]], s:[['F', 'Are your friends coming too?'], ['M', `Yes. Not ${RD_NUMW[n4x]}, only ${RD_NUMW[n4]}.`]] }
+         : { lab:'Room number', ans:String(n4), ok:[String(n4), RD_NUMW[n4]], s:[['F', `We meet in room ${RD_NUMW[n4]}.`], ['M', `Room ${RD_NUMW[n4]}? Not room ${RD_NUMW[n4x]}?`], ['F', `That's right, room ${RD_NUMW[n4]}.`]] },
+    { lab:'Bring', ans:item, ok:[item, 'a ' + item, 'an ' + item], s:[['M', 'What do I need to bring?'], ['F', `Please bring ${/^[aeiou]/.test(item) ? 'an' : 'a'} ${item}. You don't need ${/^[aeiou]/.test(notItem) ? 'an' : 'a'} ${notItem}.`]] },
+  ];
+  const s = [['F', `Hello, this is the ${topic}. Can I help you?`], ['M', `Hi! My name is ${first}. I want to join, please.`], ['F', `Great! I need to write some things down.`]];
+  fields.forEach(f => s.push(...f.s)); s.push(['F', `Thank you, ${first}. See you soon!`]);
+  return { topic, first, fields, s };
+}
+const RD_FORMS = 2;
+function startRadio(){
+  G.roundAns = 0; SFX.click(); hideAll(); active = radioS; G.mode = 'radio'; G.combo = 0; G.locked = true; RD.correct = 0; RD.earned = 0; RD.fi = -1;
+  RD.forms = Array.from({ length:RD_FORMS }, rdMakeForm);
+  $('#hud').classList.remove('hidden'); $('#rd').classList.remove('hidden'); $('#rd').style.visibility = 'hidden'; radioHud(); showBanner('LISTENING PART 2');
+  const run = RD.run = RD.run + 1; after(1.4, () => { if (RD.run === run) nextRadio(); });
+}
+function radioHud(){ $('#hearts').textContent = '📻'; $('#wave').textContent = `表格 ${Math.max(1, RD.fi + 1)}/${RD_FORMS}`; $('#hudCoin').textContent = '🪙 ' + RD.earned;
+  $('#comboFill').style.width = Math.min(100, G.combo/5*100) + '%'; $('#comboTxt').textContent = G.combo ? 'COMBO ' + G.combo : ''; }
+function nextRadio(){
+  if (G.mode !== 'radio') return; RD.fi++; if (RD.fi >= RD.forms.length) return endRadio();
+  const f = RD.form = RD.forms[RD.fi]; RD.plays = 0;
+  $('#rd').style.visibility = ''; $('#rdTag').textContent = 'Listening Part 2 · Listen and write';
+  $('#rdQ').innerHTML = '聽電話對話，把聽到的資料<b>填進表格</b>。數字可以寫阿拉伯數字（例如 12）。';
+  $('#rdForm').innerHTML = `<div class="rdTitle">📋 ${esc(f.topic)}</div>` + f.fields.map((x, k) => `<label class="rdRow"><span>${k + 1}. ${esc(x.lab)}</span><input data-k="${k}" maxlength="20" autocomplete="off"></label>`).join('');
+  $('#rdCheck').classList.remove('hidden'); $('#rdTr').classList.add('hidden');
+  G.locked = false; G.away = false; G.awayAt = 0; radioHud(); rdPlayBtn();
+  const run = RD.run, fi = RD.fi; after(.5, () => { if (RD.run === run && RD.fi === fi) playRadio(); });
+}
+function playRadio(){ if (G.mode !== 'radio' || G.locked || RD.plays >= 2) return; RD.plays++; rdPlayBtn(); speakSeq(RD.form.s); }
+function rdPlayBtn(){ const b = $('#rdPlay'); b.disabled = RD.plays >= 2; b.textContent = RD.plays >= 2 ? '🔊 已經聽 2 次了（和考試一樣）' : `🔊 ${RD.plays ? '再聽一次' : '播放對話'}（還可以 ${2 - RD.plays} 次）`; }
+const rdNorm = v => String(v || '').trim().toLowerCase().replace(/[.!?]+$/, '').replace(/\s+/g, ' ');
+function rdCheck(){
+  if (G.locked || G.mode !== 'radio') return;
+  const ins = [...document.querySelectorAll('#rdForm input')]; if (ins.every(i => !i.value.trim())) return toast('先把聽到的資料填進表格喔！');
+  G.locked = true; if ('speechSynthesis' in window) speechSynthesis.cancel();
+  const f = RD.form, cheat = G.away; let got = 0;
+  f.fields.forEach((x, k) => { const v = rdNorm(ins[k].value), ok = x.ok.includes(v);
+    logQ('無線電塔', f.topic + '·' + x.lab, ok && !cheat, (cheat ? '⚠離開 ' : '') + (ins[k].value || '（空白）'));
+    ins[k].disabled = true; ins[k].classList.add(ok && !cheat ? 'ok' : 'no'); if (!ok) ins[k].insertAdjacentHTML('afterend', `<b class="rdAns">✔ ${esc(x.ans)}</b>`);
+    if (ok && !cheat) got++; });
+  if (cheat) { G.combo = 0; radioHud(); return rdTranscript('🤔 作答時離開了畫面，這張表格不算，也沒有金幣。'); }
+  if (got) { G.combo += got; RD.correct += got; let gain = 0; for (let i = 0; i < got; i++) gain += coinGain(); D.coins += gain; RD.earned += gain; save(); SFX.coin(G.combo); burst(new THREE.Vector3(-6, 12, -4), 20 + got * 8, [0x7fd8ff, 0xffffff, 0xffd23f]); }
+  if (got < f.fields.length) G.combo = 0; else SFX.crit();
+  radioHud(); rdTranscript(got === f.fields.length ? '🎉 全部填對了！' : `填對 ${got} / ${f.fields.length} 格`);
+}
+function rdTranscript(head){
+  const f = RD.form, keys = f.fields.map(x => x.ans === x.ans.toLowerCase() || /^\d+$/.test(x.ans) ? (/^\d+$/.test(x.ans) ? RD_NUMW[+x.ans] : x.ans) : x.ans);
+  const hi = t => { let h = esc(t); keys.forEach(k => { h = h.replace(new RegExp('\\b(' + k + ')\\b', 'i'), '<mark>$1</mark>'); }); return h; };
+  $('#rdCheck').classList.add('hidden');
+  $('#rdTr').innerHTML = `<b>${esc(head)}</b><div class="small" style="margin:4px 0">💡 小心陷阱：對話裡常會先說錯的（例如 Not Monday），要寫最後確定的答案。</div><div class="tr">${f.s.map(l => `<div>${l[0] === 'M' ? '👦' : '👩'} ${hi(l[1])}</div>`).join('')}</div>
+    <div class="row" style="justify-content:flex-end;margin-top:8px"><button class="btn" id="rdSay" style="padding:7px 12px;font-size:15px">🔊 再聽對話</button><button class="btn go" id="rdNext" style="padding:7px 14px;font-size:15px">${RD.fi + 1 < RD.forms.length ? '下一張表格 ▶' : '看結果 ▶'}</button></div>`;
+  $('#rdTr').classList.remove('hidden'); $('#rdSay').onclick = () => speakSeq(f.s); $('#rdNext').onclick = () => { if ('speechSynthesis' in window) speechSynthesis.cancel(); nextRadio(); };
+}
+function endRadio(){
+  G.mode = 'result'; G.locked = true; const total = RD.forms.length * 5, bonus = RD.correct >= 8 ? 30 : 0; D.coins += bonus; RD.earned += bonus; roundDone('radio', RD.correct);
+  $('#rd').classList.add('hidden'); $('#hud').classList.add('hidden'); $('#fever').classList.remove('on'); SFX.win();
+  openModal(`<div class="big">📻</div><div class="title en">RADIO CLEAR!</div><p style="font-weight:900;font-size:19px">填對 ${RD.correct} / ${total} 格・🪙 +${RD.earned}</p>
+    <div class="small">${bonus ? '填對 8 格以上，額外獎勵 🪙 30！' : '填對 8 格以上會有額外獎勵喔'}</div>${goalHtml()}<div class="row"><button class="btn go" id="rdAgain">再玩一次</button><button class="btn" id="rdMap">回地圖</button></div>`);
+  $('#rdAgain').onclick = () => { closeModal(); startRadio(); }; $('#rdMap').onclick = goMap;
+}
+function radioUpdate(dt){
+  const side = innerWidth >= 900, port = innerWidth < innerHeight, cx = side ? 4 : 0;
+  camera.position.set(cx - 1, port ? 12 : 8, port ? 28 : 19); camera.lookAt(cx - 1, port ? 4 : 4.5, -3);
+  const talking = 'speechSynthesis' in window && speechSynthesis.speaking;
+  RD.waves.forEach(w => { w.userData.t += dt * (talking ? 1.2 : .5); const p = w.userData.t % 2; w.scale.setScalar(1 + p * 3); w.material.opacity = Math.max(0, .8 - p * .4); });
+  RD.light.material.emissiveIntensity = .5 + Math.abs(Math.sin(G.time * (talking ? 8 : 3))) * .8;
+}
+
+$('#rdCheck').onclick = rdCheck; $('#rdPlay').onclick = playRadio; $('#ptPlay').onclick = playPaint; $('#pzPlay').onclick = playPlaza;
+$('#ptOk').onclick = ptTry; $('#ptIn').addEventListener('keydown', e => { if (e.key === 'Enter') ptTry(); });
 $('#quit').onclick = quitRound;
 $('#play').onclick = goMap; $('#teamBtn').onclick = openTeam; $('#tmBack').onclick = goHome; $('#boardBtn').onclick = openBoard; $('#bRef').onclick = openBoard; $('#bBack').onclick = goHome; $('#mapBack').onclick = goHome; $('#btnWard').onclick = () => openWardrobe(false); $('#btnOut').onclick = () => logout(false); $('#wDone').onclick = wardDone; $('#wRand').onclick = randomAvatar;
 $('#tabLogin').onclick = () => setRegMode(false); $('#tabReg').onclick = () => setRegMode(true); $('#aGo').onclick = submitAuth; $('#aGuest').onclick = guest;
 ['#aUser','#aPass','#aPass2','#aCode'].forEach(id => $(id).addEventListener('keydown', e => { if (e.key === 'Enter') submitAuth(); })); $('#lqPlay').onclick = playListen; $('#up').onclick = upgrade; $('#egg').onclick = gacha; $('#dexBtn').onclick = showDex; $('#radar').onclick = useRadar;
 withCoins(Object.assign(D, blankD())); buildBase(); buildPet(); applyTier(); bootAuth(); camera.position.copy(camPos); requestAnimationFrame(frame);
-window.__fa = { quitRound, QUESTS, questRows, questDone, isOpen, checkUnlocks, shieldOf, qpInit, roundDone, startPlaza, PZ, pzPickName, pzPickPerson, PZ_FEATS, PETS, petLv, petXp, petStage, petName, addPetXp, checkEvolve, coinGain, buildPet, get petG(){ return petG; }, G, D, Q, TM, openTeam, teamCall, soloBoss, WV, get WORDS(){ return WORDS; }, get UNITS(){ return UNITS; }, openVillage, startVillage, showWordCard, linkWords, openWordDex, wSlots, openBoard, BD, renderBoard, podG, guest, showAuth, submitAuth, setRegMode, openWardrobe, pickWard, wardDone, buildAvatar, WARD, logout, bootAuth, push, NET, get session(){ return SESSION; }, LISTEN, PL, ISLANDS, goMap, enterIsland, pickPortal, get active(){ return active === scene ? 'main' : active === mapS ? 'map' : 'portal'; }, update, answer, startBattle, upgrade, gacha, goHome, get tier(){ return tier; }, set tier(v){ tier = v; applyTier(); }, renderer };
+window.__fa = { startRadio, RD, rdCheck, rdMakeForm, RD_NUMW, startPaint, PT, ptPickColor, ptPickObj, ptTry, PT_TYPES, PT_SLOTS, quitRound, QUESTS, questRows, questDone, isOpen, checkUnlocks, shieldOf, qpInit, roundDone, startPlaza, PZ, pzPickName, pzPickPerson, PZ_FEATS, PETS, petLv, petXp, petStage, petName, addPetXp, checkEvolve, coinGain, buildPet, get petG(){ return petG; }, G, D, Q, TM, openTeam, teamCall, soloBoss, WV, get WORDS(){ return WORDS; }, get UNITS(){ return UNITS; }, openVillage, startVillage, showWordCard, linkWords, openWordDex, wSlots, openBoard, BD, renderBoard, podG, guest, showAuth, submitAuth, setRegMode, openWardrobe, pickWard, wardDone, buildAvatar, WARD, logout, bootAuth, push, NET, get session(){ return SESSION; }, LISTEN, PL, ISLANDS, goMap, enterIsland, pickPortal, get active(){ return active === scene ? 'main' : active === mapS ? 'map' : 'portal'; }, update, answer, startBattle, upgrade, gacha, goHome, get tier(){ return tier; }, set tier(v){ tier = v; applyTier(); }, renderer };
 </script>
 </body>
 </html>
