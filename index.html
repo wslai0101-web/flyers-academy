@@ -307,6 +307,13 @@ html,body{background:#bfe4ff}
 .spStory{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0}.spStory div{background:#fff;border-radius:12px;font-size:30px;text-align:center;padding:6px 2px}.spStory small{display:block;font-size:12px;color:#6d4ff2;font-weight:900}
 @media (min-width:900px){#sp{left:auto;right:12px;top:64px;bottom:12px;transform:none;width:min(460px,38vw);max-height:none}}
 @media (max-width:899px){#sp{max-height:58vh}}
+#vc{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);width:min(880px,calc(100% - 20px));padding:10px 14px 14px;max-height:62vh;overflow:auto;background:linear-gradient(160deg,#ff8a6b 0%,#d6447a 55%,#8a3dff 100%);border:4px solid #fff;border-radius:28px;box-shadow:0 10px 0 rgba(140,30,80,.45),0 18px 40px rgba(70,20,80,.35)}
+#vcTag{font-family:'Lilita One','Huninn','Noto Sans TC',sans-serif;color:#fff;font-size:15px;text-shadow:0 2px 0 rgba(120,20,60,.6)}.vcQ{font-weight:900;font-size:clamp(17px,2.2vw,21px);margin:6px 0}
+.vcOpts{display:grid;grid-template-columns:1fr;gap:8px;margin-top:8px}.lopt.picked{outline:4px solid #ffd84a}
+.vcForm{background:#fff;color:var(--ink);border-radius:18px;padding:10px 12px;margin:10px 0;box-shadow:0 5px 0 #3a22a8}
+#vcText{width:100%;border-radius:16px;border:3px solid #d9ceff;padding:8px 12px;font-size:18px;font-weight:700;margin:8px 0;-webkit-user-select:text;user-select:text;font-family:inherit}
+@media (min-width:900px){#vc{left:auto;right:12px;top:64px;bottom:12px;transform:none;width:min(460px,38vw);max-height:none}}
+@media (max-width:899px){#vc{max-height:58vh}}
 </style>
 </head>
 <body>
@@ -334,6 +341,7 @@ html,body{background:#bfe4ff}
 </div>
 
 <div id="map" class="hidden"><div class="topbar"><div class="logo" style="font-size:36px">ISLAND <span>MAP</span></div><button class="btn go back" id="mapBack">🏰 回基地</button></div><div class="small">選一座島出發，也可以直接點 3D 的島</div><div class="small" id="mapHint"></div><div id="mapList"></div></div>
+<div id="vc" class="hidden"><div id="vcTag"></div><div id="vcBody"></div></div>
 <div id="sp" class="hidden"><div id="spTag"></div><div id="spQ"></div><button class="mini" id="spSay">🔊 再聽一次題目</button>
 <div id="spShow"></div><div id="spNoMic" class="small hidden">⚠️ 這個瀏覽器不能錄音（建議用電腦的 Chrome 或 Edge），先用打字練習。</div>
 <div class="row" style="margin-top:6px"><button class="btn egg" id="spMic">🎤 按一下開始說</button></div>
@@ -741,7 +749,7 @@ function update(dt){
   // 扭蛋動畫
   if (G.eggT > 0) { G.eggT -= dt; egg.position.y = 2.2; egg.rotation.z = Math.sin(G.time*38)*.32*(1.6-G.eggT); spot.intensity = 3+Math.sin(G.time*20)*1.6; if (G.eggT <= 0) { G.eggT = 0; revealEgg(); } }
   updateFx(dt); if (active !== mapS && camera.view && camera.view.enabled) camera.clearViewOffset();
-  if (active === scene) updateCamera(dt); else if (active === mapS) mapUpdate(dt); else if (active === avS) wardUpdate(dt); else if (active === boardS) boardUpdate(dt); else if (active === wordS) villageUpdate(dt); else if (active === teamS) teamUpdate(dt); else if (active === plazaS) plazaUpdate(dt); else if (active === paintS) paintUpdate(dt); else if (active === radioS) radioUpdate(dt); else if (active === cinS) cinemaUpdate(dt); else if (active === spS) stationUpdate(dt); else portalUpdate(dt);
+  if (active === scene) updateCamera(dt); else if (active === mapS) mapUpdate(dt); else if (active === avS) wardUpdate(dt); else if (active === boardS) boardUpdate(dt); else if (active === wordS) villageUpdate(dt); else if (active === teamS) teamUpdate(dt); else if (active === plazaS) plazaUpdate(dt); else if (active === paintS) paintUpdate(dt); else if (active === radioS) radioUpdate(dt); else if (active === cinS) cinemaUpdate(dt); else if (active === spS) stationUpdate(dt); else if (active === vcS) volcanoUpdate(dt); else portalUpdate(dt);
 }
 const dyingList = [];
 const camPos = new THREE.Vector3(14,10,20), camLook = new THREE.Vector3(0,3,1);
@@ -803,7 +811,7 @@ const ISLANDS = [
   { id:'radio',   icon:'📻', zh:'無線電塔', sub:'聽力 Part 2：聽電話，填表格', ready:true },
   { id:'cinema',  icon:'🎬', zh:'電影院', sub:'寫作 Part 7：看三張圖寫故事', ready:true },
   { id:'station', icon:'🛰️', zh:'太空站',   sub:'口說 Part 1～4：用麥克風說英文', ready:true },
-  { id:'volcano', icon:'🌋', zh:'魔王火山', sub:'完整模擬考', ready:false },
+  { id:'volcano', icon:'🌋', zh:'魔王火山', sub:'完整模擬考：聽力＋閱讀寫作＋口說', ready:true },
 ];
 let active = scene;
 const mapS = new THREE.Scene(); mapS.fog = new THREE.Fog(0x7cc8ff, 45, 120); skyDome(mapS, 0x4fb0ff, 0xd8f3ff, 0xbfe8ff);
@@ -841,7 +849,7 @@ function mapUpdate(dt){
 }
 function goMap(){
   closeModal(); G.mode = 'map'; G.locked = true; active = mapS; if ('speechSynthesis' in window) speechSynthesis.cancel();
-  ['#home','#hud','#q','#lq','#radar','#wv','#pz','#pt','#rd','#cn','#sp'].forEach(s => $(s).classList.add('hidden')); $('#fever').classList.remove('on');
+  ['#home','#hud','#q','#lq','#radar','#wv','#pz','#pt','#rd','#cn','#sp','#vc'].forEach(s => $(s).classList.add('hidden')); $('#fever').classList.remove('on');
   const news = checkUnlocks(); refreshMapMarks(); refreshMapMe();
   $('#mapList').innerHTML = ISLANDS.map(i => { const open = isOpen(i);
     const tr = isTrial(i); return `<button class="isl ${open ? '' : 'soon'}" data-id="${i.id}"><span>${open ? i.icon : '🔒'}</span><div><b>${i.zh}${tr ? ' <span class="trTag">🧪 測試開放</span>' : ''}</b><small>${open ? i.sub : (questDone(i.id) ? '✅ 任務完成！新島即將開放' : '🔒 完成下面的任務就能解鎖') + '・' + i.sub}</small>${open && !tr ? '' : `<div class="qmini">${tr ? '正式解鎖要完成：<br>' : ''}${questRows(i.id).map(([c, n, t]) => `${c >= n ? '✅' : '⬜'} ${t}（${Math.min(c, n)}/${n}）`).join('<br>')}</div>`}</div></button>`; }).join('');
@@ -856,7 +864,7 @@ function enterIsland(id){
   if (!isOpen(isl)) return showQuest(isl);
   if (isTrial(isl) && !G.trialOk) return trialNotice(isl, () => { G.trialOk = true; enterIsland(id); G.trialOk = false; });
   D.mapAt = id; $('#map').classList.add('hidden');
-  if (id === 'tower') startBattle(); else if (id === 'portal') startPortal(); else if (id === 'village') openVillage(); else if (id === 'factory') { openVillage(); startVillage('', 'build'); } else if (id === 'plaza') startPlaza(); else if (id === 'paint') startPaint(); else if (id === 'radio') startRadio(); else if (id === 'cinema') startCinema(); else if (id === 'station') startStation();
+  if (id === 'tower') startBattle(); else if (id === 'portal') startPortal(); else if (id === 'village') openVillage(); else if (id === 'factory') { openVillage(); startVillage('', 'build'); } else if (id === 'plaza') startPlaza(); else if (id === 'paint') startPaint(); else if (id === 'radio') startRadio(); else if (id === 'cinema') startCinema(); else if (id === 'station') startStation(); else if (id === 'volcano') startVolcano();
 }
 canvas.addEventListener('pointerdown', e => {
   if (active !== mapS && active !== porS) return;
@@ -1032,7 +1040,7 @@ function setSession(s){ SESSION = s; try { s ? localStorage.setItem(SESS_KEY, JS
 
 /* ---------- 登入畫面 ---------- */
 let regMode = false, needCode = false;
-function hideAll(){ if (window.SP_STOP) window.SP_STOP(); ['#home','#map','#hud','#q','#lq','#pz','#pt','#rd','#cn','#sp','#radar','#ward','#auth','#board','#wv','#wvUnits','#team'].forEach(s => $(s).classList.add('hidden')); $('#fever').classList.remove('on'); closeModal(); }
+function hideAll(){ if (window.SP_STOP) window.SP_STOP(); ['#home','#map','#hud','#q','#lq','#pz','#pt','#rd','#cn','#sp','#vc','#radar','#ward','#auth','#board','#wv','#wvUnits','#team'].forEach(s => $(s).classList.add('hidden')); $('#fever').classList.remove('on'); closeModal(); }
 function showAuth(){
   hideAll(); G.mode = 'auth'; G.locked = true; active = scene; $('#auth').classList.remove('hidden'); setRegMode(false);
   $('#aGuest').classList.toggle('hidden', !!API_URL);
@@ -1695,9 +1703,9 @@ setInterval(() => { if (!SESSION || SESSION.guest || !API_URL || document.visibi
   if (G.mode === 'team') teamCall('get'); else if ((G.mode === 'home' || G.mode === 'map') && (TM.poll = (TM.poll + 1) % 3) === 0) teamCall('get'); }, 10000);
 
 /* ================= 中途離開（扣回這一輪的金幣，不算解鎖進度）================= */
-function roundEarned(md){ return md === 'battle' ? G.earned : md === 'portal' ? PL.earned : md === 'village' ? WV.earned : md === 'plaza' ? PZ.earned : md === 'paint' ? PT.earned : md === 'radio' ? RD.earned : md === 'cinema' ? CN.earned : md === 'station' ? SP.earned : 0; }
+function roundEarned(md){ return md === 'battle' ? G.earned : md === 'portal' ? PL.earned : md === 'village' ? WV.earned : md === 'plaza' ? PZ.earned : md === 'paint' ? PT.earned : md === 'radio' ? RD.earned : md === 'cinema' ? CN.earned : md === 'station' ? SP.earned : md === 'volcano' ? VC.earned : 0; }
 function quitRound(){
-  const md = G.mode; if (!['battle','portal','village','plaza','paint','radio','cinema','station'].includes(md) || !$('#modal').classList.contains('hidden')) return;
+  const md = G.mode; if (!['battle','portal','village','plaza','paint','radio','cinema','station','volcano'].includes(md) || !$('#modal').classList.contains('hidden')) return;
   const answered = (G.roundAns || 0) > 0, earned = answered ? roundEarned(md) || 0 : 0, left = Math.max(0, D.coins - earned), fine = answered ? Math.min(left, Math.max(20, Math.min(100, Math.round(left * .1)))) : 0, lk = G.locked;
   G.locked = true; if ('speechSynthesis' in window) speechSynthesis.cancel(); SFX.click();
   openModal(`<div class="big">🏳️</div><div class="title">要中途離開嗎？</div>
@@ -1706,7 +1714,7 @@ function quitRound(){
   $('#qStay').onclick = () => { closeModal(); if (G.mode === md) G.locked = lk; };
   $('#qLeave').onclick = () => {
     closeModal(); const cut = Math.min(D.coins, earned + fine); if (cut > 0) D.coins -= cut; G.combo = 0;
-    if (md === 'battle') { G.mons.forEach(m => scene.remove(m.g)); G.mons = []; G.earned = 0; } else if (md === 'portal') PL.earned = 0; else if (md === 'village') WV.earned = 0; else if (md === 'plaza') PZ.earned = 0; else if (md === 'paint') PT.earned = 0; else if (md === 'radio') RD.earned = 0; else if (md === 'cinema') CN.earned = 0; else SP.earned = 0;
+    if (md === 'battle') { G.mons.forEach(m => scene.remove(m.g)); G.mons = []; G.earned = 0; } else if (md === 'portal') PL.earned = 0; else if (md === 'village') WV.earned = 0; else if (md === 'plaza') PZ.earned = 0; else if (md === 'paint') PT.earned = 0; else if (md === 'radio') RD.earned = 0; else if (md === 'cinema') CN.earned = 0; else if (md === 'station') SP.earned = 0; else VC.earned = 0;
     G.mode = 'quit'; save(); toast(cut ? `🏳️ 已離開，扣了 🪙 ${cut}` : '🏳️ 已離開（還沒作答，不扣金幣）', 2600); goMap();
   };
 }
@@ -1764,7 +1772,7 @@ function showQuest(isl){
 }
 
 /* ================= 劍橋盾牌預估（依最近的作答，非官方）================= */
-const SKILL_OF = { '傳送門':'L', '人物廣場':'L', '彩繪工廠':'L', '無線電塔':'L', '太空站':'S' };
+const SKILL_OF = { '傳送門':'L', '人物廣場':'L', '彩繪工廠':'L', '無線電塔':'L', '太空站':'S', '火山聽力':'L', '火山口說':'S' };
 const SHIELD_CUT = [.42, .58, .72, .85];
 function shieldOf(k){
   const s = (D.sk || {})[k] || ''; if (s.length < 20) return { n:0, need:20 - s.length };
@@ -2343,6 +2351,95 @@ function stationUpdate(dt){
   SP.waves.forEach(w => { w.userData.t += dt * (SP.listening ? 1.6 : .4); const p = w.userData.t % 2; w.scale.setScalar(1 + p * 1.6); w.material.opacity = SP.listening ? Math.max(0, .8 - p * .4) : .1; });
 }
 
+/* ================= 🌋 魔王火山（完整模擬考：聽力、閱讀寫作、口說，考完給三項盾牌）================= */
+const vcS = new THREE.Scene(); vcS.background = new THREE.Color(0x2a1240); vcS.fog = new THREE.Fog(0x2a1240, 40, 100);
+vcS.add(new THREE.HemisphereLight(0xffd8f0, 0x5a1040, .75)); { const l = new THREE.DirectionalLight(0xffe0c0, .8); l.position.set(6,16,12); vcS.add(l); }
+const VC = { items:[], i:-1, pts:{ L:0, R:0, S:0 }, max:{ L:0, R:0, S:0 }, earned:0, run:0, plays:0, hp:0, hpMax:1 };
+{ const gr = M(cyl(30,28,2,48), 0x6b3a5a); gr.position.y = -1; vcS.add(gr);
+  const vol = M(cone(12,14,32), 0x8a4a3a); vol.position.set(0,7,-22); vcS.add(vol);
+  const lav = M(cyl(3.2,3.2,.5,24), 0xff7a3d, { ol:false, emissive:0xff4a1a, emissiveIntensity:.9 }); lav.position.set(0,13.9,-22); vcS.add(lav);
+  VC.boss = new THREE.Group(); const body = M(ball(3.4), 0xd8343d); body.position.y = 3.4; VC.boss.add(body); VC.bossBody = body;
+  [-1,1].forEach(d => { VC.boss.add(at(M(ball(.9),0xffffff,{ ol:false }),d*1.2,4.4,2.8)); VC.boss.add(at(M(ball(.45),0x1b1430,{ ol:false }),d*1.2,4.4,3.6)); VC.boss.add(at(M(ball(.15),0xffffff,{ ol:false, emissive:0xffffff, emissiveIntensity:.6 }),d*1.2+.15,4.6,3.95));
+    const h = M(cone(.6,2,12),0xffd23f); h.position.set(d*1.8,6.6,0); h.rotation.z = -d*.5; VC.boss.add(h); const w = M(box(3.2,.2,2),0x8a1a3a); w.position.set(d*4,4.2,-.5); w.rotation.z = d*.5; VC.boss.add(w); });
+  VC.boss.add(at(M(new THREE.TorusGeometry(.7,.15,8,20,Math.PI),0x1b1430,{ ol:false }),0,2.6,3.2)); VC.boss.position.set(0,0,-6); vcS.add(VC.boss); }
+function vcMake(){
+  const items = [];
+  shuffle(LISTEN).slice(0, 5).forEach(x => items.push({ sec:'L', type:'lis', x }));
+  items.push({ sec:'L', type:'form', f:rdMakeForm() });
+  shuffle(Q).slice(0, 8).forEach(x => items.push({ sec:'R', type:'mc', x }));
+  items.push({ sec:'R', type:'story', st:shuffle(CN_STORIES)[0] });
+  const sp = spMakeRound(); [sp[0], sp[1], sp[3], sp[4]].forEach(x => items.push({ sec:'S', type:'speak', x }));
+  return items;
+}
+const VC_SEC = { L:'🎧 聽力 Listening', R:'📖 閱讀寫作 Reading & Writing', S:'🗣️ 口說 Speaking' };
+function startVolcano(){
+  G.roundAns = 0; SFX.click(); hideAll(); active = vcS; G.mode = 'volcano'; G.combo = 0; G.locked = true; VC.i = -1; VC.earned = 0; VC.t0 = Date.now();
+  VC.items = vcMake(); VC.pts = { L:0, R:0, S:0 }; VC.max = { L:0, R:0, S:0 };
+  VC.items.forEach(it => { VC.max[it.sec] += it.type === 'form' || it.type === 'story' ? 5 : 1; }); VC.hpMax = VC.hp = VC.max.L + VC.max.R + VC.max.S;
+  VC.boss.scale.setScalar(1); VC.boss.visible = true;
+  $('#hud').classList.remove('hidden'); $('#vc').classList.remove('hidden'); $('#vc').style.visibility = 'hidden'; volcanoHud(); showBanner('FINAL EXAM!', true); SFX.siren();
+  const run = VC.run = VC.run + 1; after(1.8, () => { if (VC.run === run) nextVolcano(); });
+}
+function volcanoHud(){ $('#hearts').textContent = '🌋'; $('#wave').textContent = `${Math.max(1, VC.i + 1)}/${VC.items.length}`; $('#hudCoin').textContent = '⏱️ ' + Math.floor((Date.now() - (VC.t0 || Date.now())) / 60000) + ' 分';
+  $('#comboFill').style.width = Math.round(VC.hp / VC.hpMax * 100) + '%'; $('#comboTxt').textContent = `魔王 HP ${VC.hp} / ${VC.hpMax}`; }
+function vcHit(n){ if (n <= 0) return; VC.hp = Math.max(0, VC.hp - n); VC.bossBody.material.emissive.setHex(0xffffff); setTimeout(() => VC.bossBody.material.emissive.setHex(0), 150); burst(new THREE.Vector3(0, 4, -4), 20 + n * 6, [0xffd23f, 0xff4d8d, 0xffffff]); SFX.hit(); volcanoHud(); }
+function nextVolcano(){
+  if (G.mode !== 'volcano') return; if (SP.listening) try { SP.rec.stop(); } catch (e) {}
+  VC.i++; if (VC.i >= VC.items.length) return endVolcano();
+  const it = VC.it = VC.items[VC.i], prev = VC.items[VC.i - 1]; VC.plays = 0;
+  if (!prev || prev.sec !== it.sec) { showBanner(it.sec === 'L' ? 'LISTENING' : it.sec === 'R' ? 'READING & WRITING' : 'SPEAKING'); }
+  $('#vc').style.visibility = ''; $('#vcTag').textContent = VC_SEC[it.sec] + `・第 ${VC.i + 1} 題 / 共 ${VC.items.length} 題`;
+  let h = '';
+  if (it.type === 'lis') h = `<div class="vcQ">${esc(it.x.q)}</div><button class="btn" id="vcPlay"></button><div class="vcOpts">${it.x.o.map((o, k) => `<button class="lopt" data-k="${k}"><span class="em">${o[0]}</span><span>${esc(o[1])}</span></button>`).join('')}</div>`;
+  if (it.type === 'form') h = `<div class="vcQ">聽電話，把資料填進表格</div><button class="btn" id="vcPlay"></button><div class="vcForm"><div class="rdTitle">📋 ${esc(it.f.topic)}</div>${it.f.fields.map((x, k) => `<label class="rdRow"><span>${k + 1}. ${esc(x.lab)}</span><input data-k="${k}" maxlength="20" autocomplete="off"></label>`).join('')}</div><button class="btn go" id="vcOk" style="width:100%">✔ 交出表格</button>`;
+  if (it.type === 'mc') h = `<div class="small">${esc(it.x.t || '')}</div><div class="vcQ">${esc(it.x.p)}</div><div class="vcOpts">${shuffle(it.x.o.slice()).map(o => `<button class="lopt" data-v="${esc(o)}"><span>${esc(o)}</span></button>`).join('')}</div>`;
+  if (it.type === 'story') h = `<div class="vcQ">看三張圖，寫一個 20 字以上的故事</div><div class="spStory">${it.st.p.map((p, i) => `<div><small>${i + 1}</small>${p}</div>`).join('')}</div><textarea id="vcText" rows="5" spellcheck="false" autocomplete="off"></textarea><button class="btn go" id="vcOk" style="width:100%">✔ 交出故事</button>`;
+  if (it.type === 'speak') h = `<div class="small">${esc(it.x.part)}</div><div class="vcQ">${esc(it.x.q)}</div><button class="mini" id="vcSay">🔊 再聽一次題目</button>${it.x.show}${SPR ? '<button class="btn egg" id="vcMic" style="width:100%">🎤 按一下開始說</button>' : '<div class="small">⚠️ 這個瀏覽器不能錄音，請用打字</div>'}<textarea id="vcText" rows="3" spellcheck="false" autocomplete="off"></textarea><button class="btn go" id="vcOk" style="width:100%">✔ 送出</button>`;
+  $('#vcBody').innerHTML = h; G.locked = false; G.away = false; G.awayAt = 0; volcanoHud();
+  document.querySelectorAll('#vcBody .lopt').forEach(b => b.onclick = () => vcAnswer(b));
+  if ($('#vcOk')) $('#vcOk').onclick = () => vcAnswer(null);
+  if ($('#vcPlay')) { vcPlayBtn(); $('#vcPlay').onclick = vcPlay; const run = VC.run, ii = VC.i; after(.6, () => { if (VC.run === run && VC.i === ii) vcPlay(); }); }
+  if (it.type === 'speak') { $('#vcSay').onclick = () => speakSeq([['F', it.x.q]]); setTimeout(() => speakSeq([['F', it.x.q]]), 300);
+    if ($('#vcMic')) $('#vcMic').onclick = () => { if (SP.listening) { try { SP.rec.stop(); } catch (e) {} return; } const r = SP.rec = new SPR(); r.lang = 'en-US'; r.interimResults = true; r.continuous = true; let fin = '';
+      r.onresult = e => { let tmp = ''; for (let i = e.resultIndex; i < e.results.length; i++) { const t = e.results[i][0].transcript; if (e.results[i].isFinal) fin += t + ' '; else tmp += t; } $('#vcText').value = (fin + tmp).trim(); };
+      r.onerror = e => toast(e.error === 'not-allowed' ? '🎤 麥克風被擋住了，請允許使用麥克風' : '🎤 ' + e.error); r.onend = () => { SP.listening = false; if ($('#vcMic')) $('#vcMic').textContent = '🎤 按一下開始說'; };
+      try { if ('speechSynthesis' in window) speechSynthesis.cancel(); r.start(); SP.listening = true; $('#vcMic').textContent = '⏹️ 說完了'; } catch (e) { toast('🎤 沒辦法錄音，請改用打字'); } }; }
+}
+function vcPlayBtn(){ const b = $('#vcPlay'); if (!b) return; b.disabled = VC.plays >= 2; b.textContent = VC.plays >= 2 ? '🔊 已經聽 2 次了' : `🔊 ${VC.plays ? '再聽一次' : '播放'}（還可以 ${2 - VC.plays} 次）`; }
+function vcPlay(){ if (G.locked || G.mode !== 'volcano' || VC.plays >= 2) return; VC.plays++; vcPlayBtn(); const it = VC.it; speakSeq(it.type === 'lis' ? [['F', 'Listen and choose. ' + it.x.q]].concat(it.x.s) : it.f.s); }
+function vcAnswer(btn){
+  if (G.locked || G.mode !== 'volcano') return; const it = VC.it, cheat = G.away; let got = 0, said = '';
+  if (it.type === 'lis') { const k = +btn.dataset.k; got = k === it.x.a ? 1 : 0; said = it.x.o[k][1]; }
+  if (it.type === 'mc') { said = btn.dataset.v; got = said === it.x.a ? 1 : 0; }
+  if (it.type === 'form') { const ins = [...document.querySelectorAll('#vcBody input')]; if (ins.every(i => !i.value.trim())) return toast('先把聽到的資料填進表格喔！'); it.f.fields.forEach((x, k) => { if (x.ok.includes(rdNorm(ins[k].value))) got++; }); said = ins.map(i => i.value).join('/'); }
+  if (it.type === 'story') { const t = $('#vcText').value; if (cnWords(t).length < 5) return toast('故事太短了，至少寫 20 個字喔！'); got = cnCheck(t, it.st).stars; said = t.slice(0, 100); }
+  if (it.type === 'speak') { if (SP.listening) try { SP.rec.stop(); } catch (e) {} const t = $('#vcText').value.trim(); if (!spWords(t).length) return toast('先說說看（或打字）喔！'); got = spCheck(t, it.x).ok ? 1 : 0; said = t.slice(0, 100); }
+  G.locked = true; if ('speechSynthesis' in window) speechSynthesis.cancel(); if (cheat) got = 0;
+  const isl = it.sec === 'L' ? '火山聽力' : it.sec === 'S' ? '火山口說' : '火山閱讀';
+  const n = it.type === 'form' || it.type === 'story' ? 5 : 1; for (let k = 0; k < n; k++) logQ(isl, it.type + '·' + VC.i + '·' + k, k < got, (cheat ? '⚠離開 ' : '') + said);
+  VC.pts[it.sec] += got; vcHit(got); if (btn) btn.classList.add('picked');
+  const run = VC.run; after(.6, () => { if (VC.run === run) nextVolcano(); });
+}
+function vcShield(sec){ const m = VC.max[sec] || 1, r = VC.pts[sec] / m; return { n: 1 + SHIELD_CUT.filter(c => r >= c).length, pct: Math.round(r * 100) }; }
+function endVolcano(){
+  G.mode = 'result'; G.locked = true; if (SP.listening) try { SP.rec.stop(); } catch (e) {}
+  const sh = { L:vcShield('L'), R:vcShield('R'), S:vcShield('S') }, tot = sh.L.n + sh.R.n + sh.S.n, all = VC.pts.L + VC.pts.R + VC.pts.S, mins = Math.max(1, Math.round((Date.now() - VC.t0) / 60000));
+  let gain = 0; for (let k = 0; k < all; k++) gain += Math.round(coinGain() / 2); gain += tot >= 12 ? 200 : 50; D.coins += gain; VC.earned = gain;
+  const prevBest = (D.mock && D.mock.best) || 0; D.mock = { best: Math.max(prevBest, tot), last: { L:sh.L.n, R:sh.R.n, S:sh.S.n, t:Date.now() } }; roundDone('volcano', all);
+  $('#vc').classList.add('hidden'); $('#hud').classList.add('hidden'); if (VC.hp <= 0) VC.boss.visible = false; SFX.win(); bigCelebrate();
+  const row = (k) => `<div class="shrow"><span>${VC_SEC[k].split(' ')[0]} ${VC_SEC[k].split(' ')[1]} <em class="cefr">${sh[k].n >= 4 ? 'A2' : sh[k].n >= 2 ? 'A1' : 'Pre A1'}</em></span><span class="sh">${'🛡️'.repeat(sh[k].n)}<i>${'🛡️'.repeat(5 - sh[k].n)}</i></span></div><div class="small" style="text-align:right">${VC.pts[k]} / ${VC.max[k]} 分（${sh[k].pct}%）</div>`;
+  openModal(`<div class="big">${VC.hp <= 0 ? '🏆' : '🌋'}</div><div class="title en">${VC.hp <= 0 ? 'BOSS DEFEATED!' : 'EXAM COMPLETE!'}</div>
+    <div class="qbox"><b>📜 模擬考成績單</b> <span class="small">（非官方，只能當參考）</span>${row('L')}${row('R')}${row('S')}
+      <div class="shgoal">合計 <b>${tot} / 15</b> 面${tot > prevBest && prevBest ? '　🎉 新紀錄！' : ''}・用了 ${mins} 分鐘<br>${tot >= 12 ? '🎯 達到 12 面以上！已經具備 Flyers 程度，可以準備 <b>A2 Key for Schools</b> 了！' : '目標：每項 4～5 面、合計 12 面以上。再加油一下！'}</div></div>
+    <p style="font-weight:900">🪙 +${gain}</p>${goalHtml()}<div class="row"><button class="btn go" id="vcAgain">再考一次</button><button class="btn" id="vcMap">回地圖</button></div>`);
+  $('#vcAgain').onclick = () => { closeModal(); startVolcano(); }; $('#vcMap').onclick = goMap;
+}
+function volcanoUpdate(dt){
+  const side = innerWidth >= 900, port = innerWidth < innerHeight, cx = side ? 5 : 0;
+  camera.position.set(cx - 1, port ? 9 : 7, port ? 28 : 19); camera.lookAt(cx - 1, port ? 4 : 4.5, -6);
+  VC.boss.position.y = Math.sin(G.time * 2) * .4; VC.boss.rotation.y = Math.sin(G.time * .8) * .3; VC.boss.scale.setScalar(.6 + .4 * (VC.hp / (VC.hpMax || 1)));
+}
+
 $('#spMic').onclick = spListen; $('#spSend').onclick = spSubmit; $('#spNext').onclick = () => { if ('speechSynthesis' in window) speechSynthesis.cancel(); nextStation(); }; $('#spAiBtn').onclick = spAsk; $('#spSay').onclick = () => SP.it && speakSeq([['F', SP.it.q]]);
 $('#cnCheckBtn').onclick = cnFree; $('#cnDone').onclick = cnFinish; $('#cnAiBtn').onclick = cnAsk; $('#cnText').addEventListener('input', cnCount); $('#cnHintBtn').onclick = () => $('#cnHint').classList.toggle('hidden');
 $('#rdCheck').onclick = rdCheck; $('#rdPlay').onclick = playRadio; $('#ptPlay').onclick = playPaint; $('#pzPlay').onclick = playPlaza;
@@ -2352,7 +2449,7 @@ $('#play').onclick = goMap; $('#teamBtn').onclick = openTeam; $('#tmBack').oncli
 $('#tabLogin').onclick = () => setRegMode(false); $('#tabReg').onclick = () => setRegMode(true); $('#aGo').onclick = submitAuth; $('#aGuest').onclick = guest;
 ['#aUser','#aPass','#aPass2','#aCode'].forEach(id => $(id).addEventListener('keydown', e => { if (e.key === 'Enter') submitAuth(); })); $('#lqPlay').onclick = playListen; $('#up').onclick = upgrade; $('#egg').onclick = gacha; $('#dexBtn').onclick = showDex; $('#radar').onclick = useRadar;
 withCoins(Object.assign(D, blankD())); buildBase(); buildPet(); applyTier(); bootAuth(); camera.position.copy(camPos); requestAnimationFrame(frame);
-window.__fa = { startStation, SP, spMakeRound, spCheck, spSubmit, setTrial, TRIAL, isTrial, mapMe, refreshMapMe, checkDaily, dailyTag, dayStr, startCinema, CN, CN_STORIES, cnCheck, cnFree, cnFinish, cnAsk, startRadio, RD, rdCheck, rdMakeForm, RD_NUMW, startPaint, PT, ptPickColor, ptPickObj, ptTry, PT_TYPES, PT_SLOTS, quitRound, QUESTS, questRows, questDone, isOpen, checkUnlocks, shieldOf, qpInit, roundDone, startPlaza, PZ, pzPickName, pzPickPerson, PZ_FEATS, PETS, petLv, petXp, petStage, petName, addPetXp, checkEvolve, coinGain, buildPet, get petG(){ return petG; }, G, D, Q, TM, openTeam, teamCall, soloBoss, WV, get WORDS(){ return WORDS; }, get UNITS(){ return UNITS; }, openVillage, startVillage, showWordCard, linkWords, openWordDex, wSlots, openBoard, BD, renderBoard, podG, guest, showAuth, submitAuth, setRegMode, openWardrobe, pickWard, wardDone, buildAvatar, WARD, logout, bootAuth, push, NET, get session(){ return SESSION; }, LISTEN, PL, ISLANDS, goMap, enterIsland, pickPortal, get active(){ return active === scene ? 'main' : active === mapS ? 'map' : 'portal'; }, update, answer, startBattle, upgrade, gacha, goHome, get tier(){ return tier; }, set tier(v){ tier = v; applyTier(); }, renderer };
+window.__fa = { startVolcano, VC, vcAnswer, startStation, SP, spMakeRound, spCheck, spSubmit, setTrial, TRIAL, isTrial, mapMe, refreshMapMe, checkDaily, dailyTag, dayStr, startCinema, CN, CN_STORIES, cnCheck, cnFree, cnFinish, cnAsk, startRadio, RD, rdCheck, rdMakeForm, RD_NUMW, startPaint, PT, ptPickColor, ptPickObj, ptTry, PT_TYPES, PT_SLOTS, quitRound, QUESTS, questRows, questDone, isOpen, checkUnlocks, shieldOf, qpInit, roundDone, startPlaza, PZ, pzPickName, pzPickPerson, PZ_FEATS, PETS, petLv, petXp, petStage, petName, addPetXp, checkEvolve, coinGain, buildPet, get petG(){ return petG; }, G, D, Q, TM, openTeam, teamCall, soloBoss, WV, get WORDS(){ return WORDS; }, get UNITS(){ return UNITS; }, openVillage, startVillage, showWordCard, linkWords, openWordDex, wSlots, openBoard, BD, renderBoard, podG, guest, showAuth, submitAuth, setRegMode, openWardrobe, pickWard, wardDone, buildAvatar, WARD, logout, bootAuth, push, NET, get session(){ return SESSION; }, LISTEN, PL, ISLANDS, goMap, enterIsland, pickPortal, get active(){ return active === scene ? 'main' : active === mapS ? 'map' : 'portal'; }, update, answer, startBattle, upgrade, gacha, goHome, get tier(){ return tier; }, set tier(v){ tier = v; applyTier(); }, renderer };
 </script>
 </body>
 </html>
