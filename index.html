@@ -295,6 +295,8 @@ html,body{background:#bfe4ff}
 .aiFix{border-top:1px dashed #e5e0ff;padding:5px 0}.aiFix s{color:#d6336c}.aiFix b{color:#1f9c55}.aiBetter{background:#f3f0ff;border-radius:12px;padding:6px 10px;margin-top:6px;font-weight:700}
 @media (min-width:900px){#cn{left:auto;right:12px;top:64px;bottom:12px;transform:none;width:min(460px,38vw);max-height:none}}
 @media (max-width:899px){#cn{max-height:55vh}}
+.dayrow{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:10px 0}.dayb{background:rgba(255,255,255,.22);border:2px solid rgba(255,255,255,.6);border-radius:12px;padding:4px 2px;font-weight:900;font-size:13px;display:flex;flex-direction:column;align-items:center}
+.dayb small{font-size:10px}.dayb b{font-size:18px}.dayb.got{opacity:.55}.dayb.now{background:#ffd84a;color:var(--ink);border-color:#fff;transform:scale(1.08)}
 </style>
 </head>
 <body>
@@ -309,7 +311,7 @@ html,body{background:#bfe4ff}
   <div class="card"><div class="coin">🪙 <span id="coins">0</span></div>
     <div style="margin-top:6px"><span class="lv" id="lvTag">Lv.1</span> <b id="baseName"></b></div>
     <div class="small" id="baseDesc"></div>
-    <div class="small" id="petInfo" style="margin-top:6px"></div></div>
+    <div class="small" id="petInfo" style="margin-top:6px"></div><div class="small" id="streakTag" style="margin-top:4px"></div></div>
   <div class="card" id="goalBox" style="cursor:pointer"></div>
   <div class="card" id="shieldBox"></div>
   <button class="btn go" id="play" style="font-size:24px;padding:16px">🗺️ 出發探險</button>
@@ -582,7 +584,8 @@ function renderHome(){
   $('#goalBox').innerHTML = goalHtml(true); $('#goalBox').onclick = goMap;
   $('#shieldBox').innerHTML = shieldHtml();
   $('#up').innerHTML = nx ? `🔨 升級 Lv.${D.lv+1}<br><small>🪙 ${nx.cost}</small>` : '👑 已滿級'; $('#up').disabled = !nx || D.coins < nx.cost;
-  $('#egg').innerHTML = `🥚 扭蛋<br><small>🪙 ${GACHA}</small>`; $('#egg').disabled = D.coins < GACHA || G.eggT > 0;
+  const fe = +D.freeEgg || 0; $('#egg').innerHTML = fe ? `🎁 免費扭蛋<br><small>還有 ${fe} 次</small>` : `🥚 扭蛋<br><small>🪙 ${GACHA}</small>`; $('#egg').disabled = (!fe && D.coins < GACHA) || G.eggT > 0;
+  $('#streakTag').innerHTML = dailyTag();
   $('#who').textContent = SESSION ? (SESSION.guest ? '🎮 試玩帳號（只存在這台電腦）' : '👤 ' + SESSION.user) : '';
   $('#dexBtn').textContent = `📕 夥伴圖鑑 ${PETS.filter(x => D.pets[x[0]]).length} / ${PETS.length}`;
 }
@@ -653,7 +656,27 @@ function endBattle(win){
     <p style="font-weight:900;font-size:19px">答對 ${G.correct} / ${G.answered} 題・🪙 +${G.earned}</p><div class="small">${win?'基地守住了！用金幣升級基地、抽夥伴吧':'別灰心，升級基地再挑戰一次！'}</div>${goalHtml()}
     <div class="row"><button class="btn go" id="back">回地圖</button></div>`); $('#back').onclick = goMap;
 }
-function goHome(){ closeModal(); hideAll(); G.mode = 'home'; active = scene; $('#home').classList.remove('hidden'); renderHome(); setTimeout(checkEvolve, 700); }
+function goHome(){ closeModal(); hideAll(); G.mode = 'home'; active = scene; $('#home').classList.remove('hidden'); renderHome(); setTimeout(checkEvolve, 700); setTimeout(checkDaily, 1000); }
+// 每日簽到：每天第一次回到基地領獎勵，連續越多天越多；第 7 天送免費扭蛋，每 14 天再加碼
+const DAILY = [20, 30, 40, 50, 60, 70, 100];
+function dayStr(d){ return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); }
+function dailyTag(){ const d = D.daily || {}, today = dayStr(new Date()), y = dayStr(new Date(Date.now() - 864e5));
+  return d.last === today ? `🔥 連續簽到 <b>${d.streak}</b> 天` : d.last === y ? `🔥 連續 ${d.streak} 天・今天還沒簽到` : '📅 今天還沒簽到'; }
+function checkDaily(){
+  if (window.FA_NO_DAILY || G.mode !== 'home' || !$('#modal').classList.contains('hidden') || !SESSION) return;   // FA_NO_DAILY：只給自動測試用
+  const today = dayStr(new Date()), y = dayStr(new Date(Date.now() - 864e5)), d = D.daily || {};
+  if (d.last === today) return;
+  const streak = d.last === y ? (+d.streak || 0) + 1 : 1, k = (streak - 1) % 7, big = streak % 14 === 0, egg = k === 6, coins = DAILY[k] + (big ? 100 : 0);
+  D.daily = { last:today, streak, best:Math.max(streak, +d.best || 0) }; D.coins += coins; if (egg) D.freeEgg = (+D.freeEgg || 0) + 1; save(); renderHome();
+  SFX.win(); for (let i = 0; i < 3; i++) after(.25 * i, () => coinSpray(new THREE.Vector3(rnd(-3,3), 7, rnd(0,4)), 14, egg));
+  openModal(`<div class="big">📅</div><div class="title">每日簽到・第 ${streak} 天！</div>
+    <div class="dayrow">${DAILY.map((c, i) => `<div class="dayb ${i < k ? 'got' : i === k ? 'now' : ''}"><small>第 ${i + 1} 天</small><b>${i === 6 ? '🎁' : '🪙'}</b>${c}</div>`).join('')}</div>
+    <p style="font-weight:900;font-size:19px">🪙 +${coins}${egg ? '　＋ 🎁 免費扭蛋 1 次' : ''}${big ? '<br>🏆 連續 ' + streak + ' 天大寶箱加碼 🪙 100！' : ''}</p>
+    <div class="small">明天再來就是第 ${streak + 1} 天，獎勵更多！中斷一天就從第 1 天重新算。</div>
+    <div class="small" style="margin-top:6px;opacity:.85">⚠️ 連續 20 天沒有來玩、而且答題不到 80 題的帳號，會被停用，讓給想玩的小朋友。</div>
+    <div class="row"><button class="btn go" id="dayOk">太好了！</button></div>`);
+  $('#dayOk').onclick = () => { closeModal(); renderHome(); };
+}
 // 進化動畫：回到基地時才播放，不打斷答題
 function checkEvolve(){
   const id = G.evolve; if (!id || G.mode !== 'home' || !$('#modal').classList.contains('hidden')) return; G.evolve = null;
@@ -667,7 +690,7 @@ function openModal(h){ $('#card').innerHTML = h; $('#modal').classList.remove('h
 function closeModal(){ $('#modal').classList.add('hidden'); }
 function upgrade(){ const nx = BASES[D.lv]; if (!nx || D.coins < nx.cost) return; D.coins -= nx.cost; D.lv++; save(); buildBase(); SFX.build(); burst(new THREE.Vector3(0,6,1),50,[0xffd23f,0x39e6ff,0xff4d8d]); toast(`🎉 升級成 ${nx.n}！${nx.d}`,3000); renderHome(); }
 function roll(){ D.pity = (D.pity||0)+1; const x = Math.random()*100; let r = x<5?'M':x<20?'E':x<50?'R':'C'; if (D.pity>=PITY && (r==='C'||r==='R')) r='E'; if (r==='E'||r==='M') D.pity=0; const pool = PETS.filter(p=>p[3]===r); return pool[Math.floor(Math.random()*pool.length)]; }
-function gacha(){ if (D.coins < GACHA || G.eggT > 0) return; D.coins -= GACHA; const p = roll(), had = D.pets[p[0]]||0; D.pets[p[0]] = had+1; if (had) addPetXp(p[0], 20); if (!D.petOn) D.petOn = p[0]; save(); G.eggT = 1.5; G.eggPet = [p,had]; renderHome(); SFX.laser(); }
+function gacha(){ const free = (+D.freeEgg || 0) > 0; if ((!free && D.coins < GACHA) || G.eggT > 0) return; if (free) D.freeEgg = D.freeEgg - 1; else D.coins -= GACHA; const p = roll(), had = D.pets[p[0]]||0; D.pets[p[0]] = had+1; if (had) addPetXp(p[0], 20); if (!D.petOn) D.petOn = p[0]; save(); G.eggT = 1.5; G.eggPet = [p,had]; renderHome(); SFX.laser(); }
 function revealEgg(){ const [p,had] = G.eggPet, r = p[3]; SFX.gacha(r); egg.position.y = -20; spot.intensity = 0; burst(new THREE.Vector3(-4.5,3,6.2), r==='M'?90:r==='E'?50:24, [0xffffff,RAR[r][1]==='#dfe3ec'?0xffd23f:new THREE.Color(RAR[r][1]).getHex(),0xffd23f]); if (r==='M') for (let i=0;i<3;i++) after(.4*i,()=>coinSpray(new THREE.Vector3(rnd(-5,5),8,rnd(0,5)),24,true)); setTimeout(()=>speak(p[1]),350);
   openModal(`<div class="title en">${{M:'🌈 MYTHICAL!!!',E:'💜 EPIC!',R:'💙 Rare!',C:'🎉 Get!'}[r]}</div><div class="frame r-${r}"><div class="big">${p[6]}</div><div class="en" style="font-size:26px">${esc(p[1])}</div><div style="font-weight:900">${p[2]}</div></div><div><span class="rar" style="background:${RAR[r][1]};color:${r==='C'?'#10162f':'#fff'}">${RAR[r][0]}</span></div><div class="small" style="margin-top:8px">${ELEM[p[7]][0]} ${ELEM[p[7]][1]}屬性・${had?'重複了！經驗 +20（Lv.'+petLv(p[0])+'）':'🆕 新夥伴！'}・出戰金幣 +${Math.round(petBonus(p)*100)}%</div><div class="row"><button class="btn go" id="useP">⚔️ 讓牠出戰</button><button class="btn" id="noP">收進圖鑑</button></div>`);
   $('#useP').onclick = () => { D.petOn = p[0]; save(); buildPet(); closeModal(); renderHome(); setTimeout(checkEvolve, 400); }; $('#noP').onclick = () => { closeModal(); renderHome(); setTimeout(checkEvolve, 400); }; }
@@ -786,8 +809,16 @@ ISLANDS.forEach((isl, i) => {
   [rock, top, ic, lb].forEach(o => { o.userData.id = isl.id; mapHits.push(o); }); Object.assign(isl, { ic, lb, top, rock });
   mapS.add(g); isl.g = g;
 });
+// 地圖上的「我」：站在最後去玩的那座島上
+const mapMe = new THREE.Group(); mapS.add(mapMe);
+function refreshMapMe(){
+  mapMe.clear(); const isl = ISLANDS.find(i => i.id === D.mapAt && isOpen(i)) || ISLANDS[0];
+  const av = buildAvatar(D.avatar); av.scale.setScalar(.9); mapMe.add(av); mapMe.userData.isl = isl;
+  const tag = canvasSprite(512,128); drawSprite(tag, '⭐ 我在這裡', { bg:'#ffd84a', color:'#2a1470', size:58 }); tag.scale.set(5.2,1.3,1); tag.position.y = 7.4; mapMe.add(tag);
+}
 function mapUpdate(dt){
   ISLANDS.forEach((isl, i) => { isl.g.position.y = Math.sin(G.time*1.2 + i)*.6; });
+  const mi = mapMe.userData.isl; if (mi && mi.g) { const g = mi.g.position, ox = 2.4, oz = 2.2; mapMe.position.set(g.x + ox, g.y + 1.2 + Math.abs(Math.sin(G.time * 3)) * .35, g.z + oz); mapMe.lookAt(camera.position.x, mapMe.position.y, camera.position.z); }
   const pw = innerWidth > 760 ? Math.min(380, innerWidth) : 0, a = G.time*.07, R = pw ? 54 : 42;
   camera.position.set(Math.sin(a)*R, pw ? 28 : 23, Math.cos(a)*R); camera.lookAt(0,1,0);   // 左邊面板的寬度：把 3D 畫面往右移，島才不會被蓋住
   if (pw) camera.setViewOffset(innerWidth, innerHeight, -pw / 2, 0, innerWidth, innerHeight); else if (camera.view && camera.view.enabled) camera.clearViewOffset();
@@ -795,7 +826,7 @@ function mapUpdate(dt){
 function goMap(){
   closeModal(); G.mode = 'map'; G.locked = true; active = mapS; if ('speechSynthesis' in window) speechSynthesis.cancel();
   ['#home','#hud','#q','#lq','#radar','#wv','#pz','#pt','#rd','#cn'].forEach(s => $(s).classList.add('hidden')); $('#fever').classList.remove('on');
-  const news = checkUnlocks(); refreshMapMarks();
+  const news = checkUnlocks(); refreshMapMarks(); refreshMapMe();
   $('#mapList').innerHTML = ISLANDS.map(i => { const open = isOpen(i);
     return `<button class="isl ${open ? '' : 'soon'}" data-id="${i.id}"><span>${open ? i.icon : '🔒'}</span><div><b>${i.zh}</b><small>${open ? i.sub : (questDone(i.id) ? '✅ 任務完成！新島即將開放' : '🔒 完成下面的任務就能解鎖') + '・' + i.sub}</small>${open ? '' : `<div class="qmini">${questRows(i.id).map(([c, n, t]) => `${c >= n ? '✅' : '⬜'} ${t}（${Math.min(c, n)}/${n}）`).join('<br>')}</div>`}</div></button>`; }).join('');
   const nxt = ISLANDS.find(i => !questDone(i.id));
@@ -807,7 +838,7 @@ function goMap(){
 function enterIsland(id){
   const isl = ISLANDS.find(i => i.id === id); SFX.click();
   if (!isOpen(isl)) return showQuest(isl);
-  $('#map').classList.add('hidden');
+  D.mapAt = id; $('#map').classList.add('hidden');
   if (id === 'tower') startBattle(); else if (id === 'portal') startPortal(); else if (id === 'village') openVillage(); else if (id === 'factory') { openVillage(); startVillage('', 'build'); } else if (id === 'plaza') startPlaza(); else if (id === 'paint') startPaint(); else if (id === 'radio') startRadio(); else if (id === 'cinema') startCinema();
 }
 canvas.addEventListener('pointerdown', e => {
@@ -2176,7 +2207,7 @@ $('#play').onclick = goMap; $('#teamBtn').onclick = openTeam; $('#tmBack').oncli
 $('#tabLogin').onclick = () => setRegMode(false); $('#tabReg').onclick = () => setRegMode(true); $('#aGo').onclick = submitAuth; $('#aGuest').onclick = guest;
 ['#aUser','#aPass','#aPass2','#aCode'].forEach(id => $(id).addEventListener('keydown', e => { if (e.key === 'Enter') submitAuth(); })); $('#lqPlay').onclick = playListen; $('#up').onclick = upgrade; $('#egg').onclick = gacha; $('#dexBtn').onclick = showDex; $('#radar').onclick = useRadar;
 withCoins(Object.assign(D, blankD())); buildBase(); buildPet(); applyTier(); bootAuth(); camera.position.copy(camPos); requestAnimationFrame(frame);
-window.__fa = { startCinema, CN, CN_STORIES, cnCheck, cnFree, cnFinish, cnAsk, startRadio, RD, rdCheck, rdMakeForm, RD_NUMW, startPaint, PT, ptPickColor, ptPickObj, ptTry, PT_TYPES, PT_SLOTS, quitRound, QUESTS, questRows, questDone, isOpen, checkUnlocks, shieldOf, qpInit, roundDone, startPlaza, PZ, pzPickName, pzPickPerson, PZ_FEATS, PETS, petLv, petXp, petStage, petName, addPetXp, checkEvolve, coinGain, buildPet, get petG(){ return petG; }, G, D, Q, TM, openTeam, teamCall, soloBoss, WV, get WORDS(){ return WORDS; }, get UNITS(){ return UNITS; }, openVillage, startVillage, showWordCard, linkWords, openWordDex, wSlots, openBoard, BD, renderBoard, podG, guest, showAuth, submitAuth, setRegMode, openWardrobe, pickWard, wardDone, buildAvatar, WARD, logout, bootAuth, push, NET, get session(){ return SESSION; }, LISTEN, PL, ISLANDS, goMap, enterIsland, pickPortal, get active(){ return active === scene ? 'main' : active === mapS ? 'map' : 'portal'; }, update, answer, startBattle, upgrade, gacha, goHome, get tier(){ return tier; }, set tier(v){ tier = v; applyTier(); }, renderer };
+window.__fa = { mapMe, refreshMapMe, checkDaily, dailyTag, dayStr, startCinema, CN, CN_STORIES, cnCheck, cnFree, cnFinish, cnAsk, startRadio, RD, rdCheck, rdMakeForm, RD_NUMW, startPaint, PT, ptPickColor, ptPickObj, ptTry, PT_TYPES, PT_SLOTS, quitRound, QUESTS, questRows, questDone, isOpen, checkUnlocks, shieldOf, qpInit, roundDone, startPlaza, PZ, pzPickName, pzPickPerson, PZ_FEATS, PETS, petLv, petXp, petStage, petName, addPetXp, checkEvolve, coinGain, buildPet, get petG(){ return petG; }, G, D, Q, TM, openTeam, teamCall, soloBoss, WV, get WORDS(){ return WORDS; }, get UNITS(){ return UNITS; }, openVillage, startVillage, showWordCard, linkWords, openWordDex, wSlots, openBoard, BD, renderBoard, podG, guest, showAuth, submitAuth, setRegMode, openWardrobe, pickWard, wardDone, buildAvatar, WARD, logout, bootAuth, push, NET, get session(){ return SESSION; }, LISTEN, PL, ISLANDS, goMap, enterIsland, pickPortal, get active(){ return active === scene ? 'main' : active === mapS ? 'map' : 'portal'; }, update, answer, startBattle, upgrade, gacha, goHome, get tier(){ return tier; }, set tier(v){ tier = v; applyTier(); }, renderer };
 </script>
 </body>
 </html>
