@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <!-- Flyers Academy 飛行學院 — 創作：Chris & Ian
      © 2026 Chris & Ian. All rights reserved. 僅供個人教學使用，未經同意請勿轉載、散布或商業使用。 -->
 <html lang="zh-Hant">
@@ -226,6 +226,9 @@ html,body{background:#bfe4ff}
 .hpbar{background:rgba(255,255,255,.3);border:2px solid #fff}
 .xpbar{display:inline-block;width:84px;height:11px;background:rgba(255,255,255,.3);border:2px solid #fff;border-radius:8px;overflow:hidden;vertical-align:middle}.xpbar i{display:block;height:100%;background:linear-gradient(90deg,#ffd84a,#ff6fae)}
 .frame.evo{animation:evo 1.1s cubic-bezier(.3,1.6,.5,1)}@keyframes evo{0%{transform:scale(.2) rotate(-25deg);filter:brightness(4)}60%{transform:scale(1.15) rotate(4deg);filter:brightness(1.6)}}
+.topbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-4px -4px 0;padding:4px;border-radius:18px}
+.topbar .back{padding:8px 14px;font-size:16px;white-space:nowrap;flex:none}
+#map .topbar,#board .topbar,#team .topbar,#wvUnits .topbar{background:linear-gradient(180deg,rgba(110,92,255,.97),rgba(130,100,255,.9))}
 </style>
 </head>
 <body>
@@ -250,7 +253,7 @@ html,body{background:#bfe4ff}
   <div class="small credit">✨ 創作：Chris &amp; Ian　© 2026</div>
 </div>
 
-<div id="map" class="hidden"><div class="logo" style="font-size:36px">ISLAND <span>MAP</span></div><div class="small">選一座島出發，也可以直接點 3D 的島</div><div id="mapList"></div><button class="btn" id="mapBack">🏰 回基地</button></div>
+<div id="map" class="hidden"><div class="topbar"><div class="logo" style="font-size:36px">ISLAND <span>MAP</span></div><button class="btn go back" id="mapBack">🏰 回基地</button></div><div class="small">選一座島出發，也可以直接點 3D 的島</div><div id="mapList"></div></div>
 <div id="lq" class="hidden"><div id="lqTag"></div><div id="lqQ"></div><button class="btn" id="lqPlay"></button><div id="lqOpts"></div><div id="lqTr" class="hidden"></div></div>
 <div id="hud" class="hidden"><div id="hearts"></div><div id="wave"></div><div class="combo"><div id="comboFill"></div><div id="comboTxt"></div></div><div id="hudCoin"></div></div>
 <div id="q" class="hidden"><div id="danger"><div id="dangerFill"></div></div><div id="tag"></div><div id="prompt"></div><div id="opts"></div><div id="exp" class="hidden"></div></div>
@@ -266,10 +269,10 @@ html,body{background:#bfe4ff}
   <div class="small credit" style="text-align:center;margin-top:12px">✨ 創作：Chris &amp; Ian　© 2026</div></div></div>
 <div id="ward" class="hidden"><div id="wHello"></div><div class="small">拖曳角色可以轉身看看</div><div id="wTabs"></div><div id="wGrid"></div><div class="small" id="wCoins"></div>
   <div class="row" style="margin-top:auto"><button class="btn" id="wRand">🎲 隨機</button><button class="btn go" id="wDone">完成 ▶</button></div></div>
-<div id="board" class="hidden"><div class="logo" style="font-size:36px">🏆 <span>RANKING</span></div><div id="bTabs"></div><div class="small" id="bTip"></div><div id="bList"></div>
-  <div class="row" style="margin-top:auto"><button class="btn" id="bRef">🔄 重新整理</button><button class="btn go" id="bBack">🏰 回基地</button></div></div>
+<div id="board" class="hidden"><div class="topbar"><div class="logo" style="font-size:36px">🏆 <span>RANKING</span></div><button class="btn go back" id="bBack">🏰 回基地</button></div><div id="bTabs"></div><div class="small" id="bTip"></div><div id="bList"></div>
+  <div class="row" style="margin-top:auto"><button class="btn" id="bRef">🔄 重新整理</button></div></div>
 <div id="wvUnits" class="hidden"></div>
-<div id="team" class="hidden"><div class="logo" style="font-size:32px">👥 <span>TEAM</span></div><div id="tmBody"></div><button class="btn go" id="tmBack">🏰 回基地</button></div>
+<div id="team" class="hidden"><div class="topbar"><div class="logo" style="font-size:32px">👥 <span>TEAM</span></div><button class="btn go back" id="tmBack">🏰 回基地</button></div><div id="tmBody"></div></div>
 <div id="wv" class="hidden"><div id="wvTag"></div><div id="wvPrompt"></div><div id="wvOpts"></div><div id="wvTiles" class="hidden"></div><div id="wvCard" class="hidden"></div></div>
 <div id="net" class="hidden"></div>
 <div id="toast"></div>
@@ -1240,12 +1243,11 @@ function openVillage(){
   SFX.click(); hideAll(); G.mode = 'village'; G.locked = true; active = wordS; wvRefreshActors(); wvSetSlots('none', []);
   const today = dayNum(), due = WORDS.filter(w => { const s = (D.words || {})[w.id]; return s && s[1] <= today && s[0] < 5; }).length, total = Object.keys(D.words || {}).length;
   try { WV.level = localStorage.getItem('fa_wlevel') || 'F'; } catch (e) {}
-  $('#wvUnits').innerHTML = `<div class="logo" style="font-size:32px">WORD <span>VILLAGE</span></div><div class="small">幫村民解決問題，把單字怪獸收進圖鑑！已收集 ${total} / ${WORDS.length}</div>
+  $('#wvUnits').innerHTML = `<div class="topbar"><div class="logo" style="font-size:32px">WORD <span>VILLAGE</span></div><button class="btn back" id="wvBack">🗺️ 回地圖</button></div><div class="small">幫村民解決問題，把單字怪獸收進圖鑑！已收集 ${total} / ${WORDS.length}</div>
     <button class="btn go" id="wvToday" style="font-size:19px">🌟 今日冒險${due ? `（有 ${due} 隻怪獸回來了）` : ''}</button>
     <div class="small">難度：</div><div id="wvLv">${Object.keys(LVL).map(k => `<button class="wt ${WV.level === k ? 'on' : ''}" data-l="${k}">${LVL[k]}（${k === 'A' ? WORDS.length : WORDS.filter(w => w.lvl === k).length}）</button>`).join('')}</div>
     <button class="btn" id="wvDex">📕 單字怪獸圖鑑</button><div class="small" style="margin-top:4px">或選老師正在教的單元：</div>
-    <div id="wvList">${UNITS.filter(u => wvUnitStats(u).n).map(u => { const st = wvUnitStats(u); return `<button class="isl" data-u="${esc(u)}"><span>${st.got >= st.n ? '🏅' : '📘'}</span><div><b>${esc(UNIT_ZH[u] || u)}</b><small>${esc(u)}・收集 ${st.got}/${st.n}・金卡以上 ${st.gold}</small></div></button>`; }).join('')}</div>
-    <button class="btn" id="wvBack">🗺️ 回地圖</button>`;
+    <div id="wvList">${UNITS.filter(u => wvUnitStats(u).n).map(u => { const st = wvUnitStats(u); return `<button class="isl" data-u="${esc(u)}"><span>${st.got >= st.n ? '🏅' : '📘'}</span><div><b>${esc(UNIT_ZH[u] || u)}</b><small>${esc(u)}・收集 ${st.got}/${st.n}・金卡以上 ${st.gold}</small></div></button>`; }).join('')}</div>`;
   $('#wvUnits').classList.remove('hidden');
   $('#wvToday').onclick = () => startVillage(''); $('#wvDex').onclick = () => openWordDex(''); $('#wvBack').onclick = goMap;
   document.querySelectorAll('#wvList .isl').forEach(b => b.onclick = () => startVillage(b.dataset.u));
