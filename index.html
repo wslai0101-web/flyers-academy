@@ -327,6 +327,18 @@ html,body{background:#bfe4ff}
 #exp{flex-wrap:wrap}#exp>span{flex:1 1 60%}.whyBox{width:100%;margin-top:8px}.whyB,.sentGo{width:100%;font-size:15px;padding:8px}.whyOut .aiCard,.sentOut .aiCard{margin-top:8px}#exp .whyOut{max-height:34vh;overflow:auto}
 .sentIn{width:100%;border-radius:16px;border:3px solid #d9ceff;padding:8px 12px;font-size:18px;font-weight:700;margin-bottom:6px;-webkit-user-select:text;user-select:text;font-family:inherit}
 .rep{text-align:left;margin-top:8px}.repN{display:flex;gap:8px;justify-content:space-between;background:#f3f0ff;border-radius:12px;padding:6px 10px;margin-bottom:6px}.repN b{color:#6d4ff2;font-size:20px}
+#sb{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);width:min(880px,calc(100% - 20px));padding:10px 14px 14px;max-height:56vh;overflow:auto;background:linear-gradient(160deg,#7d8bff 0%,#9b72ff 55%,#d67bff 100%);border:4px solid #fff;border-radius:28px;box-shadow:0 10px 0 rgba(90,60,190,.45),0 18px 40px rgba(70,40,150,.35)}
+@media (min-width:900px){#sb{left:auto;right:12px;top:12px;bottom:12px;transform:none;width:min(500px,42vw);max-height:none}}
+.sbTop{display:flex;align-items:center;gap:10px;justify-content:space-between;font-weight:900}.sbTop .btn{padding:6px 12px;font-size:15px}
+#sbTx{background:#fff;color:var(--ink);border-radius:18px;padding:8px 12px;margin:8px 0;box-shadow:0 5px 0 #3a22a8}.sbL{font-size:clamp(19px,2vw,24px);font-weight:800;line-height:1.55;padding:3px 8px;border-radius:12px;transition:background .2s}.sbL.on{background:#ffe680}.sbL .wl{border-bottom-color:#b9a8ff}.gw{border-bottom:2px dotted #ff9f43;cursor:help}.sbL .mini{background:#efeaff;color:var(--ink);font-size:13px}
+#sbZh{font-size:15px;padding:6px 14px}#sbZt{background:#f3f0ff;color:var(--ink);border-radius:14px;padding:8px 12px;margin-top:8px;font-weight:700;line-height:1.6}#sb .row{margin-top:8px}#sb .row .btn{font-size:17px;padding:10px 14px}#sb .btn:disabled{opacity:.45}#sbO .lopt{width:100%;margin-top:8px}
+.sbStar{font-size:44px;text-align:center}.sbStar i,.bks i{opacity:.22;filter:grayscale(1);font-style:normal}.sbSay{font-size:22px;font-weight:900;color:#1b6b3a;margin:6px 0}#sbMic.on{background:#ff6f91}.pulse{animation:glowy 1s ease-in-out infinite}
+.rwI{border-top:1px dashed #cfc6ff;padding:7px 0;text-align:left}.rwI summary{cursor:pointer;font-weight:700;line-height:1.6}.rwI summary em{font-style:normal;background:#1f9c55;color:#fff;border-radius:10px;padding:1px 8px;font-size:13px;margin-left:4px}.rwOs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.rwO{font:inherit;font-weight:800;font-size:15px;text-align:left;background:#f3f0ff;color:var(--ink);border:2px solid #b9a8ff;border-radius:14px;padding:8px 12px;cursor:pointer}.rwO.on{background:#ffe680;border-color:#ff9f43}.rwO:disabled{cursor:default;opacity:.65}
+.rpbar{height:10px;border-radius:8px;background:#e5e0ff;overflow:hidden;margin:6px 0}.rpbar i{display:block;height:100%;background:linear-gradient(90deg,#ffb938,#ff6f91);border-radius:8px}
+#sl{position:fixed;inset:0;overflow:auto;background:linear-gradient(180deg,#7d8bff 0%,#9b72ff 60%,#d67bff 100%)}#slIn{max-width:1080px;margin:0 auto;padding:14px 16px 40px}.slTop{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.slTop .btn{font-size:16px;padding:9px 14px}
+.slLv{font-weight:900;font-size:20px;margin:16px 0 8px}.bkg{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}.bk{background:#fff;color:var(--ink);border:0;border-radius:20px;padding:10px;font-family:inherit;box-shadow:0 6px 0 #3a22a8;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}.bk:active{transform:translateY(4px);box-shadow:0 2px 0 #3a22a8}
+.bk b{font-size:17px}.bk span{font-size:14px;color:#6b5f99}.bkc{width:100%;height:96px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:56px}.bk1{background:linear-gradient(135deg,#b8f5c8,#7fe08a)}.bk2{background:linear-gradient(135deg,#ffe9a8,#ffc04d)}.bk3{background:linear-gradient(135deg,#ffc2dc,#ff7fb0)}.bks{font-size:18px}
 </style>
 </head>
 <body>
@@ -342,9 +354,11 @@ html,body{background:#bfe4ff}
     <div style="margin-top:6px"><span class="lv" id="lvTag">Lv.1</span> <b id="baseName"></b></div>
     <div class="small" id="baseDesc"></div>
     <div class="small" id="petInfo" style="margin-top:6px"></div><div class="small" id="streakTag" style="margin-top:4px"></div></div>
+  <div class="card" id="rpBox" style="cursor:pointer"></div>
   <div class="card" id="goalBox" style="cursor:pointer"></div>
   <div class="card" id="shieldBox"></div>
   <button class="btn go" id="play" style="font-size:24px;padding:16px">🗺️ 出發探險</button>
+  <button class="btn buy" id="storyBtn" style="font-size:20px;padding:13px">📖 故事圖書館</button>
   <div class="rowb"><button class="btn buy" id="up"></button><button class="btn egg" id="egg"></button></div>
   <div class="rowb"><button class="btn" id="dexBtn">📕 夥伴圖鑑</button><button class="btn buy" id="boardBtn">🏆 排行榜</button></div>
   <button class="btn go hidden" id="repBtn">📊 我的學習報告</button>
@@ -370,6 +384,7 @@ html,body{background:#bfe4ff}
 <div class="row" style="margin-top:6px"><button class="btn" id="cnCheckBtn">✔ 檢查</button><button class="btn go" id="cnDone">完成這篇 ▶</button></div>
 <button class="btn buy" id="cnGuide" style="width:100%;margin-top:8px">🧭 不會寫？一步一步引導我</button><div id="cnGd"></div>
 <button class="btn egg hidden" id="cnAiBtn" style="width:100%;margin-top:8px"></button><div id="cnRes"></div><div id="cnAi"></div></div>
+<div id="sl" class="hidden"><div id="slIn"></div></div><div id="sb" class="hidden"></div>
 <div id="rd" class="hidden"><div id="rdTag"></div><div id="rdQ"></div><button class="btn" id="rdPlay"></button><div id="rdForm"></div><button class="btn go" id="rdCheck">✔ 檢查表格</button><div id="rdTr" class="hidden"></div></div>
 <div id="pt" class="hidden"><div id="ptTag"></div><div id="ptQ"></div><button class="btn" id="ptPlay"></button><div id="ptPal"></div><div id="ptObj"></div><div id="ptWrite" class="hidden"><input id="ptIn" maxlength="14" autocomplete="off" placeholder="把聽到的字打在這裡"><button class="btn go" id="ptOk">✔ 寫上去</button></div><div id="ptTr" class="hidden"></div></div>
 <div id="pz" class="hidden"><div id="pzTag"></div><div id="pzQ"></div><button class="btn" id="pzPlay"></button><div class="small" style="margin-top:6px">名字：</div><div id="pzNames"></div><div class="small">人：</div><div id="pzPeople"></div><div id="pzTr" class="hidden"></div></div>
@@ -632,7 +647,7 @@ function renderHome(){
   if (p) { const lv = petLv(p[0]), x = petXp(p[0]), a = PET_XP[lv-1], b = PET_XP[lv];
     $('#petInfo').innerHTML = `${p[6]} 出戰夥伴：<b>${esc(petName(p))}</b> ${p[2]} ${ELEM[p[7]][0]}<br><span class="lv">Lv.${lv}</span> 金幣 +${Math.round(petBonus(p)*100)}% ` + (lv < 10 ? `<span class="xpbar"><i style="width:${Math.round((x-a)/(b-a)*100)}%"></i></span> 再答對 ${b-x} 題升級${lv === 4 || lv === 9 ? '（會進化！）' : ''}` : '👑 最終進化');
   } else $('#petInfo').textContent = '🥚 還沒有夥伴，去抽扭蛋吧！';
-  $('#repBtn').classList.toggle('hidden', !aiPlus()); $('#goalBox').innerHTML = goalHtml(true); $('#goalBox').onclick = goMap;
+  $('#repBtn').classList.toggle('hidden', !aiPlus()); $('#rpBox').innerHTML = rpHtml(); $('#rpBox').onclick = openRewards; $('#goalBox').innerHTML = goalHtml(true); $('#goalBox').onclick = goMap;
   $('#shieldBox').innerHTML = shieldHtml();
   $('#up').innerHTML = nx ? `🔨 升級 Lv.${D.lv+1}<br><small>🪙 ${nx.cost}</small>` : '👑 已滿級'; $('#up').disabled = !nx || D.coins < nx.cost;
   const fe = +D.freeEgg || 0; $('#egg').innerHTML = fe ? `🎁 免費扭蛋<br><small>還有 ${fe} 次</small>` : `🥚 扭蛋<br><small>🪙 ${GACHA}</small>`; $('#egg').disabled = (!fe && D.coins < GACHA) || G.eggT > 0;
@@ -775,7 +790,7 @@ function update(dt){
   // 扭蛋動畫
   if (G.eggT > 0) { G.eggT -= dt; egg.position.y = 2.2; egg.rotation.z = Math.sin(G.time*38)*.32*(1.6-G.eggT); spot.intensity = 3+Math.sin(G.time*20)*1.6; if (G.eggT <= 0) { G.eggT = 0; revealEgg(); } }
   updateFx(dt); if (![mapS, plazaS, paintS, radioS, cinS, spS, vcS].includes(active) && camera.view && camera.view.enabled) camera.clearViewOffset();
-  if (active === scene) updateCamera(dt); else if (active === mapS) mapUpdate(dt); else if (active === avS) wardUpdate(dt); else if (active === boardS) boardUpdate(dt); else if (active === wordS) villageUpdate(dt); else if (active === teamS) teamUpdate(dt); else if (active === plazaS) plazaUpdate(dt); else if (active === paintS) paintUpdate(dt); else if (active === radioS) radioUpdate(dt); else if (active === cinS) cinemaUpdate(dt); else if (active === spS) stationUpdate(dt); else if (active === vcS) volcanoUpdate(dt); else portalUpdate(dt);
+  if (active === scene) updateCamera(dt); else if (active === mapS) mapUpdate(dt); else if (active === avS) wardUpdate(dt); else if (active === boardS) boardUpdate(dt); else if (active === wordS) villageUpdate(dt); else if (active === teamS) teamUpdate(dt); else if (active === plazaS) plazaUpdate(dt); else if (active === paintS) paintUpdate(dt); else if (active === radioS) radioUpdate(dt); else if (active === cinS) cinemaUpdate(dt); else if (active === spS) stationUpdate(dt); else if (active === vcS) volcanoUpdate(dt); else if (active === stS) storyUpdate(dt); else portalUpdate(dt);
 }
 const dyingList = [];
 const camPos = new THREE.Vector3(14,10,20), camLook = new THREE.Vector3(0,3,1);
@@ -1108,7 +1123,7 @@ function setSession(s){ SESSION = s; try { s ? localStorage.setItem(SESS_KEY, JS
 
 /* ---------- 登入畫面 ---------- */
 let regMode = false, needCode = false;
-function hideAll(){ if (window.SP_STOP) window.SP_STOP(); ['#home','#map','#hud','#q','#lq','#pz','#pt','#rd','#cn','#sp','#vc','#radar','#ward','#auth','#board','#wv','#wvUnits','#team'].forEach(s => $(s).classList.add('hidden')); $('#fever').classList.remove('on'); closeModal(); }
+function hideAll(){ if (window.SP_STOP) window.SP_STOP(); ['#home','#map','#hud','#q','#lq','#pz','#pt','#rd','#cn','#sp','#vc','#sl','#sb','#radar','#ward','#auth','#board','#wv','#wvUnits','#team'].forEach(s => $(s).classList.add('hidden')); $('#fever').classList.remove('on'); closeModal(); }
 function showAuth(){
   hideAll(); G.mode = 'auth'; G.locked = true; active = scene; $('#auth').classList.remove('hidden'); setRegMode(false); showPass(false);
   try { if (!$('#aUser').value) $('#aUser').value = localStorage.getItem('fa_lastuser') || ''; } catch (e) {}
@@ -1173,7 +1188,7 @@ async function submitAuth(){
       catch (e) { if (e.message !== 'BUSY' || k >= 3) throw e; err(`現在很多人在連線，幫你排隊中…（${k + 1}/3）`); await new Promise(r => setTimeout(r, window.FA_SAVE_MS ? 20 : 2000 + Math.random() * 3000)); }
     }
     setSession({ user:d.user, token:d.token, rescue:d.rescue }); applyProgress(d.progress); $('#aPass').value = ''; $('#aPass2').value = '';
-    enterGame(regMode); setTimeout(initSkills, window.FA_SAVE_MS ? 50 : 4000); setTimeout(initAiPlus, window.FA_SAVE_MS ? 50 : 2500); if (d.resetDay) setTimeout(() => toast(`🔑 你的密碼在 ${d.resetDay} 重設過。如果不是你改的，請告訴老師！`, 4500), 2600);
+    enterGame(regMode); setTimeout(initSkills, window.FA_SAVE_MS ? 50 : 4000); setTimeout(initAiPlus, window.FA_SAVE_MS ? 50 : 2500); setTimeout(initRewards, window.FA_SAVE_MS ? 50 : 3200); if (d.resetDay) setTimeout(() => toast(`🔑 你的密碼在 ${d.resetDay} 重設過。如果不是你改的，請告訴老師！`, 4500), 2600);
     try { localStorage.setItem('fa_lastuser', d.user); } catch (e) {}
   } catch (e) { err(e.message === 'BUSY' ? '因為同時連線人數已達上限，暫時無法登入，請等 1～2 分鐘再試' : e.message === 'BAD' || e.message === 'NOAPI' || /fetch|network/i.test(e.message) ? '連線失敗，請檢查網路再試一次' : e.message); }
   $('#aGo').disabled = false;
@@ -1194,7 +1209,7 @@ async function bootAuth(){
   if (s && s.guest) { SESSION = s; applyProgress(null); return enterGame(false); }
   if (s && s.token && API_URL) {
     SESSION = s; applyProgress(null); enterGame(false);          // 先用這台裝置的備份進遊戲，再跟雲端同步
-    try { const d = await api('resume', { token:s.token }); setSession({ user:d.user, token:d.token, rescue:d.rescue }); applyProgress(d.progress); refreshAvatars(); buildBase(); buildPet(); if (G.mode === 'home') renderHome(); setTimeout(initSkills, 4000); setTimeout(initAiPlus, 2500); }
+    try { const d = await api('resume', { token:s.token }); setSession({ user:d.user, token:d.token, rescue:d.rescue }); applyProgress(d.progress); refreshAvatars(); buildBase(); buildPet(); if (G.mode === 'home') renderHome(); setTimeout(initSkills, 4000); setTimeout(initAiPlus, 2500); setTimeout(initRewards, 3200); }
     catch (e) { if (e.message === 'AUTH') logout(true); }
     return;
   }
@@ -2592,12 +2607,288 @@ function addSentence(box, w){
 const mdy = t => { const d = new Date(t); return (d.getMonth() + 1) + '/' + d.getDate(); };
 async function openReport(){
   const tok = SESSION && SESSION.token; SFX.click(); openModal('<div class="title">📊 我的學習報告</div><p id="repWait">🤖 AI 老師正在整理這週的紀錄，請等幾秒…</p><div class="row"><button class="btn" id="repX">關閉</button></div>'); $('#repX').onclick = closeModal; const alive = () => $('#repWait') && SESSION && SESSION.token === tok;
-  try { const d = await api('ai', { token:tok, op:'report', open:ISLANDS.filter(isOpen).map(i => i.zh) }); if (!alive()) return; const f = d.fb, pc = (a, b) => b ? Math.round(a / b * 100) + '%' : '—';
+  try { const d = await api('ai', { token:tok, op:'report', open:ISLANDS.filter(isOpen).map(i => i.zh).concat('故事圖書館') }); if (!alive()) return; const f = d.fb, pc = (a, b) => b ? Math.round(a / b * 100) + '%' : '—';
     if (!f) { $('#repWait').innerHTML = `這 7 天的題目還不夠多，<b>再答 ${d.need} 題</b>就可以看報告了！`; return; }
     openModal(`<div class="title">📊 我的學習報告</div><div class="small">${mdy(d.t)} 的報告・${d.next ? mdy(d.next) + ' 之後可以看新的' : `再答 ${d.need} 題就有新的報告`}</div><div class="aiCard rep"><div class="repN"><span>答題 <b>${f.n}</b></span><span>答對 <b>${pc(f.ok, f.n)}</b></span><span>前一週 <b>${pc(f.pok, f.pn)}</b></span></div><div>${esc(f.summary || '')}</div>
       <div class="aiFix"><b>👍 做得好</b>${(f.good || []).map(x => `<div>・${esc(x)}</div>`).join('')}</div><div class="aiFix"><b>🔧 要加強</b>${(f.weak || []).map(x => `<div>・${esc(x.what)}<div class="small">👉 ${esc(x.how)}</div></div>`).join('')}</div><div class="aiFix"><b>🗺️ 這週去這裡練</b>${(f.plan || []).map(x => `<div>・<b>${esc(x.island)}</b>：${esc(x.do)}</div>`).join('')}</div><div class="aiBetter">💖 ${esc(f.cheer || '')}</div><div class="small">由 AI 根據作答紀錄整理，給你和爸媽參考。</div></div><div class="row"><button class="btn go" id="repX">知道了</button></div>`); $('#repX').onclick = closeModal;
   } catch (e) { if (alive()) $('#repWait').textContent = aiErr(e); }
 }
+/* ================= 📖 故事圖書館：原創故事（非官方）=================
+ * 每篇：id、級別、英文名、中文名、封面、跟讀句 say、頁 pg、題目 qs（第一個選項是答案，畫面上會打亂）
+ * 每頁：bg 場景、c 角色（寵物編號，me＝小朋友自己）、p 道具圖、l 句子 [聲音, 英文, 第幾個角色在說話]、z 中文
+ */
+const STORIES = [
+{ id:"s01", lv:1, t:"The Big Jump", zh:"超級大跳躍", ic:"🏁", say:"I can try one more time.", pg:[
+  { bg:"game", c:["e1"], p:"🏁⭐", l:[["F","Bolt is a small tiger."],["F","He loves jumping games."],["F","Today he is playing a new game called Sky Jump."]], z:"Bolt 是一隻小老虎，很愛跳跳遊戲。今天他在玩一個新遊戲，叫做「天空跳躍」。" },
+  { bg:"game", c:["e1"], p:"🟦🟨🟥", l:[["F","Bolt jumps on the blue block."],["F","He jumps on the yellow block."],["F","Then he falls! Splash! He is in the water."]], z:"Bolt 跳上藍色方塊，又跳上黃色方塊。然後他掉下去了！撲通！他掉進水裡。" },
+  { bg:"game", c:["e1","a1"], p:"💧", l:[["M","This game is too difficult!",0],["F","Don't be sad. Look at the red block. It moves slowly. Wait, and then jump.",1]], z:"「這個遊戲太難了！」「別難過。看那個紅色方塊，它動得很慢。等一下，再跳。」" },
+  { bg:"game", c:["e1","a1"], p:"🟥⏱️", l:[["M","I can try one more time.",0],["F","Bolt waits. One, two, three, jump!"],["F","He is on the red block!"]], z:"「我可以再試一次。」Bolt 等著。一、二、三，跳！他站上紅色方塊了！" },
+  { bg:"game", c:["e1","a1"], p:"🏆🎉", l:[["F","Bolt gets to the end and takes the star."],["M","I fell ten times, but I learned ten things!",0]], z:"Bolt 到了終點，拿到星星。「我掉下去十次，但是我學到十件事！」" } ],
+  qs:[["What is the name of the game?",["Sky Jump","Red Block","Water Star"],"第 1 頁：a new game called Sky Jump"],["Why does Bolt fall into the water?",["He can't get to the red block.","He wants to swim.","The kitten pushes him."],"他跳過藍色、黃色，到紅色方塊時掉下去"],["What does the kitten tell Bolt to do?",["Wait, and then jump","Stop the game","Run faster"],"Wait, and then jump.（等一下，再跳）"]] },
+{ id:"s02", lv:1, t:"The Singing Egg", zh:"會唱歌的蛋", ic:"🥚", say:"What is inside the egg?", pg:[
+  { bg:"forest", c:["a3"], p:"🥚", l:[["F","Ruby the rabbit finds an egg in the forest."],["F","It is big and blue, and it is singing!"]], z:"兔子 Ruby 在森林裡發現一顆蛋。它又大又藍，而且在唱歌！" },
+  { bg:"forest", c:["a3","a4"], p:"🥚❓", l:[["F","What is inside the egg?",0],["M","I think it is a bird. Birds can sing.",1]], z:"「蛋裡面是什麼？」「我想是一隻鳥，鳥會唱歌。」" },
+  { bg:"snow", c:["a3","a4"], p:"🥚🧣", l:[["F","It starts to snow, and the egg is cold."],["F","Ruby puts her scarf around it."],["F","The egg sings a happy song."]], z:"開始下雪了，蛋很冷。Ruby 用她的圍巾把它包起來。蛋唱了一首快樂的歌。" },
+  { bg:"snow", c:["a3","a4"], p:"🥚✨", l:[["F","In the morning, the egg opens. Crack!"],["M","It isn't a bird! It's a baby dragon!",1]], z:"早上，蛋打開了。喀啦！「不是鳥！是一隻小龍寶寶！」" },
+  { bg:"forest", c:["a3","c1","a4"], p:"🎵🎶", l:[["F","The baby dragon looks at Ruby and sings."],["F","Now the three friends sing together every day."]], z:"小龍寶寶看著 Ruby 唱歌。現在三個好朋友每天一起唱歌。" } ],
+  qs:[["Where does Ruby find the egg?",["In the forest","In the snow","In her house"],"第 1 頁：in the forest"],["What does Ruby put around the egg?",["Her scarf","Her coat","A blanket"],"Ruby puts her scarf around it."],["What is inside the egg?",["A baby dragon","A bird","A frog"],"It's a baby dragon!"]] },
+{ id:"s03", lv:1, t:"Robot Needs a Rest", zh:"機器人要休息", ic:"🔋", say:"Everyone needs to sleep.", pg:[
+  { bg:"city", c:["c2"], p:"🎮🎮", l:[["F","Dot the robot loves video games."],["F","He plays in the morning, in the afternoon and at night."]], z:"機器人 Dot 很愛電玩。他早上玩、下午玩、晚上也玩。" },
+  { bg:"night", c:["c2","b2"], p:"🎮🌙", l:[["F","It's midnight, Dot. Go to bed!",1],["M","Only five more minutes!",0]], z:"「半夜了，Dot，去睡覺！」「再五分鐘就好！」" },
+  { bg:"city", c:["c2","b2"], p:"⚽🔋", l:[["F","The next day, Dot plays football with his friends."],["F","But he runs slowly, and then he stops."],["F","His battery is empty!"]], z:"隔天，Dot 跟朋友踢足球。但他跑得很慢，然後停了下來。他的電池沒電了！" },
+  { bg:"city", c:["c2","b2"], p:"🛏️", l:[["F","His friends carry him home and put him in bed."],["F","Everyone needs to sleep.",1]], z:"朋友們把他抬回家，放到床上。「每個人都需要睡覺。」" },
+  { bg:"city", c:["c2","b2"], p:"⚽🥅", l:[["F","Dot sleeps for ten hours. Now his battery is full!"],["F","He plays again, and he scores three goals."],["M","Now I stop my games at eight o'clock.",0]], z:"Dot 睡了十個小時，現在電池滿了！他再上場，踢進三球。「我現在八點就不玩遊戲了。」" } ],
+  qs:[["What does Dot love?",["Video games","Cooking","Drawing"],"Dot the robot loves video games."],["Why does Dot stop in the football game?",["His battery is empty.","It is raining.","He is angry."],"His battery is empty!（沒電了）"],["What time does Dot stop his games now?",["Eight o'clock","Ten o'clock","Midnight"],"I stop my games at eight o'clock."]] },
+{ id:"s04", lv:1, t:"The Golden Card", zh:"金色卡片", ic:"🃏", say:"Is this your card?", pg:[
+  { bg:"school", c:["b1"], p:"🃏✨", l:[["F","Finn the fox collects monster cards."],["F","One day he finds a gold card on the playground."]], z:"狐狸 Finn 會收集怪獸卡。有一天，他在操場上撿到一張金色卡片。" },
+  { bg:"school", c:["b1"], p:"🃏💭", l:[["M","Wow! I want this card!",0],["F","Finn puts it in his pocket. But he doesn't feel happy."]], z:"「哇！我想要這張卡！」Finn 把它放進口袋。但是他並不覺得開心。" },
+  { bg:"school", c:["b1","b4"], p:"😢", l:[["F","Then he sees Pip the penguin. She is crying."],["F","My grandfather gave me a gold card. I lost it!",1]], z:"然後他看到企鵝 Pip 在哭。「我爺爺給我一張金色卡片，我把它弄丟了！」" },
+  { bg:"school", c:["b1","b4"], p:"🃏", l:[["M","Is this your card?",0],["F","Yes! Thank you, Finn! You are so kind.",1]], z:"「這是你的卡片嗎？」「是的！謝謝你，Finn！你人真好。」" },
+  { bg:"school", c:["b1","b4"], p:"🃏🃏💛", l:[["F","The next day, Pip gives Finn a card. She made it."],["F","It says: Best Friend, one hundred points."],["F","It is now his favorite card."]], z:"隔天，Pip 送 Finn 一張她自己做的卡片。上面寫著：「最好的朋友，一百分」。那是他現在最喜歡的卡片。" } ],
+  qs:[["Where does Finn find the gold card?",["On the playground","In a shop","Under his bed"],"on the playground（在操場上）"],["Who gave Pip the gold card?",["Her grandfather","Her teacher","Finn"],"My grandfather gave me a gold card."],["What does Pip's new card say?",["Best Friend","Good Player","Gold Monster"],"Best Friend, one hundred points."]] },
+{ id:"s05", lv:2, t:"The Hide-and-Seek Champion", zh:"躲貓貓冠軍", ic:"🙈", say:"Where is the best place to hide?", pg:[
+  { bg:"forest", c:["b2","a1","d2"], p:"🌳🌳", l:[["F","Last Saturday, the animals had a big hide-and-seek game."],["F","The winner could choose the party food."],["M","I am very big. Where is the best place to hide?",2]], z:"上星期六，動物們舉辦了躲貓貓大賽。贏的人可以選派對的食物。「我很大隻，哪裡是最好的躲藏地點？」恐龍 Rumble 說。" },
+  { bg:"forest", c:["d2"], p:"🪨🌿", l:[["F","Rumble the dinosaur tried to hide behind a tree, but everyone could see his tail."],["F","He tried to hide in the river, but his head was too tall."]], z:"恐龍 Rumble 想躲在樹後面，但大家都看得到他的尾巴。他想躲在河裡，但他的頭太高了。" },
+  { bg:"forest", c:["b2"], p:"🔢", l:[["F","Nine, ten! Here I come!",0],["F","Bao the panda found the kitten in a basket."],["F","She found the frog under a leaf. But where was Rumble?"]], z:"「九、十！我來囉！」熊貓 Bao 在籃子裡找到小貓，在葉子下面找到青蛙。可是 Rumble 在哪裡？" },
+  { bg:"forest", c:["b2","a1"], p:"⛰️🍃", l:[["F","Bao was tired, so she sat down on a green hill."],["F","The hill was warm. Then the hill laughed!"],["F","Hills don't laugh!",1]], z:"Bao 累了，就坐在一座綠色小山丘上。山丘暖暖的。然後，山丘笑了！「山丘才不會笑！」" },
+  { bg:"forest", c:["d2","b2","a1"], p:"🍃🏆", l:[["F","It was Rumble! He was lying on the grass with leaves on his back."],["M","I can't be small, so I decided to be a hill!",0]], z:"原來是 Rumble！他躺在草地上，背上蓋滿葉子。「我沒辦法變小，所以我決定當一座山丘！」" },
+  { bg:"city", c:["d2","b2","a1"], p:"🍕🍓🎈", l:[["F","Rumble was the champion."],["F","He chose pizza with strawberries on it."],["F","It was a strange pizza, but everyone ate it."]], z:"Rumble 是冠軍。他選了上面放草莓的披薩。那是個奇怪的披薩，但大家都吃了。" } ],
+  qs:[["Why couldn't Rumble hide behind the tree?",["Everyone could see his tail.","The tree was wet.","The kitten was there."],"everyone could see his tail（看得到尾巴）"],["What did Bao sit on?",["Rumble's back","A basket","A big leaf"],"她以為是山丘，其實是 Rumble 的背"],["What did Rumble choose for the party?",["Pizza with strawberries","Chocolate cake","Fish and rice"],"He chose pizza with strawberries on it."]] },
+{ id:"s06", lv:2, t:"Block City", zh:"方塊城市", ic:"🧱", say:"Let's build it together.", pg:[
+  { bg:"game", c:["b1","c2"], p:"🧱🧱", l:[["F","Finn the fox and Dot the robot were building a city with blocks."],["F","Finn wanted to build a castle. Dot wanted to build a train station."]], z:"狐狸 Finn 和機器人 Dot 在用方塊蓋城市。Finn 想蓋城堡，Dot 想蓋火車站。" },
+  { bg:"game", c:["b1","c2"], p:"😠🧱", l:[["M","My castle is more important!",0],["F","They were angry, so each of them built alone."]], z:"「我的城堡比較重要！」他們生氣了，所以各蓋各的。" },
+  { bg:"game", c:["b1","c2"], p:"🏰🚉", l:[["F","Finn's castle was beautiful, but no one could get there."],["F","Dot's station was fast and clean, but the trains had nowhere to go."]], z:"Finn 的城堡很漂亮，但沒有人到得了那裡。Dot 的車站又快又乾淨，但火車沒有地方可以去。" },
+  { bg:"night", c:["b1","c2"], p:"🌩️🏰", l:[["F","That night there was a terrible storm in the game."],["F","The castle wall fell down, and the station lost its roof."],["M","I have stones, but I don't have any wood.",0],["M","I have wood, but I don't have any stones!",1]], z:"那天晚上，遊戲裡來了一場可怕的暴風雨。城堡的牆倒了，車站的屋頂不見了。「我有石頭，但沒有木頭。」「我有木頭，但沒有石頭！」" },
+  { bg:"game", c:["b1","c2"], p:"🤝🧱", l:[["M","Let's build it together.",0],["F","They worked all morning and shared everything."],["F","Finn repaired the roof, and Dot made a railway to the castle."]], z:"「我們一起蓋吧。」他們工作了一整個早上，什麼都一起用。Finn 修好屋頂，Dot 蓋了一條通往城堡的鐵路。" },
+  { bg:"game", c:["b1","c2","a1"], p:"🏰🚂🎆", l:[["F","Soon a hundred players came to visit by train."],["F","Who is the king of this castle?",2],["M","There is no king. There is a team!",0]], z:"很快就有一百個玩家搭火車來玩。「誰是這座城堡的國王？」「這裡沒有國王，只有一個團隊！」" } ],
+  qs:[["What did Dot want to build?",["A train station","A castle","A bridge"],"Dot wanted to build a train station."],["What was the problem with Finn's castle?",["No one could get there.","It was too small.","It had no windows."],"no one could get there（沒有人到得了）"],["Why did they start to work together?",["Each one had something the other needed.","The teacher told them to.","They wanted to finish before lunch."],"Finn 有石頭沒木頭，Dot 有木頭沒石頭"]] },
+{ id:"s07", lv:2, t:"The Monster Who Was Afraid", zh:"膽小的怪獸", ic:"👾", say:"Now my home looks like a party!", pg:[
+  { bg:"cave", c:["e2"], p:"🔥👾", l:[["F","Everyone in the village was afraid of the monster in the cave."],["F","It made a loud noise every night."],["M","I'm the bravest lion here. I will go and fight it!",0]], z:"村子裡每個人都怕山洞裡的怪獸。牠每天晚上都發出很大的聲音。「我是這裡最勇敢的獅子，我去打敗牠！」" },
+  { bg:"cave", c:["e2"], p:"🔦🕸️", l:[["F","Leo the lion walked into the cave with a torch."],["F","It was dark and cold, and his legs were shaking."],["F","Then he heard the noise. Boo-hoo-hoo!"]], z:"獅子 Leo 拿著手電筒走進山洞。裡面又黑又冷，他的腿在發抖。然後他聽到了聲音：「嗚嗚嗚！」" },
+  { bg:"cave", c:["e2","c4"], p:"💧", l:[["F","The monster was an octopus, and she was crying."],["M","Why are you crying?",0],["F","Because I'm afraid of the dark!",1]], z:"怪獸原來是一隻章魚，而且她在哭。「你為什麼哭？」「因為我怕黑！」" },
+  { bg:"cave", c:["e2","c4"], p:"🔦", l:[["F","Leo laughed, but he was not unkind."],["M","I was afraid too. I was afraid of you!",0],["F","They both felt better."]], z:"Leo 笑了，但不是在嘲笑她。「我也很害怕，我怕的是你！」他們兩個都覺得好多了。" },
+  { bg:"cave", c:["e2","c4"], p:"💡💡💡", l:[["F","The next day, Leo brought some lights to the cave."],["F","They put red, blue and yellow lights on the walls."],["F","Now my home looks like a party!",1]], z:"隔天，Leo 帶了一些燈到山洞。他們在牆上掛了紅色、藍色、黃色的燈。「現在我家看起來像派對！」" },
+  { bg:"night", c:["e2","c4","a2"], p:"🎵🏡", l:[["F","That night the village was quiet. No one heard any crying."],["F","They only heard music, so they all went to dance in the cave."]], z:"那天晚上村子很安靜，沒有人聽到哭聲。他們只聽到音樂，所以大家都到山洞裡跳舞。" } ],
+  qs:[["What did Leo take into the cave?",["A torch","A sword","Some food"],"walked into the cave with a torch（手電筒）"],["Why was the monster crying?",["She was afraid of the dark.","She was hungry.","She was hurt."],"Because I'm afraid of the dark!"],["How did Leo help the octopus?",["He brought some lights.","He found her a new cave.","He taught her to fight."],"Leo brought some lights to the cave."]] },
+{ id:"s08", lv:2, t:"The Player With No Name", zh:"沒有名字的玩家", ic:"❔", say:"I only talk to people I know.", pg:[
+  { bg:"game", c:["a1"], p:"🎮💬", l:[["F","Kit the kitten was playing her favorite online game."],["F","Suddenly a message came from a player with no name."],["M","Hi! You are a great player. Do you want free gold?"]], z:"小貓 Kit 在玩她最喜歡的線上遊戲。突然，一個沒有名字的玩家傳來訊息：「嗨！你玩得真好。想要免費的金幣嗎？」" },
+  { bg:"game", c:["a1"], p:"💰💬", l:[["F","Kit needed gold for a new hat, so she was very excited."],["M","Just tell me your password and your address."]], z:"Kit 需要金幣買新帽子，所以非常興奮。「只要告訴我你的密碼和地址就好。」" },
+  { bg:"game", c:["a1"], p:"🤔🔑", l:[["F","Kit stopped. Why did he want her address?"],["F","A password is like the key to your house.",0],["F","You don't give your key to someone you don't know."]], z:"Kit 停下來。為什麼他要她的地址？「密碼就像你家的鑰匙。」你不會把鑰匙給一個不認識的人。" },
+  { bg:"city", c:["a1","b3"], p:"💻", l:[["F","She didn't answer. She told her dad about the message."],["F","Her dad called Mr. Owl, the computer teacher, and he came to help."],["M","Well done, Kit. Nothing is free when they ask for your password.",1]], z:"她沒有回答，而是把訊息告訴爸爸。爸爸打電話給電腦老師貓頭鷹先生，他就來幫忙。「做得好，Kit。會跟你要密碼的，就不是真的免費。」" },
+  { bg:"city", c:["a1","b3"], p:"🚫", l:[["F","They showed the message to the game company."],["F","The next day, the player with no name was gone."]], z:"他們把訊息給遊戲公司看。隔天，那個沒有名字的玩家就不見了。" },
+  { bg:"school", c:["a1","b3","b4"], p:"🎩📢", l:[["F","On Monday, Kit told her class about it."],["F","I only talk to people I know.",0],["F","Her friends were so proud that they made her a new hat."]], z:"星期一，Kit 跟全班說了這件事。「我只跟我認識的人聊天。」朋友們很為她驕傲，做了一頂新帽子送她。" } ],
+  qs:[["What did the player with no name ask for?",["Kit's password and address","Kit's hat","Kit's favorite game"],"tell me your password and your address"],["What is a password like?",["The key to your house","A new hat","A gold coin"],"A password is like the key to your house."],["What did Kit do when she saw the question?",["She didn't answer and asked for help.","She sent her password.","She stopped playing games forever."],"遇到這種事：不要回答，告訴爸媽或老師"]] },
+{ id:"s09", lv:3, t:"The Thunder Cup", zh:"雷霆盃大賽", ic:"🏆", say:"We are stronger when we work together.", pg:[
+  { bg:"arena", c:["e1","a6"], p:"🏟️⚡", l:[["F","Every year, the best teams in the land meet at the Thunder Cup."],["F","This year, Bolt the tiger was in the final for the first time."],["F","His partner was Tilly the tortoise, and everyone laughed at her."]], z:"每一年，全國最強的隊伍都會在雷霆盃相遇。今年，老虎 Bolt 第一次進入決賽。他的隊友是烏龜 Tilly，大家都嘲笑她。" },
+  { bg:"arena", c:["e1","a6"], p:"😕", l:[["M","A tortoise? She is the slowest animal in the world!"],["F","Bolt felt a little worried, but he didn't say anything."],["F","Trust me. I have been practicing all summer.",1]], z:"「烏龜？她是全世界最慢的動物！」Bolt 有點擔心，但他什麼都沒說。「相信我，我練習了一整個夏天。」" },
+  { bg:"arena", c:["e1","a6","b5"], p:"🌪️", l:[["F","The other team was fast. Storm the eagle flew around them like the wind."],["F","Bolt ran at him again and again, but he couldn't catch him."],["F","After ten minutes, Bolt was so tired that he had to sit down."]], z:"對手很快。老鷹 Storm 像風一樣繞著他們飛。Bolt 一次又一次衝向他，但都抓不到。十分鐘後，Bolt 累到必須坐下來。" },
+  { bg:"arena", c:["e1","a6"], p:"👀💡", l:[["F","Tilly wasn't running. She was watching."],["F","He always turns left after he flies over the tower.",1],["M","You're right! I was too busy to notice that.",0]], z:"Tilly 沒有跑，她在觀察。「他飛過高塔之後，總是往左轉。」「你說得對！我忙到沒注意到。」" },
+  { bg:"arena", c:["a6","e1","b5"], p:"⚡🗼", l:[["F","Storm flew over the tower and turned left."],["F","But Tilly was already waiting there with her big, strong shell."],["F","He had to stop, and at that moment Bolt jumped and took his flag!"]], z:"Storm 飛過高塔往左轉。但是 Tilly 早就帶著她又大又硬的殼等在那裡。他只好停下來，就在那一刻，Bolt 跳起來拿走了他的旗子！" },
+  { bg:"arena", c:["e1","a6","b5"], p:"🏆🎉", l:[["F","Bolt and Tilly won the Thunder Cup!"],["M","You were slow, but your eyes were the fastest here.",2],["M","We are stronger when we work together.",0],["F","Nobody laughed at Tilly after that day."]], z:"Bolt 和 Tilly 贏得了雷霆盃！「你很慢，但你的眼睛是這裡最快的。」「我們一起合作就會更強。」從那天起，再也沒有人嘲笑 Tilly。" } ],
+  qs:[["Why did everyone laugh at Tilly?",["They thought she was too slow.","She wore a funny hat.","She forgot the rules."],"She is the slowest animal in the world!"],["What did Tilly notice about Storm?",["He always turned left after the tower.","He was afraid of water.","He was getting tired."],"He always turns left after he flies over the tower."],["What can we learn from this story?",["Watching carefully can help you win.","Only fast players can win.","You should play alone."],"Tilly 靠仔細觀察，和隊友一起贏"]] },
+{ id:"s10", lv:3, t:"The Secret of Level Nine", zh:"第九關的祕密", ic:"🕹️", say:"Something is wrong with this level.", pg:[
+  { bg:"game", c:["me","c2"], p:"9️⃣🚪", l:[["F","No one at school could finish level nine of Monster Island."],["F","The door at the end never opened, and nobody knew why."],["M","Something is wrong with this level.",1]], z:"學校裡沒有人能過「怪獸島」的第九關。最後那扇門從來沒打開過，沒有人知道為什麼。「這一關有問題。」" },
+  { bg:"game", c:["me","c2"], p:"🔑🚪", l:[["F","Dot and his friend looked everywhere for a key."],["F","They looked under the bridge, inside the boxes and behind the waterfall."],["F","They found a lot of gold, but they didn't find a key."]], z:"Dot 和朋友到處找鑰匙。他們找了橋下、箱子裡、瀑布後面。他們找到很多金幣，但沒有找到鑰匙。" },
+  { bg:"game", c:["c2","d4"], p:"⛄❄️", l:[["F","Near the door there was an old snowman."],["F","Every player ran past him, because he didn't have any gold or points."],["F","Dot stopped in front of him. Hello, he said. Are you all right?"]], z:"門的附近有一個老雪人。每個玩家都從他旁邊跑過去，因為他沒有金幣也沒有點數。Dot 在他前面停下來。「你好，」他說，「你還好嗎？」" },
+  { bg:"game", c:["d4","c2"], p:"💬😊", l:[["M","You are the first player who has ever spoken to me!",0],["M","I have stood here for three years. Could you find my hat, please?",0]], z:"「你是第一個跟我說話的玩家！」「我在這裡站了三年。可以請你幫我找帽子嗎？」" },
+  { bg:"forest", c:["c2","me"], p:"🎩🌳", l:[["F","The friends found the hat at the top of a tall tree."],["F","It wasn't easy, and they didn't get any points for it."],["F","But the snowman's smile was bigger than the moon."]], z:"朋友們在一棵高高的樹頂找到帽子。這並不容易，而且也沒有拿到點數。但是雪人的笑容比月亮還大。" },
+  { bg:"game", c:["d4","c2","me"], p:"🚪✨", l:[["F","Then the snowman touched the door, and it slowly opened!"],["M","There was never a key. The door only opens for someone kind.",0],["F","The next day, every player on the island said hello to the snowman."]], z:"然後雪人碰了一下門，門慢慢打開了！「從來就沒有鑰匙。這扇門只為善良的人打開。」隔天，島上的每個玩家都跟雪人打招呼。" } ],
+  qs:[["Why did players run past the snowman?",["He had no gold or points.","He was very angry.","He was too fast."],"he didn't have any gold or points"],["Where was the hat?",["At the top of a tall tree","Under the bridge","Behind the waterfall"],"at the top of a tall tree"],["How did the door open?",["Someone was kind to the snowman.","They found a gold key.","They got a hundred points."],"The door only opens for someone kind."]] },
+{ id:"s11", lv:3, t:"The Ghost in the Music Room", zh:"音樂教室的鬼", ic:"👻", say:"Let's look for some clues.", pg:[
+  { bg:"school", c:["b1","b4"], p:"🎹👻", l:[["F","It was Friday evening, and the school was empty."],["F","Finn and Pip were looking for Pip's umbrella when they heard a piano."],["F","The music room was closed, and all the lights were off!"]], z:"星期五傍晚，學校空無一人。Finn 和 Pip 正在找 Pip 的雨傘，這時他們聽到鋼琴聲。音樂教室關著，燈也全關了！" },
+  { bg:"school", c:["b1","b4"], p:"🔍", l:[["F","It's a ghost! Let's go home!",1],["M","Wait. A good detective isn't afraid. Let's look for some clues.",0]], z:"「是鬼！我們回家吧！」「等等，好的偵探不會害怕。我們來找線索。」" },
+  { bg:"school", c:["b1","b4"], p:"🐾🪟", l:[["F","The first clue was an open window."],["F","The second clue was some small, wet footprints on the floor."],["M","Ghosts don't have feet, Pip!",0]], z:"第一個線索是一扇開著的窗戶。第二個線索是地上一些小小的濕腳印。「鬼沒有腳啊，Pip！」" },
+  { bg:"school", c:["b1","b4"], p:"🐟🍪", l:[["F","The third clue was half a biscuit. It smelled of fish."],["F","Who likes fish biscuits?",1],["F","Pip slowly opened the door of the music room. The piano stopped."]], z:"第三個線索是半塊餅乾，聞起來有魚的味道。「誰喜歡吃魚餅乾？」Pip 慢慢打開音樂教室的門，鋼琴聲停了。" },
+  { bg:"school", c:["a1","b1","b4"], p:"🎹🎵", l:[["F","A small kitten was standing on the piano!"],["F","I'm sorry. I don't have a piano at home, and I wanted to practice for the concert.",0]], z:"一隻小貓站在鋼琴上！「對不起。我家沒有鋼琴，我想要為音樂會練習。」" },
+  { bg:"arena", c:["a1","b1","b4"], p:"🎹🌟👏", l:[["F","Finn and Pip asked the music teacher for help."],["F","She gave the kitten her own key, so she could practice after school."],["F","At the concert, the kitten played a new song. It was called The Friendly Ghost."]], z:"Finn 和 Pip 請音樂老師幫忙。老師給小貓一把自己的鑰匙，讓她放學後可以練習。音樂會上，小貓彈了一首新歌，歌名叫做《友善的鬼》。" } ],
+  qs:[["What were Finn and Pip looking for at first?",["An umbrella","A piano","A biscuit"],"looking for Pip's umbrella"],["Why did Finn say it wasn't a ghost?",["There were footprints on the floor.","The lights were on.","He saw the kitten."],"Ghosts don't have feet!（鬼沒有腳）"],["Why was the kitten in the music room?",["She wanted to practice the piano.","She was looking for food.","She was lost."],"I wanted to practice for the concert."]] },
+{ id:"s12", lv:3, t:"The Last Rocket Home", zh:"最後一班回家的火箭", ic:"🚀", say:"We will not leave you here.", pg:[
+  { bg:"space", c:["e3","d3","c2"], p:"🚀🪐", l:[["F","Splash, Star and Dot were on holiday on the moon of a purple planet."],["F","They jumped ten meters high and collected stones that shone in the dark."],["M","Attention, please. The last rocket leaves in one hour!"]], z:"Splash、Star 和 Dot 在一顆紫色星球的衛星上度假。他們跳了十公尺高，收集在黑暗中發光的石頭。「請注意，最後一班火箭一小時後出發！」" },
+  { bg:"space", c:["e3","d3","c2"], p:"🗺️❓", l:[["F","They started to walk back, but every hill looked the same."],["F","We have been here before. Look, those are our footprints!",1],["F","They were lost, and they only had forty minutes."]], z:"他們開始往回走，但每座山丘看起來都一樣。「我們來過這裡，你看，那是我們的腳印！」他們迷路了，而且只剩四十分鐘。" },
+  { bg:"space", c:["c2","e3","d3"], p:"🔋", l:[["F","Then something worse happened. Dot's battery was almost empty."],["M","Go without me. I'm too heavy to carry.",0],["F","We will not leave you here.",2]], z:"然後發生了更糟的事，Dot 的電池快沒電了。「不要管我，你們走吧，我太重了，你們抬不動。」「我們不會把你留在這裡。」" },
+  { bg:"space", c:["d3","e3","c2"], p:"💎✨", l:[["F","Star had an idea. She took the bright stones out of her bag."],["F","They are full of light. Perhaps they can give Dot some power!",0],["F","She put them on Dot's back, and his eyes turned green again."]], z:"Star 有個主意。她從包包裡拿出發亮的石頭。「它們充滿了光，也許可以給 Dot 一些能量！」她把石頭放在 Dot 背上，他的眼睛又變成綠色了。" },
+  { bg:"space", c:["c2","e3","d3"], p:"📡🚀", l:[["M","Now I can hear the rocket's radio! It's behind that hill!",0],["F","They ran as fast as they could. Five, four, three..."],["F","The door was closing when Splash put his big tail in it."]], z:"「現在我聽得到火箭的無線電了！就在那座山丘後面！」他們用最快的速度跑。五、四、三……門正要關上時，Splash 把他的大尾巴伸進門裡。" },
+  { bg:"space", c:["e3","d3","c2"], p:"🌍💙", l:[["F","From the window, they watched the purple planet get smaller and smaller."],["M","I had no stones to take home, because you used them all for me.",2],["F","That's all right. We took the most important thing home.",1]], z:"從窗戶，他們看著紫色星球越來越小。「你們為了我把石頭都用完了，沒有石頭可以帶回家。」「沒關係，我們把最重要的帶回家了。」" } ],
+  qs:[["Why did the friends get lost?",["Every hill looked the same.","The map was wrong.","It was raining."],"every hill looked the same"],["How did Star help Dot?",["She used the bright stones to give him power.","She carried him to the rocket.","She called the driver."],"發亮的石頭給 Dot 能量"],["What was 'the most important thing' they took home?",["Their friend Dot","A purple stone","The rocket's radio"],"最重要的是朋友，不是石頭"]] },
+];
+const STORY_GL = { block:'方塊', blocks:'方塊', splash:'撲通（水聲）', crack:'喀啦（裂開聲）', battery:'電池', fox:'狐狸', champion:'冠軍', chose:'選了（choose 的過去式）', lying:'躺著', seek:'尋找', company:'公司', free:'免費的', gone:'不見了', owl:'貓頭鷹', password:'密碼', proud:'驕傲的', fight:'打鬥', shaking:'發抖', final:'決賽', moment:'時刻', nobody:'沒有人', notice:'注意到', partner:'隊友', thunder:'雷', tower:'塔', trust:'相信', been:'be 的過去分詞', knew:'知道（know 的過去式）', level:'關卡', said:'說（say 的過去式）', spoken:'說話（speak 的過去分詞）', stood:'站（stand 的過去式）', clue:'線索', clues:'線索', detective:'偵探', ghost:'鬼', ghosts:'鬼', footprints:'腳印', attention:'注意', meters:'公尺', power:'能量', shone:'發光（shine 的過去式）' };
+/* ================= 🎟️ 獎勵點：給努力的點數，只會增加、不會扣；爸媽在試算表「獎勵」分頁設定可以換什麼 ================= */
+const RP_DAY = 10, RP_HIT = 5, RP_WEEK = 5, RP_BONUS = 10, RP_EGG = 50;
+const rpWeek = () => { const d = new Date(); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return dayStr(d); };
+function rpInit(){ const r = D.rp = Object.assign({ t:0, d:'', n:0, isl:0, done:{}, w:'', wd:0 }, D.rp), t = dayStr(new Date()), w = rpWeek(); if (r.d !== t) Object.assign(r, { d:t, n:0, isl:0, done:{} }); if (r.w !== w) { r.w = w; r.wd = 0; } return r; }
+// key：同一件事一天只算一次
+function addRp(n, why, key){
+  const r = rpInit(); if (key && r.done[key]) return 0; if (key) r.done[key] = 1;
+  const x = Math.max(0, Math.min(n, RP_DAY - r.n)), t0 = r.t, n0 = r.n; r.n += x; r.t += x; let msg = x ? `🎟️ +${x} 獎勵點：${why}` : '';
+  if (n0 < RP_HIT && r.n >= RP_HIT) { r.wd++; if (r.wd === RP_WEEK) { r.t += RP_BONUS; msg += `　🔥 這週練滿 ${RP_WEEK} 天，再 +${RP_BONUS}！`; } }
+  const eggs = Math.floor(r.t / RP_EGG) - Math.floor(t0 / RP_EGG); if (eggs > 0) { D.freeEgg = (+D.freeEgg || 0) + eggs; msg += `　🎁 滿 ${Math.floor(r.t / RP_EGG) * RP_EGG} 點，送免費扭蛋！`; }
+  save(); if (msg) toast(msg, eggs ? 4500 : 2400); rwPing(); return x;
+}
+const _roundDone = roundDone; roundDone = function(id, n){ _roundDone(id, n); const r = rpInit(); if (r.isl < 3) { r.isl++; addRp(1, '完成一輪'); } };
+let RW = {};   // { tok, list:[{need,kind,opts,pick,done,c}], seen }：kind p＝點數、s＝火山模擬考的盾牌
+const rwList = () => SESSION && RW.tok === SESSION.token && RW.list || [];
+const rwPut = (tok, d) => { RW = { tok, list:(d.list || []).filter(x => x.opts && x.opts.length) }; RW.seen = rwList().filter(x => rwStat(x).ok).map(rwKey); };
+const rwKey = x => x.kind + x.need, rwName = x => x.pick || (x.opts.length > 1 ? `${x.opts[0]}（或其他 ${x.opts.length - 1} 個選項）` : x.opts[0]);
+let rwSeq = 0, rwBusy = false;   // rwSeq：只用最後一次問到的結果，慢回來的舊資料不能蓋掉剛選的
+async function initRewards(){
+  if (!SESSION || SESSION.guest || !API_URL || rwBusy) return; const tok = SESSION.token, q = ++rwSeq;
+  try { const d = await api('rewards', { token:tok }); if (!SESSION || SESSION.token !== tok || q !== rwSeq) return; const b4 = JSON.stringify(rwList()); rwPut(tok, d); if (G.mode === 'home') renderHome(); if ($('#rpX') && !$('#modal').classList.contains('hidden') && b4 !== JSON.stringify(rwList())) rwDraw(); } catch (e) {}
+}
+// 火山模擬考：哪一天最高幾面（舊紀錄沒有分天，就用最佳成績和最後一次）
+function mockHist(){ const m = D.mock || {}; if (m.hist) return Object.assign({}, m.hist); const h = {}, l = m.last, t = l ? l.L + l.R + l.S : 0; if (l) h[dayStr(new Date(l.t))] = t; if ((m.best || 0) > t) h['0'] = m.best; return h; }
+function mockAdd(tot){ const h = mockHist(), t = dayStr(new Date()); h[t] = Math.max(h[t] || 0, tot); while (Object.keys(h).length > 60) delete h[Object.keys(h).filter(k => k !== t).sort((a, b) => h[a] - h[b] || (a < b ? -1 : 1))[0]]; return h; }
+// 一個獎勵還差什麼：[做到了嗎, 說明, 還差的說法]
+function rwStat(x){
+  const L = [], a = STORIES.map(s => stRec(s.id)), have = [a.filter(v => v[0] > 0).length, a.filter(v => v[1] >= 2).length, a.filter(v => v[1] >= 3).length, a.filter(v => v[2] > 0).length];
+  if (x.kind === 's') { const v = Object.values(mockHist()), n = x.need >= 15 ? 2 : 1, d = v.filter(k => k >= x.need).length; L.push([d >= n, `🌋 魔王火山模擬考 ${x.need} 面盾牌${n > 1 ? `，不同的 ${n} 天（${Math.min(d, n)}/${n}）` : ''}・目前最高 ${Math.max(0, ...v)} 面`, d ? `再 ${n - d} 天考到 ${x.need} 面` : `火山模擬考 ${x.need} 面`]); }
+  else { const t = rpInit().t; L.push([t >= x.need, `🎟️ ${Math.min(t, x.need)} / ${x.need} 點`, `再 ${x.need - t} 點`]); }
+  [['🎧 故事聽完', '聽完'], ['⭐ 故事答對 2 題以上', '答對 2 題以上'], ['🌟 故事 3 題全對', '3 題全對'], ['🎤 故事跟讀', '跟讀']].forEach(([n, s], i) => { const c = (x.c || [])[i] || 0; if (c) L.push([have[i] >= c, `${n} ${Math.min(have[i], c)} / ${c} 篇`, `故事再 ${c - have[i]} 篇${s}`]); });
+  return { L, ok:L.every(v => v[0]), left:L.filter(v => !v[0]).map(v => v[2]) };
+}
+// 剛剛達成新的獎勵：提醒一次，也讓爸媽的試算表更新
+function rwPing(){ if (!rwList().length) return; const nw = rwList().filter(x => !x.done && rwStat(x).ok && !RW.seen.includes(rwKey(x))); if (!nw.length) return; RW.seen = RW.seen.concat(nw.map(rwKey)); after(2.6, () => { SFX.win(); toast(`🎉 達成了！可以跟爸媽換「${rwName(nw[0])}」`, 5000); }); setTimeout(initRewards, 9000); }
+function rpHtml(){
+  const r = rpInit(), L = rwList().filter(x => !x.done), can = L.filter(x => rwStat(x).ok), nx = L.find(x => x.kind === 'p' && !rwStat(x).ok), sh = L.find(x => x.kind === 's' && !rwStat(x).ok);
+  return `<b>🎟️ 獎勵點 <span style="font-size:24px;color:#6d4ff2">${r.t}</span></b><div class="small">今天 ${r.n} / ${RP_DAY} 點・這週練了 ${r.wd} / ${RP_WEEK} 天</div>` +
+    (can.length ? `<div class="shgoal">🎉 可以換：<b>${esc(rwName(can[0]))}</b>${can.length > 1 ? `，還有 ${can.length - 1} 個` : ''}</div>` : '') +
+    (nx ? `<div class="rpbar"><i style="width:${Math.min(100, Math.round(r.t / nx.need * 100))}%"></i></div><div class="small"><b>${rwStat(nx).left.join('、')}</b>：${esc(rwName(nx))}</div>` : `<div class="small">滿 ${(Math.floor(r.t / RP_EGG) + 1) * RP_EGG} 點送免費扭蛋</div>`) +
+    (sh ? `<div class="small">🏆 盾牌大獎：<b>${rwStat(sh).left.join('、')}</b></div>` : '') + `<div class="small" style="color:#6d4ff2">👉 點這裡看怎麼拿點數${L.length ? '、選獎勵' : ''}</div>`;
+}
+function openRewards(){ SFX.click(); openModal('<div id="rwBody"></div>'); rwDraw(); initRewards(); }
+function rwDraw(){
+  const r = rpInit(), L = rwList(), st = Object.keys(r.done), box = ok => ok ? '✅' : '⬜', keep = Array.from(document.querySelectorAll('#rwBody details[open]')).map(d => d.dataset.k), first = !$('#rpX');
+  const nextK = ['p', 's'].map(k => { const x = L.find(v => v.kind === k && !v.done); return x && rwKey(x); });
+  const item = x => { const s = rwStat(x), k = rwKey(x); return `<details class="rwI" data-k="${k}" ${(first ? nextK.includes(k) : keep.includes(k)) ? 'open' : ''}><summary>${x.done ? '🎁' : s.ok ? '🎉' : '🔒'} <b>${x.need} ${x.kind === 's' ? '面盾牌' : '點'}</b> <span>${x.pick ? '✔ ' + esc(x.pick) : x.opts.length > 1 ? `${x.opts.length} 個選 1 個` : esc(x.opts[0])}</span>${x.done ? '<em>已換過</em>' : s.ok ? '<em>可以換了！</em>' : ''}</summary>
+    ${s.L.map(v => `<div>${box(v[0])} ${v[1]}</div>`).join('')}<div class="rwOs">${x.opts.map((o, i) => `<button class="rwO ${o === x.pick ? 'on' : ''}" data-k="${k}" data-i="${i}" ${x.done ? 'disabled' : ''}>${o === x.pick ? '✔ ' : ''}${esc(o)}</button>`).join('')}</div></details>`; };
+  const sec = (k, t) => { const a = L.filter(x => x.kind === k); return a.length ? `<div class="aiCard rep"><b>${t}</b>${a.map(item).join('')}</div>` : ''; };
+  const how = `<div class="aiCard rep"><b>怎麼拿點數？</b>（今天 ${r.n} / ${RP_DAY} 點）
+    <div>${box(st.some(x => x[0] === 'L'))} 🎧 聽完一篇故事 <b>+2</b></div><div>${box(st.some(x => x[0] === 'Q'))} ❓ 故事答對 1 題 <b>+1</b>（一篇 3 題）</div><div>${box(st.some(x => x[0] === 'S'))} 🎤 跟著唸一句 <b>+1</b></div><div>${box(r.isl)} 🗺️ 完成一輪任何島 <b>+1</b>（一天 3 次，今天 ${r.isl} 次）</div>
+    <div>${box(r.wd >= RP_WEEK)} 🔥 一週有 ${RP_WEEK} 天拿到 ${RP_HIT} 點以上 <b>+${RP_BONUS}</b>（這週 ${r.wd} 天）</div><div>🎁 每 ${RP_EGG} 點送一次免費扭蛋；短篇、中篇、長篇各聽完 4 篇，再送 1 次</div><div class="small">點數只會增加，不會因為答錯或換獎勵而變少。</div></div>`;
+  $('#rwBody').innerHTML = `<div class="title">🎟️ 獎勵點 ${r.t}</div>${how}${sec('p', '🎟️ 點數獎勵')}${sec('s', '🏆 盾牌大獎（魔王火山模擬考）')}
+    ${L.length ? '<div class="small">點一下選你想要的，換之前都可以改。想要別的？跟爸媽說，預算一樣、爸媽同意，就可以加進來。盾牌是遊戲預估，不是劍橋正式成績。</div>' : '<div class="small">想換什麼獎勵？跟爸媽一起討論吧！</div>'}<div class="row"><button class="btn go" id="rpX">知道了</button></div>`;
+  $('#rpX').onclick = () => { closeModal(); if (G.mode === 'home') renderHome(); }; document.querySelectorAll('.rwO').forEach(b => b.onclick = () => rwPick(b.dataset.k, +b.dataset.i));
+}
+async function rwPick(k, i){
+  const x = rwList().find(v => rwKey(v) === k); if (!x || x.done || rwBusy || x.pick === x.opts[i]) return; rwBusy = true; rwSeq++; const tok = SESSION.token, text = x.opts[i]; SFX.click(); toast('儲存中…', 1500);
+  try { const d = await api('rewards', { token:tok, pick:{ kind:x.kind, need:x.need, text } }); if (SESSION && SESSION.token === tok) { rwPut(tok, d); toast(d.saved ? `✔ 選好了：${text}` : '爸媽剛剛改過獎勵，再選一次'); if ($('#rwBody')) rwDraw(); } }
+  catch (e) { toast('沒有存到，等一下再選一次'); } finally { rwBusy = false; }
+}
+
+/* ================= 📖 故事圖書館：場景 ================= */
+const stS = new THREE.Scene(); stS.background = new THREE.Color(0x9fe0ff);
+const stHemi = new THREE.HemisphereLight(0xffffff, 0xd8c0ff, .7); stS.add(stHemi); { const l = new THREE.DirectionalLight(0xfff4dd, .65); l.position.set(6,16,14); stS.add(l); }
+const ST = { s:null, i:0, run:0, line:-1, heard:{}, slow:false, play:0, act:[], deco:new THREE.Group(), cast:new THREE.Group(), prop:new THREE.Group(), gr:null, rec:null, listening:false, q:0, ok:0 };
+stS.add(ST.deco, ST.cast, ST.prop);
+const ST_BG = { forest:[0x9fe0ff,0x7fe08a], snow:[0xbfe4ff,0xf4faff], city:[0xaee6ff,0xd5d9ea], night:[0x2b2560,0x54488f], game:[0x7a5cff,0x4be0c0], school:[0xbfeaff,0xf0cf9a], cave:[0x2a2340,0x5a4a6b], arena:[0x5a3fb0,0xffd98a], space:[0x120b33,0xb08aff] };
+function stScene(bg){
+  if (ST.bg === bg) return; ST.bg = bg; ST.deco.clear(); const [sky, gr] = ST_BG[bg]; stS.background.setHex(sky);
+  if (ST.gr) stS.remove(ST.gr); ST.gr = M(cyl(15,14,1.2,48), gr); ST.gr.position.y = -.6; stS.add(ST.gr);
+  const ad = (m,x,y,z) => { m.position.set(x,y,z); ST.deco.add(m); return m; }, X = [-11,-8,-4.6,4.6,8,11], Z = [-4,-8,-10,-10,-8,-4], g0 = { ol:false };
+  X.forEach((x, i) => { const z = Z[i], h = 2 + (i * 7 % 4);
+    if (bg === 'forest' || bg === 'snow') { ad(M(cyl(.3,.42,2,10),0xa86e4a),x,1,z); ad(M(bg === 'snow' ? cone(1.7,3.4,12) : ball(1.7), bg === 'snow' ? 0x8fd0c8 : [0x5fd36f,0x7be08a,0x4cc46a][i%3]),x,bg === 'snow' ? 3.4 : 3.3,z); }
+    else if (bg === 'city' || bg === 'night') { const H = 3 + h; ad(M(box(2.6,H,2),[0xff9fb2,0xffd27a,0x8fd8ff,0xb79cff][i%4]),x,H/2,z); for (let k = 0; k < 3; k++) [-.55,.55].forEach(d => ad(M(box(.6,.6,.1), bg === 'night' ? 0xffe36b : 0xffffff, bg === 'night' ? { ol:false, emissive:0xffc93c, emissiveIntensity:.6 } : g0),x+d,1.2+k*1.3,z+1.02)); }
+    else if (bg === 'game') { for (let k = 0; k < 1 + i % 3; k++) ad(M(box(1.8,1.8,1.8),[0xff5d8f,0xffd23f,0x39c6ff,0x5dff8f][(i+k)%4]),x,.9+k*1.8,z); }
+    else if (bg === 'school') { ad(M(box(3,4,.6),0xfff1d8),x,2,z-1); ad(M(box(1.6,1.6,.1),0x8fd8ff),x,2.4,z-.65); ad(M(box(1.7,.2,1),0xc98a4b),x,1.1,z+1.4); [-.7,.7].forEach(d => ad(M(box(.15,1.1,.8),0x8a5a3b),x+d,.5,z+1.4)); }
+    else if (bg === 'cave') { ad(M(cone(1.3,3+h*.6,8),0x7a6590),x,1.4,z); ad(M(cone(1,2.6,8),0x6a5680),x*.8,9.4,z).rotation.x = Math.PI; }
+    else if (bg === 'arena') { for (let k = 0; k < 3; k++) ad(M(box(3.4,1,1.4),[0x8f6bff,0x7a55ee,0x6a45dd][k]),x*1.02,.5+k,z-k*1.3); ad(M(cyl(.1,.1,5,8),0xffffff),x*1.05,2.5,z+1.6); ad(M(box(1.5,.9,.1),[0xff4d8d,0x39c6ff][i%2]),x*1.05+.8,4.6,z+1.6); }
+    else { ad(M(ball(.8 + i%3*.35),[0xff9f6b,0x7fd8ff,0xffd27a][i%3]),x,6+h*.6,z-4); ad(M(cyl(1.1,1.3,.25,20),0x9270e0),x*.9,.05,z+2); } });
+  if (bg === 'night' || bg === 'space') for (let i = 0; i < 40; i++) ad(M(ball(.07),0xffffff,{ ol:false, emissive:0xffffff, emissiveIntensity:.8 }),(i*7.3%36)-18,3+(i*3.7%12),-12-(i%3));
+}
+const emoTex = {};
+function emoSprite(e){ if (!emoTex[e]) { const c = document.createElement('canvas'); c.width = c.height = 160; const x = c.getContext('2d'); x.font = '118px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; const sq = { '🟦':'#2d7dff', '🟨':'#ffe02e', '🟥':'#ff3b3b' }[e]; if (sq) { x.fillStyle = sq; x.strokeStyle = '#3b2a6b'; x.lineWidth = 8; x.lineJoin = 'round'; x.fillRect(26,26,108,108); x.strokeRect(26,26,108,108); } else { x.fillStyle = '#2a1f5c'; x.fillText(e, 80, 88); } emoTex[e] = new THREE.CanvasTexture(c); } return new THREE.Sprite(new THREE.SpriteMaterial({ map:emoTex[e], transparent:true })); }
+// 借用寵物的造型：暫時換成那一隻來做，做完馬上換回小朋友的出戰夥伴（不存檔、不影響等級）
+function petModel(id){ const keep = D.petOn, g = new THREE.Group(); try { D.petOn = id; buildPet(); petG.children.slice().forEach(c => g.add(c)); } finally { D.petOn = keep; buildPet(); } return g; }
+function stShow(pg){
+  stScene(pg.bg); ST.cast.clear(); ST.prop.clear(); const n = pg.c.length; ST.act = [];
+  pg.c.forEach((id, i) => { const g = new THREE.Group(), m = id === 'me' ? buildAvatar(D.avatar) : petModel(id); m.scale.multiplyScalar(id === 'me' ? .95 : 1.15); g.add(m); g.position.set((i - (n - 1) / 2) * 4.2, 0, n === 3 && i === 1 ? -.8 : 0); g.rotation.y = -(i - (n - 1) / 2) * .28; ST.cast.add(g); ST.act.push({ g, m, id }); });
+  const ps = Array.from(new Intl.Segmenter('en', { granularity:'grapheme' }).segment(pg.p)).map(x => x.segment); ps.forEach((e, i) => { const s = emoSprite(e); s.scale.set(2.3,2.3,1); s.position.set((i - (ps.length - 1) / 2) * 3, 6.4, -.5); ST.prop.add(s); });
+}
+function storyUpdate(dt){
+  fitView('#sb', [0, 3.6, 0], 15, 10.5, .12); const who = ST.play && ST.s && ST.line >= 0 ? (ST.s.pg[ST.i].l[ST.line] || [])[2] : undefined;
+  ST.act.forEach((a, i) => { const on = who === i; a.m.position.y = on ? Math.abs(Math.sin(G.time * 7)) * .7 : Math.abs(Math.sin(G.time * 2 + i)) * .12; a.m.rotation.y = Math.sin(G.time * (on ? 5 : 1.2) + i) * (on ? .16 : .1); });
+  ST.prop.children.forEach((s, i) => { s.position.y = 6.4 + Math.sin(G.time * 2.2 + i) * .3; s.material.rotation = Math.sin(G.time * 1.6 + i) * .09; });
+}
+
+/* ---------- 書架 ---------- */
+const stRec = id => ((D.st || {})[id]) || [0, 0, 0];   // [聽完次數, 最好答對幾題, 跟讀過]
+function stSet(id, k, v){ D.st = Object.assign({}, D.st); const a = stRec(id).slice(); a[k] = k === 0 ? a[0] + 1 : Math.max(a[k], v); D.st[id] = a; rwPing(); }
+// 短、中、長篇各聽完 4 篇，送一次免費扭蛋（每一級一次）
+function stLevelEgg(lv){ if ((D.sl || {})[lv] || !STORIES.filter(s => s.lv === lv).slice(0, 4).every(s => stRec(s.id)[0] > 0)) return; D.sl = Object.assign({}, D.sl, { [lv]:1 }); D.freeEgg = (+D.freeEgg || 0) + 1; save(); after(5.4, () => toast(`🎁 ${['','短篇','中篇','長篇'][lv]}故事都聽完了，送一次免費扭蛋！`, 4500)); }
+function openShelf(){
+  stStop(); SFX.click(); hideAll(); active = stS; G.mode = 'shelf'; G.locked = true; $('#sl').classList.remove('hidden'); const r = rpInit();
+  const card = s => { const a = stRec(s.id); return `<button class="bk" data-id="${s.id}"><div class="bkc bk${s.lv}">${s.ic}</div><b>${esc(s.t)}</b><span>${esc(s.zh)}</span><div class="bks">${a[0] ? '🎧' : '<i>🎧</i>'}${[1,2,3].map(n => a[1] >= n ? '⭐' : '<i>⭐</i>').join('')}${a[2] ? '🎤' : '<i>🎤</i>'}</div></button>`; };
+  $('#slIn').innerHTML = `<div class="slTop"><button class="btn" id="slBack">◀ 回基地</button><div class="title">📖 故事圖書館</div><button class="btn buy" id="slRp">🎟️ ${r.t}・今天 ${r.n}/${RP_DAY}</button></div><div class="small">先聽故事，再答 3 題，最後跟著唸一句。完成的圖示會亮起來！</div>` +
+    [[1,'🌱 短篇'],[2,'🌿 中篇'],[3,'🌳 長篇']].map(([lv, n]) => `<div class="slLv">${n}</div><div class="bkg">${STORIES.filter(s => s.lv === lv).map(card).join('')}</div>`).join('') + '<div class="small" style="margin-top:10px">故事都是原創，不是劍橋官方教材。</div>';
+  $('#slBack').onclick = goHome; $('#slRp').onclick = openRewards; document.querySelectorAll('.bk').forEach(b => b.onclick = () => startStory(b.dataset.id));
+}
+/* ---------- 看故事 ---------- */
+function stStop(){ ST.run++; ST.play = 0; ST.line = -1; if ('speechSynthesis' in window) speechSynthesis.cancel(); if (ST.listening && ST.rec) { ST.listening = false; try { ST.rec.abort(); } catch (e) {} } }
+function startStory(id){ SFX.click(); stStop(); hideAll(); ST.s = STORIES.find(s => s.id === id); ST.i = 0; ST.heard = {}; active = stS; G.mode = 'story'; G.locked = true; $('#sb').classList.remove('hidden'); stPage(true); }
+// 單字庫有的字點了看單字卡，其他生字點了看中文
+const stLine = t => String(t).split(/([A-Za-z][A-Za-z']*)/).map(x => x === 'Splash' && ST.s && ST.s.id === 's12' ? x : STORY_GL[x.toLowerCase().replace(/'s$/, '')] ? `<span class="gw" data-z="${esc(STORY_GL[x.toLowerCase().replace(/'s$/, '')])}">${esc(x)}</span>` : linkWords(x)).join('');
+const stGloss = () => document.querySelectorAll('#sbTx .gw').forEach(w => w.onclick = () => { if (ST.play) stPause(); toast(`${w.textContent}：${w.dataset.z}`, 2600); speak(w.textContent); });
+function stPage(auto){
+  const s = ST.s, pg = s.pg[ST.i], run = ++ST.run; ST.line = -1; ST.play = 0; stShow(pg); if ('speechSynthesis' in window) speechSynthesis.cancel();
+  $('#sb').innerHTML = `<div class="sbTop"><button class="btn" id="sbBack">◀ 書架</button><b>${esc(s.t)}</b><span>${ST.i + 1} / ${s.pg.length}</span></div><div class="rpbar"><i style="width:${(ST.i + 1) / s.pg.length * 100}%"></i></div>
+    <div id="sbTx">${pg.l.map((l, i) => `<div class="sbL">${l[2] !== undefined ? '💬 ' : ''}${stLine(l[1])} <button class="mini" data-s="${i}">🔊</button></div>`).join('')}</div>
+    <button class="btn" id="sbZh">🀄 看中文</button><div id="sbZt" class="hidden">${esc(pg.z)}</div>
+    <div class="row"><button class="btn egg" id="sbPlay"></button><button class="btn" id="sbSlow"></button></div>
+    <div class="row"><button class="btn" id="sbPrev" ${ST.i ? '' : 'disabled'}>◀ 上一頁</button><button class="btn go" id="sbNext">${ST.i + 1 < s.pg.length ? '下一頁 ▶' : '答 3 題 ▶'}</button></div><div class="small">不會的字點一下，可以看中文。每一頁都聽完，就有獎勵點。</div>`;
+  $('#sb').scrollTop = 0; $('#sbBack').onclick = openShelf; $('#sbZh').onclick = () => $('#sbZt').classList.toggle('hidden');
+  $('#sbPrev').onclick = () => { if (ST.i) { ST.i--; stPage(false); } }; $('#sbNext').onclick = stNext;
+  $('#sbPlay').onclick = () => ST.play ? stPause() : stPlay(Math.max(0, ST.line)); $('#sbSlow').onclick = () => { ST.slow = !ST.slow; if (ST.play) stPlay(Math.max(0, ST.line)); else stBtns(); };
+  document.querySelectorAll('#sbTx [data-s]').forEach(b => b.onclick = () => { stPause(); stSay(pg.l[+b.dataset.s], () => {}); }); stGloss();
+  stBtns(); if (auto) after(.7, () => { if (ST.run === run && G.mode === 'story') stPlay(0); });
+}
+function stBtns(){ const b = $('#sbPlay'); if (!b) return; b.textContent = ST.play ? '⏸️ 暫停' : ST.line > 0 ? '▶️ 繼續聽' : '🎧 聽這一頁'; $('#sbSlow').textContent = ST.slow ? '🐢 慢速' : '🐇 正常速度'; document.querySelectorAll('#sbTx .sbL').forEach((x, i) => x.classList.toggle('on', ST.play > 0 && i === ST.line)); const on = document.querySelector('#sbTx .sbL.on'); if (on) on.scrollIntoView({ block:'nearest' }); }
+function stPause(){ ST.run++; ST.play = 0; if ('speechSynthesis' in window) speechSynthesis.cancel(); stBtns(); }
+// 唸一句；語音沒有回報結束時，用時間估計，不會卡住
+function stSay(l, done){
+  const n = l[1].split(/\s+/).length; let end = false; const fin = () => { if (!end) { end = true; done(); } };
+  if ('speechSynthesis' in window && VOICES.F) { speechSynthesis.cancel(); const u = utter(l[1], l[0]); u.rate = ST.slow ? .7 : .88; u.onend = fin; ST.u = u; speechSynthesis.speak(u); after(n * (ST.slow ? .95 : .75) + 4, fin); } else after(n * (ST.slow ? .6 : .42) + .8, fin);
+}
+function stPlay(i){
+  const run = ++ST.run, L = ST.s.pg[ST.i].l; ST.play = 1; ST.line = i; stBtns();
+  stSay(L[i], () => { if (ST.run !== run || G.mode !== 'story') return; if (!$('#modal').classList.contains('hidden')) return stPause();   // 正在看單字卡
+    if (i + 1 < L.length) return after(.25, () => { if (ST.run === run) stPlay(i + 1); });
+    ST.heard[ST.i] = 1; ST.play = 0; ST.line = -1; stBtns();
+    if (!ST.heard.done && ST.s.pg.every((_, k) => ST.heard[k])) { ST.heard.done = 1; stSet(ST.s.id, 0); stLevelEgg(ST.s.lv); save(); SFX.win(); addRp(2, '聽完一篇故事', 'L' + ST.s.id); }
+    if (ST.i + 1 < ST.s.pg.length) after(1, () => { if (ST.run === run && G.mode === 'story') { ST.i++; stPage(true); } });
+    else $('#sbNext').classList.add('pulse'); });
+}
+function stNext(){ SFX.click(); if (ST.i + 1 < ST.s.pg.length) { const auto = ST.play > 0; ST.i++; stPage(auto); } else { stStop(); ST.q = 0; ST.ok = 0; stQuiz(); } }
+/* ---------- 3 題 ---------- */
+function stQuiz(){
+  const s = ST.s, [q, o, e] = s.qs[ST.q], ans = o[0], run = ++ST.run; $('#sb').scrollTop = 0;
+  $('#sb').innerHTML = `<div class="sbTop"><button class="btn" id="sbBack">◀ 再看故事</button><b>${esc(s.t)}</b><span>第 ${ST.q + 1} / 3 題</span></div><div id="sbTx"><div class="sbL">${stLine(q)} <button class="mini" id="sbQs">🔊</button></div></div><div id="sbO">${shuffle(o).map(x => `<button class="lopt" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div><div id="sbE"></div>`;
+  $('#sbBack').onclick = () => { ST.i = 0; stPage(false); }; $('#sbQs').onclick = () => speak(q); speak(q); stGloss();
+  let lock = false; document.querySelectorAll('#sbO .lopt').forEach(b => b.onclick = () => {
+    if (lock || ST.run !== run) return; lock = true; const ok = b.dataset.v === ans, key = 'Q' + s.id + ST.q, first = !rpInit().done[key];
+    document.querySelectorAll('#sbO .lopt').forEach(x => { if (x.dataset.v === ans) x.classList.add('right'); else if (x === b) x.classList.add('wrong'); });
+    logQ('故事屋', s.id + '·' + (ST.q + 1), ok, b.dataset.v); rpInit().done[key] = rpInit().done[key] || 0;
+    if (ok) { ST.ok++; SFX.coin(ST.ok); if (first) { D.coins += 5; addRp(1, '故事答對', key); } } else { SFX.hurt(); if (first) { rpInit().done[key] = 1; save(); } }   // 一題一天只有第一次作答算點數
+    $('#sbE').innerHTML = `<div class="aiCard" style="margin-top:8px"><b>${ok ? '🎉 答對了！' + (first ? '🪙 +5' : '') : '🤔 答案在故事裡：'}</b><div>💡 ${esc(e)}</div></div><div class="row"><button class="btn go" id="sbN">${ST.q < 2 ? '下一題 ▶' : '看結果 ▶'}</button></div>`;
+    if (!ok) addWhy($('#sbE'), { q:'Story: ' + s.pg.map(p => p.l.map(l => l[1]).join(' ')).join(' ').slice(0, 620) + '\nQuestion: ' + q + '\nOptions: ' + o.join(' / '), picked:b.dataset.v, right:ans, e });
+    $('#sbN').onclick = () => { SFX.click(); ST.q++; if (ST.q < 3) stQuiz(); else stEnd(); }; $('#sbN').scrollIntoView({ block:'nearest' }); });
+}
+/* ---------- 跟讀、結果 ---------- */
+const stNorm = t => String(t).toLowerCase().replace(/[^a-z0-9' ]/g, ' ').split(/\s+/).filter(Boolean);
+function stMatch(said, want){ const a = stNorm(said), b = stNorm(want); return b.filter(w => { const i = a.indexOf(w); if (i < 0) return false; a.splice(i, 1); return true; }).length / b.length; }
+function stEnd(){
+  const s = ST.s, run = ++ST.run; stSet(s.id, 1, ST.ok); save(); SFX.win(); const r = rpInit();
+  $('#sb').innerHTML = `<div class="sbTop"><button class="btn" id="sbBack">◀ 書架</button><b>${esc(s.t)}</b><span></span></div><div class="sbStar">${'⭐'.repeat(ST.ok)}<i>${'⭐'.repeat(3 - ST.ok)}</i></div><div style="text-align:center;font-weight:900">答對 ${ST.ok} / 3 題・🎟️ 今天 ${r.n} / ${RP_DAY} 點</div>
+    <div class="aiCard" style="margin-top:8px"><b>🎤 跟著唸一句（+1 點）</b><div class="sbSay">${esc(s.say)} <button class="mini" id="sbSs">🔊</button></div><button class="btn egg" id="sbMic" style="width:100%">🎤 按一下，跟著唸</button><div id="sbMr" class="small"></div></div>
+    <div class="row"><button class="btn" id="sbAgain">🎧 再聽一次</button><button class="btn go" id="sbShelf">📖 選下一本</button></div>`;
+  $('#sb').scrollTop = 0; $('#sbBack').onclick = $('#sbShelf').onclick = openShelf; $('#sbAgain').onclick = () => startStory(s.id); $('#sbSs').onclick = () => speak(s.say); speak(s.say);
+  const mic = $('#sbMic'), out = $('#sbMr'); if (!SPR) { mic.classList.add('hidden'); out.textContent = '這個瀏覽器不能錄音，大聲跟著唸 3 次就好！（電腦的 Chrome 或 Edge 可以錄音）'; return; }
+  mic.onclick = () => { if (ST.listening) { try { ST.rec.stop(); } catch (e) {} return; } if ('speechSynthesis' in window) speechSynthesis.cancel();
+    const R = ST.rec = new SPR(); R.lang = 'en-US'; R.interimResults = false; R.maxAlternatives = 3; let got = false;
+    R.onresult = e => { if (ST.run !== run) return; got = true; const alts = Array.from(e.results[0]).map(x => x.transcript); stSaid(Math.max(...alts.map(x => stMatch(x, s.say))), alts[0]); };
+    R.onerror = e => { if (ST.run === run) { got = true; out.textContent = e.error === 'not-allowed' ? '麥克風被擋住了：請按網址列左邊的圖示，允許使用麥克風' : '沒有聽清楚，再唸一次看看'; } };
+    R.onend = () => { ST.listening = false; if (ST.run === run) { mic.textContent = '🎤 再唸一次'; mic.classList.remove('on'); if (!got) out.textContent = '沒有聽到聲音，再唸一次看看'; } };
+    try { R.start(); ST.listening = true; mic.textContent = '👂 我在聽…（唸完按一下）'; mic.classList.add('on'); } catch (e) { out.textContent = '沒辦法開始錄音'; } };
+}
+function stSaid(best, text){ const s = ST.s, ok = best >= .6; $('#sbMr').innerHTML = `我聽到：${esc(text)}<br><b style="color:${ok ? '#1f9c55' : '#d6336c'}">${best >= .9 ? '🌟 太棒了！' : ok ? '👍 唸得不錯！' : '再聽一次，慢慢唸，你可以的！'}</b>`; if (ok) { stSet(s.id, 2, 1); save(); addRp(1, '跟讀', 'S' + s.id); } }
 /* ================= 🛡️ 即時盾牌：每答一題就更新 ================= */
 const MODE_SK = { battle:'R', village:'R', cinema:'R', portal:'L', plaza:'L', paint:'L', radio:'L', station:'S' }, SK_IC = { L:'🎧', R:'📖', S:'🗣️' }, SK_ZH = { L:'聽力', R:'閱讀寫作', S:'口說' };
 function hudShield(){ const k = G.mode === 'volcano' ? (VC.it && VC.it.sec) : MODE_SK[G.mode], el = $('#hudSh'); if (!k) { if (el.textContent) el.textContent = ''; return; } const s = shieldLive(k), t = `${SK_IC[k]} 🛡️ ${s.n ? s.n + '/5' : '--'}`; if (el.textContent !== t) el.textContent = t; }
@@ -2682,7 +2973,7 @@ function endVolcano(){
   G.mode = 'result'; G.locked = true; if (SP.listening) try { SP.rec.stop(); } catch (e) {}
   const sh = { L:vcShield('L'), R:vcShield('R'), S:vcShield('S') }, tot = sh.L.n + sh.R.n + sh.S.n, all = VC.pts.L + VC.pts.R + VC.pts.S, mins = Math.max(1, Math.round((Date.now() - VC.t0) / 60000));
   let gain = 0; for (let k = 0; k < all; k++) gain += Math.round(coinGain() / 2); gain += tot >= 12 ? 200 : 50; D.coins += gain; VC.earned = gain;
-  const prevBest = (D.mock && D.mock.best) || 0; D.mock = { best: Math.max(prevBest, tot), last: { L:sh.L.n, R:sh.R.n, S:sh.S.n, t:Date.now() } }; roundDone('volcano', all);
+  const prevBest = (D.mock && D.mock.best) || 0; D.mock = { hist: mockAdd(tot), best: Math.max(prevBest, tot), last: { L:sh.L.n, R:sh.R.n, S:sh.S.n, t:Date.now() } }; rwPing(); roundDone('volcano', all);
   $('#vc').classList.add('hidden'); $('#hud').classList.add('hidden'); if (VC.hp <= 0) VC.boss.visible = false; SFX.win(); bigCelebrate();
   const row = (k) => `<div class="shrow"><span>${VC_SEC[k].split(' ')[0]} ${VC_SEC[k].split(' ')[1]} <em class="cefr">${sh[k].n >= 4 ? 'A2' : sh[k].n >= 2 ? 'A1' : 'Pre A1'}</em></span><span class="sh">${'🛡️'.repeat(sh[k].n)}<i>${'🛡️'.repeat(5 - sh[k].n)}</i></span></div><div class="small" style="text-align:right">${VC.pts[k]} / ${VC.max[k]} 分（${sh[k].pct}%）</div>`;
   openModal(`<div class="big">${VC.hp <= 0 ? '🏆' : '🌋'}</div><div class="title en">${VC.hp <= 0 ? 'BOSS DEFEATED!' : 'EXAM COMPLETE!'}</div>
@@ -2697,7 +2988,7 @@ function volcanoUpdate(dt){
   VC.boss.position.y = Math.sin(G.time * 2) * .4; VC.boss.rotation.y = Math.sin(G.time * .8) * .3; VC.boss.scale.setScalar(.6 + .4 * (VC.hp / (VC.hpMax || 1)));
 }
 
-$('#repBtn').onclick = openReport;
+$('#repBtn').onclick = openReport; $('#storyBtn').onclick = openShelf;
 $('#cnGuide').onclick = () => showGuide($('#cnGd'), CN_GUIDE[CN.story.id], CN, () => ({ kind:'write', task:'Look at three pictures and write a story of 20 or more words. ' + CN.story.task, text:$('#cnText').value }), 'cinema', cnAiBtn);
 $('#spGuide').onclick = () => SP.it && showGuide($('#spGd'), spGuide(SP.it), SP, () => ({ kind:'speak', task:SP.it.part + ' - Examiner asks: ' + SP.it.q + (SP.it.st ? ' Pictures: ' + CN_STORIES.find(x => x.id === SP.it.st).task : ' The child sees: ' + $('#spShow').textContent.trim().slice(0, 120) + (SP.it.td ? ' a ' + SP.it.td[1] + ' ' + SP.it.td[0] : '')), text:$('#spText').value }), 'station', spAiBtn);
 $('#spMic').onclick = spListen; $('#spSend').onclick = spSubmit; $('#spNext').onclick = () => { if ('speechSynthesis' in window) speechSynthesis.cancel(); nextStation(); }; $('#spAiBtn').onclick = spAsk; $('#spSay').onclick = () => SP.it && speakSeq([['F', SP.it.q]]);
@@ -2709,7 +3000,7 @@ $('#play').onclick = goMap; $('#teamBtn').onclick = openTeam; $('#tmBack').oncli
 $('#aEye').onclick = () => showPass($('#aPass').type === 'password'); $('#aForgot').onclick = forgotPass; $('#btnKey').onclick = setRescue; $('#tabLogin').onclick = () => setRegMode(false); $('#tabReg').onclick = () => setRegMode(true); $('#aGo').onclick = submitAuth; $('#aGuest').onclick = guest;
 ['#aUser','#aPass','#aPass2','#aCode'].forEach(id => $(id).addEventListener('keydown', e => { if (e.key === 'Enter') submitAuth(); })); $('#lqPlay').onclick = playListen; $('#up').onclick = upgrade; $('#egg').onclick = gacha; $('#dexBtn').onclick = showDex; $('#radar').onclick = useRadar;
 withCoins(Object.assign(D, blankD())); buildBase(); buildPet(); applyTier(); bootAuth(); camera.position.copy(camPos); requestAnimationFrame(frame);
-window.__fa = { initAiPlus, addWhy, addSentence, openReport, get AIP(){ return AIP; }, CN_GUIDE, spGuide, shieldLive, initSkills, roll, petXpOf:petXp, OL, pollOnline, renderOnline, PICS, picOk, utter, speakSeq, PT_COLORS, ptPaintObj, SP_HEX, spShow3D, spObj, setRescue, forgotPass, THREE, camera, plazaS, paintS, PZ_POS, ptModel, plazaUpdate, paintUpdate, fitView, get mapHop(){ return mapHop; }, get scn(){ return active; }, startVolcano, VC, vcAnswer, startStation, SP, spMakeRound, spCheck, spSubmit, setTrial, TRIAL, isTrial, mapMe, refreshMapMe, checkDaily, dailyTag, dayStr, startCinema, CN, CN_STORIES, cnCheck, cnFree, cnFinish, cnAsk, startRadio, RD, rdCheck, rdMakeForm, RD_NUMW, startPaint, PT, ptPickColor, ptPickObj, ptTry, PT_TYPES, PT_SLOTS, quitRound, QUESTS, questRows, questDone, isOpen, checkUnlocks, shieldOf, qpInit, roundDone, startPlaza, PZ, pzPickName, pzPickPerson, PZ_FEATS, PETS, petLv, petXp, petStage, petName, addPetXp, checkEvolve, coinGain, buildPet, get petG(){ return petG; }, G, D, Q, TM, openTeam, teamCall, soloBoss, WV, get WORDS(){ return WORDS; }, get UNITS(){ return UNITS; }, openVillage, startVillage, showWordCard, linkWords, openWordDex, wSlots, openBoard, BD, renderBoard, podG, guest, showAuth, submitAuth, setRegMode, openWardrobe, pickWard, wardDone, buildAvatar, WARD, logout, bootAuth, push, NET, get session(){ return SESSION; }, LISTEN, PL, ISLANDS, goMap, enterIsland, pickPortal, get active(){ return active === scene ? 'main' : active === mapS ? 'map' : 'portal'; }, update, answer, startBattle, upgrade, gacha, goHome, get tier(){ return tier; }, set tier(v){ tier = v; applyTier(); }, renderer };
+window.__fa = { rwStat, rwPick, rwPing, rwList, rwPut, mockHist, mockAdd, stSet, stLevelEgg, STORIES, STORY_GL, ST, startStory, openShelf, stPage, stNext, stQuiz, stEnd, stSaid, stMatch, stPlay, stLine, petModel, addRp, rpInit, rpWeek, openRewards, initRewards, get RW(){ return RW; }, initAiPlus, addWhy, addSentence, openReport, get AIP(){ return AIP; }, CN_GUIDE, spGuide, shieldLive, initSkills, roll, petXpOf:petXp, OL, pollOnline, renderOnline, PICS, picOk, utter, speakSeq, PT_COLORS, ptPaintObj, SP_HEX, spShow3D, spObj, setRescue, forgotPass, THREE, camera, plazaS, paintS, PZ_POS, ptModel, plazaUpdate, paintUpdate, fitView, get mapHop(){ return mapHop; }, get scn(){ return active; }, startVolcano, VC, vcAnswer, startStation, SP, spMakeRound, spCheck, spSubmit, setTrial, TRIAL, isTrial, mapMe, refreshMapMe, checkDaily, dailyTag, dayStr, startCinema, CN, CN_STORIES, cnCheck, cnFree, cnFinish, cnAsk, startRadio, RD, rdCheck, rdMakeForm, RD_NUMW, startPaint, PT, ptPickColor, ptPickObj, ptTry, PT_TYPES, PT_SLOTS, quitRound, QUESTS, questRows, questDone, isOpen, checkUnlocks, shieldOf, qpInit, roundDone, startPlaza, PZ, pzPickName, pzPickPerson, PZ_FEATS, PETS, petLv, petXp, petStage, petName, addPetXp, checkEvolve, coinGain, buildPet, get petG(){ return petG; }, G, D, Q, TM, openTeam, teamCall, soloBoss, WV, get WORDS(){ return WORDS; }, get UNITS(){ return UNITS; }, openVillage, startVillage, showWordCard, linkWords, openWordDex, wSlots, openBoard, BD, renderBoard, podG, guest, showAuth, submitAuth, setRegMode, openWardrobe, pickWard, wardDone, buildAvatar, WARD, logout, bootAuth, push, NET, get session(){ return SESSION; }, LISTEN, PL, ISLANDS, goMap, enterIsland, pickPortal, get active(){ return active === scene ? 'main' : active === mapS ? 'map' : 'portal'; }, update, answer, startBattle, upgrade, gacha, goHome, get tier(){ return tier; }, set tier(v){ tier = v; applyTier(); }, renderer };
 </script>
 </body>
 </html>
