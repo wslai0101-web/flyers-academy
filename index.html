@@ -314,6 +314,13 @@ html,body{background:#bfe4ff}
 #vcText{width:100%;border-radius:16px;border:3px solid #d9ceff;padding:8px 12px;font-size:18px;font-weight:700;margin:8px 0;-webkit-user-select:text;user-select:text;font-family:inherit}
 @media (min-width:900px){#vc{left:auto;right:12px;top:64px;bottom:12px;transform:none;width:min(460px,38vw);max-height:none}}
 @media (max-width:899px){#vc{max-height:58vh}}
+.alinks{display:flex;justify-content:space-between;gap:8px;margin-top:8px;flex-wrap:wrap}.alinks .mini{margin:0;padding:4px 10px;font-size:13px;color:#fff;font-weight:700}
+.rpGrid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:8px}.rpGrid button{background:#fff;border-radius:12px;font-size:26px;padding:4px 0;box-shadow:0 3px 0 #b9a8ff}.rpGrid button:active{transform:translateY(2px)}
+.rpSel{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:8px}.rpSel span{width:50px;height:50px;border-radius:14px;border:3px dashed #fff;display:grid;place-items:center;font-size:28px;font-weight:900}
+.fpw{text-align:left}.fpw label{display:block;font-weight:900;margin:8px 0 4px}.fpw input{width:100%;padding:9px 12px;border-radius:14px;border:3px solid #d9ceff;font-size:17px;background:#fff;color:var(--ink)}
+.rpGrid button,.rpSel span,.em,.spStory div,.spPic,#wvOpts .lopt{font-family:'Noto Sans TC','Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif}
+.rpGrid button,.rpSel span,.em,.spStory div,.spPic{font-family:'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji','Noto Sans TC',sans-serif}.rpGrid button{color:var(--ink)}
+.who b{flex:1 1 100%}.who .btn{flex:1}
 </style>
 </head>
 <body>
@@ -324,7 +331,7 @@ html,body{background:#bfe4ff}
 <div id="home" class="hidden">
   <div class="logo">FLYERS<br><span>ACADEMY</span></div>
   <div class="small">飛行學院：守住基地，通過英語飛行員考核！（試玩版・非官方）</div>
-  <div class="card who"><b id="who"></b><button class="btn" id="btnWard">👕 換裝</button><button class="btn" id="btnOut">🚪 換人</button></div>
+  <div class="card who"><b id="who"></b><button class="btn" id="btnWard">👕 換裝</button><button class="btn" id="btnKey">🔐 暗號</button><button class="btn" id="btnOut">🚪 換人</button></div>
   <div class="card"><div class="coin">🪙 <span id="coins">0</span></div>
     <div style="margin-top:6px"><span class="lv" id="lvTag">Lv.1</span> <b id="baseName"></b></div>
     <div class="small" id="baseDesc"></div>
@@ -363,8 +370,9 @@ html,body{background:#bfe4ff}
 <button id="radar" class="hidden">🎯 副砲</button>
 <div id="auth" class="hidden"><div class="authCard"><div class="logo" style="font-size:40px">FLYERS <span>ACADEMY</span></div>
   <div class="tabs"><button id="tabLogin" class="on">登入</button><button id="tabReg">建立新帳號</button></div>
-  <label>帳號</label><input id="aUser" maxlength="12" autocomplete="username" placeholder="例如 Amy 或 小飛">
-  <label>密碼</label><input id="aPass" type="password" maxlength="20" autocomplete="current-password" placeholder="4～20 個字">
+  <label>帳號</label><input id="aUser" maxlength="12" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="例如 Amy 或 小飛">
+  <label>密碼</label><input id="aPass" type="password" maxlength="20" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="4～20 個字，大小寫要一樣">
+  <div class="alinks"><button type="button" class="mini" id="aEye"></button><button type="button" class="mini" id="aForgot">🔑 忘記密碼</button></div>
   <div id="regOnly" class="hidden"><label>再輸入一次密碼</label><input id="aPass2" type="password" maxlength="20" autocomplete="new-password">
     <div id="codeWrap" class="hidden"><label>班級通關碼（問爸媽或老師）</label><input id="aCode" maxlength="20"></div></div>
   <div class="err" id="aErr"></div><button class="btn go" id="aGo">登入 ▶</button>
@@ -680,7 +688,7 @@ function endBattle(win){
     <p style="font-weight:900;font-size:19px">答對 ${G.correct} / ${G.answered} 題・🪙 +${G.earned}</p><div class="small">${win?'基地守住了！用金幣升級基地、抽夥伴吧':'別灰心，升級基地再挑戰一次！'}</div>${goalHtml()}
     <div class="row"><button class="btn go" id="back">回地圖</button></div>`); $('#back').onclick = goMap;
 }
-function goHome(){ closeModal(); hideAll(); G.mode = 'home'; active = scene; $('#home').classList.remove('hidden'); renderHome(); setTimeout(checkEvolve, 700); setTimeout(checkDaily, 1000); }
+function goHome(){ mapHop = null; push(); closeModal(); hideAll(); G.mode = 'home'; active = scene; $('#home').classList.remove('hidden'); renderHome(); setTimeout(checkEvolve, 700); setTimeout(checkDaily, 1000); }
 // 每日簽到：每天第一次回到基地領獎勵，連續越多天越多；第 7 天送免費扭蛋，每 14 天再加碼
 const DAILY = [20, 30, 40, 50, 60, 70, 100];
 function dayStr(d){ return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); }
@@ -697,7 +705,6 @@ function checkDaily(){
     <div class="dayrow">${DAILY.map((c, i) => `<div class="dayb ${i < k ? 'got' : i === k ? 'now' : ''}"><small>第 ${i + 1} 天</small><b>${i === 6 ? '🎁' : '🪙'}</b>${c}</div>`).join('')}</div>
     <p style="font-weight:900;font-size:19px">🪙 +${coins}${egg ? '　＋ 🎁 免費扭蛋 1 次' : ''}${big ? '<br>🏆 連續 ' + streak + ' 天大寶箱加碼 🪙 100！' : ''}</p>
     <div class="small">明天再來就是第 ${streak + 1} 天，獎勵更多！中斷一天就從第 1 天重新算。</div>
-    <div class="small" style="margin-top:6px;opacity:.85">⚠️ 連續 20 天沒有來玩、而且答題不到 80 題的帳號，會被停用，讓給想玩的小朋友。</div>
     <div class="row"><button class="btn go" id="dayOk">太好了！</button></div>`);
   $('#dayOk').onclick = () => { closeModal(); renderHome(); };
 }
@@ -748,7 +755,7 @@ function update(dt){
   if (dome) { dome.visible = G.mode!=='battle' || G.shield>0; dome.material.opacity += (.14-dome.material.opacity)*Math.min(1,dt*3); }
   // 扭蛋動畫
   if (G.eggT > 0) { G.eggT -= dt; egg.position.y = 2.2; egg.rotation.z = Math.sin(G.time*38)*.32*(1.6-G.eggT); spot.intensity = 3+Math.sin(G.time*20)*1.6; if (G.eggT <= 0) { G.eggT = 0; revealEgg(); } }
-  updateFx(dt); if (active !== mapS && camera.view && camera.view.enabled) camera.clearViewOffset();
+  updateFx(dt); if (![mapS, plazaS, paintS, radioS, cinS, spS, vcS].includes(active) && camera.view && camera.view.enabled) camera.clearViewOffset();
   if (active === scene) updateCamera(dt); else if (active === mapS) mapUpdate(dt); else if (active === avS) wardUpdate(dt); else if (active === boardS) boardUpdate(dt); else if (active === wordS) villageUpdate(dt); else if (active === teamS) teamUpdate(dt); else if (active === plazaS) plazaUpdate(dt); else if (active === paintS) paintUpdate(dt); else if (active === radioS) radioUpdate(dt); else if (active === cinS) cinemaUpdate(dt); else if (active === spS) stationUpdate(dt); else if (active === vcS) volcanoUpdate(dt); else portalUpdate(dt);
 }
 const dyingList = [];
@@ -842,12 +849,16 @@ function refreshMapMe(){
 }
 function mapUpdate(dt){
   ISLANDS.forEach((isl, i) => { isl.g.position.y = Math.sin(G.time*1.2 + i)*.6; });
-  const mi = mapMe.userData.isl; if (mi && mi.g) { const g = mi.g.position, ox = 2.4, oz = 2.2; mapMe.position.set(g.x + ox, g.y + 1.2 + Math.abs(Math.sin(G.time * 3)) * .35, g.z + oz); mapMe.lookAt(camera.position.x, mapMe.position.y, camera.position.z); }
+  if (mapHop) { const o = mapHop, g = o.isl.g.position; o.t = Math.min(1, o.t + dt / 1.3); const e = o.t * o.t * (3 - 2 * o.t);
+    mapMe.position.set(o.a.x + (g.x + 2.4 - o.a.x) * e, o.a.y + (g.y + 1.2 - o.a.y) * e + Math.sin(e * Math.PI) * (5 + o.a.distanceTo(g) * .22), o.a.z + (g.z + 2.2 - o.a.z) * e); mapMe.lookAt(g.x, mapMe.position.y, g.z); mapMe.children[0].rotation.x = Math.sin(e * Math.PI) * -.35;
+    if (o.t >= 1) { const id = o.id; mapHop = null; burst(mapMe.position.clone(), 30, [0xffd84a, 0xffffff, 0x8fe3ff]); SFX.coin(3); mapMe.userData.isl = o.isl; if (active === mapS && G.mode === 'map') launchIsland(id); } }
+  const mi = mapMe.userData.isl; if (!mapHop && mi && mi.g) { const g = mi.g.position, ox = 2.4, oz = 2.2; mapMe.position.set(g.x + ox, g.y + 1.2 + Math.abs(Math.sin(G.time * 3)) * .35, g.z + oz); mapMe.lookAt(camera.position.x, mapMe.position.y, camera.position.z); }
   const pw = innerWidth > 760 ? Math.min(380, innerWidth) : 0, a = G.time*.07, R = pw ? 54 : 42;
   camera.position.set(Math.sin(a)*R, pw ? 28 : 23, Math.cos(a)*R); camera.lookAt(0,1,0);   // 左邊面板的寬度：把 3D 畫面往右移，島才不會被蓋住
   if (pw) camera.setViewOffset(innerWidth, innerHeight, -pw / 2, 0, innerWidth, innerHeight); else if (camera.view && camera.view.enabled) camera.clearViewOffset();
 }
 function goMap(){
+  mapHop = null; push();
   closeModal(); G.mode = 'map'; G.locked = true; active = mapS; if ('speechSynthesis' in window) speechSynthesis.cancel();
   ['#home','#hud','#q','#lq','#radar','#wv','#pz','#pt','#rd','#cn','#sp','#vc'].forEach(s => $(s).classList.add('hidden')); $('#fever').classList.remove('on');
   const news = checkUnlocks(); refreshMapMarks(); refreshMapMe();
@@ -860,9 +871,15 @@ function goMap(){
   $('#map').classList.remove('hidden');
 }
 function enterIsland(id){
+  if (mapHop) return;
   const isl = ISLANDS.find(i => i.id === id); SFX.click();
   if (!isOpen(isl)) return showQuest(isl);
   if (isTrial(isl) && !G.trialOk) return trialNotice(isl, () => { G.trialOk = true; enterIsland(id); G.trialOk = false; });
+  if (window.FA_NO_HOP || active !== mapS || mapMe.userData.isl === isl) return launchIsland(id);
+  mapHop = { a:mapMe.position.clone(), isl, id, t:0 }; toast('🚀 出發去 ' + isl.zh + '！', 1200);
+}
+let mapHop = null;
+function launchIsland(id){
   D.mapAt = id; $('#map').classList.add('hidden');
   if (id === 'tower') startBattle(); else if (id === 'portal') startPortal(); else if (id === 'village') openVillage(); else if (id === 'factory') { openVillage(); startVillage('', 'build'); } else if (id === 'plaza') startPlaza(); else if (id === 'paint') startPaint(); else if (id === 'radio') startRadio(); else if (id === 'cinema') startCinema(); else if (id === 'station') startStation(); else if (id === 'volcano') startVolcano();
 }
@@ -887,14 +904,14 @@ const LISTEN = [
   { q:'What did Anna have for lunch?', s:[['M','Did you have pizza for lunch, Anna?'],['W','There wasn\'t any pizza, so I had soup.'],['M','And a sandwich?'],['W','No, I wasn\'t very hungry.']], o:[['🍲','soup','soup'],['🍕','pizza','pizza'],['🥪','a sandwich','sandwich']], a:0, e:'沒有披薩，所以吃湯 soup；她不餓，沒吃三明治。' },
   { q:'Where are Grandpa\'s glasses?', s:[['W','Grandpa, your glasses aren\'t on the table.'],['M','Are they in my pocket? No, they aren\'t.'],['W','Look! They\'re on your head!']], o:[['👴','on his head','head'],['🍽️','on the table','table'],['👖','in his pocket','pocket']], a:0, e:'不在桌上、不在口袋，眼鏡在頭上 on his head！' },
   { q:'What is Peter\'s sister doing?', s:[['W','Is that your sister, Peter? The girl who\'s reading?'],['M','No, that\'s my cousin. My sister is the girl who\'s drawing a picture next to the window.'],['W','And who\'s singing?'],['M','That\'s her friend.']], o:[['🎨','drawing a picture','drawing'],['📖','reading','reading'],['🎤','singing','singing']], a:0, e:'看書的是表姊妹，唱歌的是朋友，妹妹在畫畫 drawing。' },
-  { q:'How many children came to the party?', s:[['M','How many children came to your party? Twenty?'],['W','No, only fifteen came. Five were sick.']], o:[['🎈','15','fifteen'],['🎉','20','twenty'],['🧒','5','five']], a:0, e:'only fifteen 只有 15 個；5 個生病沒來。' },
+  { q:'How many children came to the party?', s:[['M','How many children came to your party? Twenty?'],['W','No, only fifteen came. Five were sick.']], o:[['15','15','fifteen'],['20','20','twenty'],['5','5','five']], a:0, e:'only fifteen 只有 15 個；5 個生病沒來。' },
   { q:'What\'s the weather like today?', s:[['W','Is it going to rain today?'],['M','No. It rained yesterday, but today it\'s sunny, and it isn\'t windy.']], o:[['☀️','sunny','sunny'],['🌧️','rainy','rain'],['💨','windy','windy']], a:0, e:'下雨是昨天；今天晴天 sunny，而且沒有風。' },
   { q:'What did Mom buy for Dad?', s:[['M','What did you buy for Dad\'s birthday, Mom? A book?'],['W','I looked at some books and a guitar, but in the end I bought him a scarf.']], o:[['🧣','a scarf','scarf'],['📚','a book','book'],['🎸','a guitar','guitar']], a:0, e:'in the end 最後買的是圍巾 scarf。' },
   { q:'Where did Sam go on vacation?', s:[['W','Did you go to the beach on vacation, Sam?'],['M','No, we went to the city. We\'re going to the beach next year.'],['W','And your uncle?'],['M','He went to the mountains.']], o:[['🏙️','the city','city'],['🏖️','the beach','beach'],['🏔️','the mountains','mountains']], a:0, e:'Sam 去城市 city；海邊是明年，山上是叔叔去的。' },
   { q:'What does Harry want to be?', s:[['W','Do you want to be a pilot like your dad, Harry?'],['M','No. I want to be a doctor. My brother wants to be a pilot.'],['W','Not a soccer player?'],['M','No, that\'s my friend.']], o:[['🧑‍⚕️','a doctor','doctor'],['🧑‍✈️','a pilot','pilot'],['⚽','a soccer player','soccer']], a:0, e:'Harry 想當醫生 doctor；飛行員是哥哥想當的。' },
   { q:'Which animal did Kim like best at the zoo?', s:[['M','Did you like the lions, Kim?'],['W','They were exciting, and the monkeys were funny, but I liked the penguins best.']], o:[['🐧','the penguins','penguins'],['🦁','the lions','lions'],['🐒','the monkeys','monkeys']], a:0, e:'best 最喜歡的是企鵝 penguins。' },
   { q:'What is Mrs Brown\'s job now?', s:[['M','Is Mrs Brown a teacher?'],['W','She was a teacher, but now she\'s a dentist. Her husband is a teacher, and her brother is a farmer.']], o:[['🦷','a dentist','dentist'],['👩‍🏫','a teacher','teacher'],['🧑‍🌾','a farmer','farmer']], a:0, e:'以前是老師，現在 now 是牙醫 dentist。' },
-  { q:'How much is the kite that Lucy buys?', s:[['W','How much is the red kite?'],['M','It\'s eighteen dollars.'],['W','And the green one?'],['M','That\'s ten dollars. And this small one is eight dollars.'],['W','I\'ll take the small one, please.']], o:[['🪁','$8','eight'],['🪁','$18','eighteen'],['🪁','$10','ten']], a:0, e:'Lucy 買小的 small one，8 元。' },
+  { q:'How much is the kite that Lucy buys?', s:[['W','How much is the red kite?'],['M','It\'s eighteen dollars.'],['W','And the green one?'],['M','That\'s ten dollars. And this small one is eight dollars.'],['W','I\'ll take the small one, please.']], o:[['$8','$8','eight'],['$18','$18','eighteen'],['$10','$10','ten']], a:0, e:'Lucy 買小的 small one，8 元。' },
   { q:'Where did Ben find his ball?', s:[['W','Did you find your ball, Ben?'],['M','Yes. It wasn\'t in the garden, and it wasn\'t in my bedroom. It was in the car!']], o:[['🚗','in the car','car'],['🌷','in the garden','garden'],['🛏️','in his bedroom','bedroom']], a:0, e:'不在花園、不在房間，在車子裡 in the car。' },
   { q:'What did Jack buy at the store?', s:[['W','Did you buy some chocolate, Jack?'],['M','No. Mom said no chocolate, so I bought some bananas.'],['W','And some juice?'],['M','They didn\'t have any juice.']], o:[['🍌','some bananas','bananas'],['🍫','some chocolate','chocolate'],['🧃','some juice','juice']], a:0, e:'媽媽說不能買巧克力，店裡沒有果汁，所以買香蕉 bananas。' },
 ];
@@ -940,7 +957,7 @@ function nextListen(){
   if (G.mode !== 'portal') return;
   PL.i++; if (PL.i >= PL.list.length) return endPortal();
   const it = PL.it = PL.list[PL.i]; PL.order = shuffle([0,1,2]);
-  portals.forEach((p, k) => { drawSprite(p.ic, it.o[PL.order[k]][0], { size:190 }); p.bad = 0; p.flash = 0; });
+  portals.forEach((p, k) => { const ic = it.o[PL.order[k]][0]; drawSprite(p.ic, ic, /\d/.test(ic) ? { size:104, stroke:'#2a1470' } : { size:190 }); p.bad = 0; p.flash = 0; });
   kid.position.set(0,0,6.5); kid.scale.setScalar(1); kid.rotation.set(0,0,0); kid.visible = true; PL.warp = 0; PL.knock = 0;
   $('#lq').style.visibility = ''; $('#lqTag').textContent = 'Listening · Choose the right picture'; $('#lqQ').innerHTML = linkWords(it.q); $('#lqTr').classList.add('hidden');
   $('#lqOpts').innerHTML = PL.order.map((oi, k) => `<button class="lopt" data-k="${k}"><span class="em">${it.o[oi][0]}</span><span><b>${'ABC'[k]}</b> ${esc(it.o[oi][1])}</span></button>`).join('');
@@ -1020,18 +1037,27 @@ function applyProgress(server){
 async function api(fn, data){
   if (!API_URL) throw new Error('NOAPI');
   const r = await fetch(API_URL, { method:'POST', headers:{ 'Content-Type':'text/plain;charset=utf-8' }, body:JSON.stringify(Object.assign({ fn }, data || {})) });
-  const j = await r.json(); if (!j.ok) throw new Error(j.error || 'BAD'); return j.data;
+  let j; try { j = JSON.parse(await r.text()); } catch (e) { throw new Error('BUSY'); }   // 同時連線太多時，Google 會回傳錯誤網頁而不是資料
+  if (!j.ok) throw new Error(j.error || 'BAD'); return j.data;
 }
 const NET = { logs:[], busy:false, dirty:false, timer:0 };
 function setNet(t){ const n = $('#net'); n.textContent = t; n.classList.toggle('hidden', !t); }
 function logQ(island, qid, ok, detail){ G.roundAns = (G.roundAns || 0) + 1; if (ok && D.petOn) addPetXp(D.petOn, 1); { const k = SKILL_OF[island] || 'R'; D.sk = Object.assign({ L:'', R:'', S:'' }, D.sk); D.sk[k] = ((D.sk[k] || '') + (ok ? '1' : '0')).slice(-80); } D.answered = (+D.answered || 0) + 1; if (ok) D.correct = (+D.correct || 0) + 1; NET.logs.push({ t:Date.now(), island, qid:String(qid).slice(0,60), ok:!!ok, detail:String(detail || '').slice(0,120) }); save(); }
-function queuePush(){ if (!SESSION || SESSION.guest || !API_URL) return; NET.dirty = true; clearTimeout(NET.timer); NET.timer = setTimeout(push, 1200); }
+// 每 15 秒最多存一次雲端（這台裝置上每題都會立刻存），人多時後台才不會塞車；回基地、回地圖、關掉網頁時會馬上存
+const SAVE_MS = window.FA_SAVE_MS || 15000;
+function laterPush(ms){ if (!NET.timer) NET.timer = setTimeout(() => { NET.timer = 0; push(); }, ms); }
+function queuePush(){ if (!SESSION || SESSION.guest || !API_URL) return; NET.dirty = true; laterPush(SAVE_MS); }
 async function push(){
   if (NET.busy || !NET.dirty || !SESSION || SESSION.guest || !API_URL) return;
-  NET.busy = true; NET.dirty = false; const logs = NET.logs.splice(0); setNet('☁️ 儲存中…');
-  try { await api('save', { token:SESSION.token, progress:JSON.parse(JSON.stringify(D)), logs }); setNet('✔ 已存到雲端'); setTimeout(() => { if ($('#net').textContent === '✔ 已存到雲端') setNet(''); }, 2500); }
-  catch (e) { NET.logs.unshift(...logs); NET.dirty = true; if (e.message === 'AUTH') { NET.busy = false; return logout(true); } setNet('⚠️ 離線，稍後自動重送'); setTimeout(push, 8000); }
-  NET.busy = false; if (NET.dirty) setTimeout(push, 1500);
+  const tok = SESSION.token, same = () => SESSION && SESSION.token === tok;
+  NET.busy = true; NET.dirty = false; const logs = NET.logs.splice(0, 200); setNet('☁️ 儲存中…');
+  try { await api('save', { token:tok, progress:JSON.parse(JSON.stringify(D)), logs }); if (same()) { setNet('✔ 已存到雲端'); setTimeout(() => { if ($('#net').textContent === '✔ 已存到雲端') setNet(''); }, 2500); if (NET.logs.length) NET.dirty = true; } }
+  catch (e) {
+    NET.busy = false; if (!same()) return;                         // 已經換人玩了，不能把上一位的紀錄算給下一位
+    NET.logs.unshift(...logs); NET.dirty = true; if (e.message === 'AUTH') return logout(true);
+    setNet('⚠️ 先存在這台裝置，稍後自動上傳'); return laterPush(8000 + Math.random() * 8000);
+  }
+  NET.busy = false; if (NET.dirty) laterPush(SAVE_MS);
 }
 addEventListener('online', push);
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') push(); });
@@ -1042,10 +1068,47 @@ function setSession(s){ SESSION = s; try { s ? localStorage.setItem(SESS_KEY, JS
 let regMode = false, needCode = false;
 function hideAll(){ if (window.SP_STOP) window.SP_STOP(); ['#home','#map','#hud','#q','#lq','#pz','#pt','#rd','#cn','#sp','#vc','#radar','#ward','#auth','#board','#wv','#wvUnits','#team'].forEach(s => $(s).classList.add('hidden')); $('#fever').classList.remove('on'); closeModal(); }
 function showAuth(){
-  hideAll(); G.mode = 'auth'; G.locked = true; active = scene; $('#auth').classList.remove('hidden'); setRegMode(false);
+  hideAll(); G.mode = 'auth'; G.locked = true; active = scene; $('#auth').classList.remove('hidden'); setRegMode(false); showPass(false);
+  try { if (!$('#aUser').value) $('#aUser').value = localStorage.getItem('fa_lastuser') || ''; } catch (e) {}
   $('#aGuest').classList.toggle('hidden', !!API_URL);
-  $('#aNote').textContent = API_URL ? '帳號、密碼自己取，要記住喔！同一台裝置 60 天內不用再登入。' : '⚠️ 後台還沒設定，可以先用試玩帳號玩（進度只存在這台電腦）。';
+  $('#aNote').textContent = API_URL ? '帳號、密碼自己取，要記住喔！在同一台裝置常來玩，就不用再登入。' : '⚠️ 後台還沒設定，可以先用試玩帳號玩（進度只存在這台電腦）。';
   if (API_URL) api('boot').then(b => { needCode = !!b.needCode; setRegMode(regMode); }).catch(() => {});
+}
+function showPass(on){ ['#aPass','#aPass2'].forEach(i => { $(i).type = on ? 'text' : 'password'; }); $('#aEye').textContent = on ? '🙈 隱藏密碼' : '👁️ 看一下密碼有沒有打錯'; }
+// 救援圖案：3 張圖的暗號，忘記密碼時可以自己重設
+const RPICS = ['🐶','🐱','🐰','🐼','🦁','🐸','🐵','🦄','🐙','🦋','🍎','🍌','🍓','🍕','🍦','🍪','⚽','🏀','🚗','🚀','✈️','🚲','🌈','⭐','🌙','☀️','🎈','🎁','👑','🌸'];
+function picPad(box, done){
+  let v = []; const draw = () => { box.innerHTML = `<div class="rpSel">${[0,1,2].map(i => `<span>${v[i] == null ? i + 1 : RPICS[v[i]]}</span>`).join('')}<button type="button" class="mini" id="rpDel">⬅️ 重選</button></div><div class="rpGrid">${RPICS.map((e, i) => `<button type="button" data-i="${i}">${e}</button>`).join('')}</div>`;
+    box.querySelectorAll('.rpGrid button').forEach(b => b.onclick = () => { if (v.length >= 3) return; SFX.click(); v.push(+b.dataset.i); draw(); done(v.slice()); }); box.querySelector('#rpDel').onclick = () => { v = []; draw(); done(v); }; };
+  draw(); done(v);
+}
+function forgotPass(){
+  let pics = [], byPic = false;
+  openModal(`<div class="title">🔑 忘記密碼</div><div class="small" id="fpTip" style="font-size:15px"></div><div class="fpw"><label>帳號</label><input id="fpU" maxlength="12" autocapitalize="off" autocorrect="off" spellcheck="false"><div id="fpT"><label>老師碼（請老師或爸媽輸入）</label><input id="fpC" type="text" style="-webkit-text-security:disc" maxlength="30" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off"></div><div id="fpI" class="hidden"><label>我的 3 張暗號圖案（順序也要對）</label><div id="fpPad"></div></div><label>新密碼（4～20 個字）</label><input id="fpP" maxlength="20" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off"></div>
+    <div class="err" id="fpErr"></div><div class="row"><button class="btn go" id="fpGo">換成新密碼 ▶</button><button class="btn" id="fpOk">取消</button></div><button class="mini" id="fpSw" style="margin-top:10px"></button><div class="small" style="margin-top:8px"><b>不要再建立新帳號</b>，不然金幣、寵物要從頭開始。</div>`);
+  const mode = on => { byPic = on; $('#fpT').classList.toggle('hidden', on); $('#fpI').classList.toggle('hidden', !on); $('#fpErr').textContent = ''; $('#fpSw').textContent = on ? '👩‍🏫 改用老師碼' : '🔐 我有設定圖案暗號'; $('#fpTip').innerHTML = on ? '點對你的 3 張圖，就能自己設新密碼。' : '請老師或爸媽輸入<b>老師碼</b>，就能設新密碼，進度都還在！'; };
+  mode(false); $('#fpU').value = $('#aUser').value.trim(); picPad($('#fpPad'), v => { pics = v; }); $('#fpOk').onclick = closeModal; $('#fpSw').onclick = () => mode(!byPic);
+  $('#fpGo').onclick = async () => {
+    const user = $('#fpU').value.trim(), pass = $('#fpP').value, tc = $('#fpC').value.trim(), err = m => { $('#fpErr').textContent = m; };
+    if (!user) return err('請輸入帳號'); if (byPic ? pics.length < 3 : !tc) return err(byPic ? '要選 3 張圖喔' : '請老師或爸媽輸入老師碼'); if (pass.length < 4) return err('新密碼至少 4 個字');
+    err('檢查中…'); $('#fpGo').disabled = true;
+    try { await api('rescue', byPic ? { op:'reset', user, pics, pass } : { op:'teacher', user, code:tc, pass }); closeModal(); setRegMode(false); $('#aUser').value = user; $('#aPass').value = pass; toast('🎉 密碼換好了，幫你登入！', 2500); await submitAuth(); }
+    catch (e) { err(e.message === 'BUSY' ? '現在很多人在連線，請等一下再試' : e.message === 'BAD' || /fetch|network/i.test(e.message) ? '連線失敗，請再試一次' : e.message); if ($('#fpGo')) $('#fpGo').disabled = false; }
+  };
+}
+function setRescue(){
+  if (!SESSION || SESSION.guest) return toast('試玩帳號不用設定暗號');
+  const had = !!SESSION.rescue; let a = [], first = null;
+  openModal(`<div class="big">🔐</div><div class="title">${had ? '更換救援圖案' : '設定救援圖案'}</div><div class="small" id="rsTip" style="font-size:15px">選 3 張圖當你的<b>秘密暗號</b>，忘記密碼時就能自己重設。<br>不要告訴同學喔！</div>${had ? '<div class="fpw"><label>先輸入現在的密碼</label><input id="rsP" type="password" maxlength="20" autocomplete="off"></div>' : ''}<div id="rsPad"></div><div class="err" id="rsErr"></div><div class="row"><button class="btn go" id="rsGo" disabled>下一步 ▶</button><button class="btn" id="rsNo">${had ? '取消' : '下次再說'}</button></div>`);
+  const pad = () => picPad($('#rsPad'), v => { a = v; $('#rsGo').disabled = v.length < 3; }); pad();
+  $('#rsNo').onclick = closeModal;
+  $('#rsGo').onclick = async () => {
+    if (!first) { first = a.slice(); $('#rsTip').innerHTML = '記住了嗎？<b>再選一次</b>一樣的 3 張圖（順序也要一樣）。'; $('#rsGo').textContent = '✔ 完成'; $('#rsErr').textContent = ''; return pad(); }
+    if (first.join() !== a.join()) { first = null; $('#rsErr').textContent = '兩次不一樣，重新選一次吧！'; $('#rsTip').innerHTML = '選 3 張圖當你的<b>秘密暗號</b>。'; $('#rsGo').textContent = '下一步 ▶'; return pad(); }
+    $('#rsGo').disabled = true; $('#rsErr').textContent = '儲存中…';
+    try { await api('rescue', { op:'set', token:SESSION.token, pics:a, pass:$('#rsP') ? $('#rsP').value : '' }); setSession(Object.assign({}, SESSION, { rescue:true })); closeModal(); SFX.win(); toast('🔐 暗號設定好了，要記住喔！', 3000); }
+    catch (e) { $('#rsErr').textContent = e.message === 'BAD' || e.message === 'BUSY' ? '現在連線不順，請再試一次' : e.message; $('#rsGo').disabled = false; }
+  };
 }
 function setRegMode(on){
   regMode = on; $('#tabLogin').classList.toggle('on', !on); $('#tabReg').classList.toggle('on', on);
@@ -1063,16 +1126,22 @@ async function submitAuth(){
   }
   err('連線中…'); $('#aGo').disabled = true;
   try {
-    const d = await api(regMode ? 'register' : 'login', { user, pass, code:$('#aCode').value });
-    setSession({ user:d.user, token:d.token }); applyProgress(d.progress); $('#aPass').value = ''; $('#aPass2').value = '';
-    enterGame(regMode);
-  } catch (e) { err(e.message === 'BAD' || e.message === 'NOAPI' || /fetch|network/i.test(e.message) ? '連線失敗，請檢查網路再試一次' : e.message); }
+    let d; for (let k = 0; ; k++) {                                // 忙線時自動重試 3 次
+      try { d = await api(regMode ? 'register' : 'login', { user, pass, code:$('#aCode').value }); break; }
+      catch (e) { if (e.message !== 'BUSY' || k >= 3) throw e; err(`現在很多人在連線，幫你排隊中…（${k + 1}/3）`); await new Promise(r => setTimeout(r, window.FA_SAVE_MS ? 20 : 2000 + Math.random() * 3000)); }
+    }
+    setSession({ user:d.user, token:d.token, rescue:d.rescue }); applyProgress(d.progress); $('#aPass').value = ''; $('#aPass2').value = '';
+    enterGame(regMode); if (d.resetDay) setTimeout(() => toast(`🔑 你的密碼在 ${d.resetDay} 重設過。如果不是你改的，請告訴老師！`, 4500), 2600);
+    try { localStorage.setItem('fa_lastuser', d.user); } catch (e) {}
+  } catch (e) { err(e.message === 'BUSY' ? '因為同時連線人數已達上限，暫時無法登入，請等 1～2 分鐘再試' : e.message === 'BAD' || e.message === 'NOAPI' || /fetch|network/i.test(e.message) ? '連線失敗，請檢查網路再試一次' : e.message); }
   $('#aGo').disabled = false;
 }
 function guest(){ setSession({ user:'試玩', guest:true }); let isNew = true; try { isNew = !localStorage.getItem(userKey()); } catch (e) {} applyProgress(null); enterGame(isNew); }
-function enterGame(isNew){ syncWords(); TRIAL.clear(); if (SESSION && !SESSION.guest && API_URL) { setTimeout(() => teamCall('get'), 1500); api('ai', { token:SESSION.token, op:'info' }).then(d => setTrial(d && d.trial)).catch(() => {}); } hideAll(); refreshAvatars(); buildBase(); buildPet(); if (isNew) openWardrobe(true); else goHome(); }
+function enterGame(isNew){ if (window.FA_SAVE_MS) syncWords(); else setTimeout(syncWords, 3000 + Math.random() * 9000); TRIAL.clear(); if (SESSION && !SESSION.guest && API_URL) { setTimeout(() => teamCall('get'), 1500); api('ai', { token:SESSION.token, op:'info' }).then(d => setTrial(d && d.trial)).catch(() => {}); } hideAll(); refreshAvatars(); buildBase(); buildPet(); if (isNew) openWardrobe(true); else goHome(); }
 function logout(force){
-  const go = () => { push(); setSession(null); Object.keys(D).forEach(k => delete D[k]); Object.assign(D, blankD()); withCoins(D); buildBase(); buildPet(); refreshAvatars(); showAuth(); if (force) toast('登入過期了，請重新登入', 3000); };
+  const go = async () => {
+    if (!force) { closeModal(); toast('☁️ 儲存進度中…', 4000); for (let i = 0; i < 40 && NET.busy; i++) await new Promise(r => setTimeout(r, 150)); await push(); } else push();
+    NET.logs.length = 0; NET.dirty = false; clearTimeout(NET.timer); NET.timer = 0; setNet(''); setSession(null); Object.keys(D).forEach(k => delete D[k]); Object.assign(D, blankD()); withCoins(D); buildBase(); buildPet(); refreshAvatars(); showAuth(); if (force) toast('登入過期了，請重新登入', 3000); };
   if (force) return go();
   openModal(`<div class="big">🚪</div><div class="title">要換人玩嗎？</div><div class="small">你的進度都已經存好了</div><div class="row"><button class="btn" id="loNo">取消</button><button class="btn buy" id="loYes">換人</button></div>`);
   $('#loNo').onclick = closeModal; $('#loYes').onclick = go;
@@ -1082,7 +1151,7 @@ async function bootAuth(){
   if (s && s.guest) { SESSION = s; applyProgress(null); return enterGame(false); }
   if (s && s.token && API_URL) {
     SESSION = s; applyProgress(null); enterGame(false);          // 先用這台裝置的備份進遊戲，再跟雲端同步
-    try { const d = await api('resume', { token:s.token }); setSession({ user:d.user, token:d.token }); applyProgress(d.progress); refreshAvatars(); buildBase(); buildPet(); if (G.mode === 'home') renderHome(); }
+    try { const d = await api('resume', { token:s.token }); setSession({ user:d.user, token:d.token, rescue:d.rescue }); applyProgress(d.progress); refreshAvatars(); buildBase(); buildPet(); if (G.mode === 'home') renderHome(); }
     catch (e) { if (e.message === 'AUTH') logout(true); }
     return;
   }
@@ -1142,7 +1211,7 @@ function buildAvatar(spec){
   if (a.hair !== 'bald' && a.hair !== 'mohawk') cap();
   if (a.hair === 'short' || a.hair === 'ponytail' || a.hair === 'bun') add(M(box(.95,.18,.22),hc),0,3.98,.6);
   if (a.hair === 'spiky') for (let i = 0; i < 7; i++) { const s = M(cone(.2,.6,5),hc), an = i/7*Math.PI*2; s.position.set(Math.cos(an)*.45,4.25,Math.sin(an)*.45); s.rotation.set(Math.sin(an)*.5,0,-Math.cos(an)*.5); g.add(s); }
-  if (a.hair === 'long') add(M(box(1.5,1.6,.4),hc),0,3,-.55);
+  if (a.hair === 'long') { add(M(box(1.75,2.2,.5),hc),0,2.75,-.5); [-1,1].forEach(d => add(M(box(.34,1.7,.5),hc),d*.8,2.85,.12)); }
   if (a.hair === 'ponytail') { add(M(ball(.28),hc),0,3.75,-.85); add(M(cone(.26,1,6),hc),0,3.2,-.95).rotation.x = Math.PI; }
   if (a.hair === 'bun') add(M(ball(.4),hc),0,4.3,-.2);
   if (a.hair === 'curly') for (let i = 0; i < 12; i++) { const an = i/12*Math.PI*2; add(M(ball(.28),hc),Math.cos(an)*.72,3.65+Math.sin(i*1.7)*.12,Math.sin(an)*.72); }
@@ -1160,13 +1229,15 @@ function buildAvatar(spec){
   if (H === 'crown') { add(M(cyl(.62,.62,.35,10),0xffd23f,{ metalness:.7, roughness:.3 }),0,4.25,0); for (let i = 0; i < 5; i++) { const an = i/5*Math.PI*2; add(M(cone(.13,.36,4),0xffd23f,{ metalness:.7 }),Math.cos(an)*.5,4.58,Math.sin(an)*.5); } add(M(ball(.1),0xff4d8d,{ emissive:0xaa0040 }),0,4.25,.62); }
   // 配件
   const C = a.acc;
-  if (C === 'glasses') { [-.28,.28].forEach(x => add(M(new THREE.TorusGeometry(.16,.035,4,12),0x10162f),x,3.42,.78)); add(M(box(.24,.04,.04),0x10162f),0,3.44,.8); }
+  if (C === 'glasses') { [-.28,.28].forEach(x => add(M(new THREE.TorusGeometry(.23,.055,6,20),0xd6001c,{ ol:false }),x,3.42,.9)); add(M(box(.16,.08,.08),0xd6001c,{ ol:false }),0,3.46,.9); }
   // Q 版大頭：頭和頭上的東西一起放大
   { const hg = new THREE.Group(); hg.position.set(0,2.72,0); g.children.slice(hi).forEach(o => { g.remove(o); o.position.y -= 2.72; hg.add(o); }); hg.scale.setScalar(1.28); g.add(hg); }
   if (C === 'scarf') { add(M(new THREE.TorusGeometry(.58,.17,6,14),0xff4d4d),0,2.75,0).rotation.x = Math.PI/2; add(M(box(.3,.7,.12),0xff4d4d),.3,2.3,.68); }
-  if (C === 'backpack') add(M(box(1.1,1.2,.5),0xffb02e),0,2.1,-.95);
-  if (C === 'cape') { const c_ = M(box(1.5,2.2,.08),0xd8343d); c_.position.set(0,1.75,-.95); c_.rotation.x = .12; g.add(c_); }
-  if (C === 'wings') [-1,1].forEach(d => { const w = M(box(1.5,.9,.08),0xffffff); w.position.set(d*.95,2.4,-.95); w.rotation.set(0,d*.4,d*.35); g.add(w); });
+  if (C === 'backpack') { add(M(box(1.9,1.9,.9),0xff8a1f),0,2.2,-1.15); add(M(box(1.2,.8,.3),0xffc46b),0,1.75,-1.65);   // 背後的背包，正面看得到兩條背帶和上緣
+    [-1,1].forEach(d => { const st = add(M(box(.3,1.6,.16),0xff8a1f),d*.48,2.1,.84); st.rotation.x = -.06; add(M(box(.34,.2,.2),0xffffff),d*.48,1.95,.92); }); }
+  if (C === 'cape') { const c_ = M(new THREE.CylinderGeometry(1.05,2.2,2.5,24,1,true,Math.PI*.62,Math.PI*.76),0xe02030,{ side:THREE.DoubleSide, ol:false }); c_.position.set(0,1.75,-.1); g.add(c_);   // 下襬張開，正面兩側看得到
+    [-1,1].forEach(d => { const s_ = add(M(box(.75,.3,.3),0xe02030),d*.6,2.72,.5); s_.rotation.z = -d*.35; }); add(M(ball(.17),0xffd23f),0,2.56,.82); }
+  if (C === 'wings') [-1,1].forEach(d => { [[2.0,1.0,2.95,.45],[1.5,.7,2.1,.1]].forEach(([w_,h_,y_,r_]) => { const w = M(box(w_,h_,.16),0xffffff); w.position.set(d*1.75,y_,-.85); w.rotation.z = d*r_; g.add(w); }); });
   if (C === 'jetpack') { [-.3,.3].forEach(x => { add(M(cyl(.24,.24,1.1,10),0xaab3c5,{ metalness:.6 }),x,2.2,-.95); add(M(cone(.2,.5,8),0xff7a1f,{ emissive:0xff5a00, emissiveIntensity:.9 }),x,1.4,-.95).rotation.x = Math.PI; }); }
   return g;
 }
@@ -1258,8 +1329,8 @@ function renderBoard(){
   const m = BMET.find(x => x.k === BD.met), list = bSorted(), medal = ['🥇','🥈','🥉'];
   $('#bTabs').innerHTML = BMET.map(x => `<button class="wt ${x.k === BD.met ? 'on' : ''}" data-k="${x.k}">${x.n}</button>`).join('');
   document.querySelectorAll('#bTabs .wt').forEach(b => b.onclick = () => { BD.met = b.dataset.k; SFX.click(); renderBoard(); });
-  $('#bTip').textContent = m.tip + '（每 2 分鐘更新一次）';
-  $('#bList').innerHTML = list.length ? list.map((p, i) => `<div class="brow ${p.user === BD.me ? 'me' : ''}"><span class="rk">${i < 3 && bVal(p) >= 0 ? medal[i] : i + 1}</span><b>${esc(p.user)}${p.user === BD.me ? '（你）' : ''}</b><span class="bv">${bFmt(p)}</span></div>`).join('') : '<div class="small">還沒有玩家</div>';
+  $('#bTip').textContent = m.tip + '（最近 14 天有來玩的前 20 名，每 2 分鐘更新）';
+  $('#bList').innerHTML = list.length ? list.map((p, i) => i >= 20 && p.user !== BD.me ? '' : `<div class="brow ${p.user === BD.me ? 'me' : ''}"><span class="rk">${i < 3 && bVal(p) >= 0 ? medal[i] : i + 1}</span><b>${esc(p.user)}${p.user === BD.me ? '（你）' : ''}</b><span class="bv">${bFmt(p)}</span></div>`).join('') : '<div class="small">還沒有玩家</div>';
   buildPodium(list.filter(p => bVal(p) >= 0).slice(0, 3));
 }
 async function openBoard(){
@@ -1425,6 +1496,8 @@ function wvHud(){
   const f = feverMult(G.combo); $('#comboFill').style.width = Math.min(100, G.combo/5*100) + '%';
   $('#comboTxt').textContent = f === 3 ? '🌈 HYPER FEVER 金幣 x3' : f === 1.5 ? '🔥 SUPER COMBO 金幣 x1.5' : G.combo ? 'COMBO ' + G.combo : ''; $('#fever').classList.toggle('on', f === 3);
 }
+// 很多字共用同一張圖（例如星期一到星期日都是日曆），那種字不能用圖出題
+const picOk = w => w.emoji && w.emoji !== '🔤' && WORDS.filter(x => x.emoji === w.emoji).length <= 2;
 function distractors(w, n, key){
   const same = WORDS.filter(x => x !== w && x.unit === w.unit && x.pos === w.pos && x[key] !== w[key]);
   const other = WORDS.filter(x => x !== w && x.pos === w.pos && x[key] !== w[key]);
@@ -1439,8 +1512,8 @@ function nextWord(){
   if (it.isNew && !it.met) { it.met = true; it.game = 'discover'; }
   const g = it.game; $('#wvTag').textContent = W_GAME[g];
   if (g === 'discover') {
-    const pic = e => e && e !== '🔤', usePic = pic(w.emoji);
-    const ch = shuffle([w].concat(distractors(w, usePic ? 6 : 2, 'zh').filter(x => !usePic || pic(x.emoji)).slice(0, 2))); it.ans = ch.indexOf(w);
+    let wrong = picOk(w) ? distractors(w, 40, 'zh').filter((x, i, A) => picOk(x) && x.emoji !== w.emoji && A.findIndex(y => y.emoji === x.emoji) === i).slice(0, 2) : []; const usePic = wrong.length === 2; if (!usePic) wrong = distractors(w, 2, 'zh');
+    const ch = shuffle([w].concat(wrong)); it.ans = ch.indexOf(w);
     $('#wvTag').textContent = '✨ 新的單字怪獸出現了！猜猜看';
     $('#wvPrompt').innerHTML = `<span class="big1">${esc(w.word)}</span> <button class="mini" data-say="${esc(w.word)}">🔊</button><div class="say1">「${exHtml(w)}」 <button class="mini" data-say="${esc(w.ex)}">🔊</button></div><div class="small">聽聽看、讀讀看句子，猜猜 <b>${esc(w.word)}</b> 是哪一個？（新的字，猜錯也沒關係）</div>`;
     if (usePic) { wvSetSlots('request', ch.map(x => x.emoji)); wvOpts(ch.map(x => x.emoji)); } else { wvSetSlots('bubble', ch.map(x => x.zh)); wvOpts(ch.map(x => x.zh)); }
@@ -1790,19 +1863,55 @@ function shieldHtml(){
     <details class="shinfo"><summary>盾牌是什麼意思？</summary>1 面：還有很大的進步空間<br>3 面：答對多數題目，但還要加強<br>5 面：答對大部分題目，表現極佳<br>國際程度對照（約略）：1 面 Pre A1・2～3 面 A1・4～5 面 A2<br><span style="opacity:.75">參考劍橋官方與 LTTC 說明，遊戲的預估只能當參考。</span></details>`;
 }
 
+/* ================= 共用：小朋友的角色（會走路）、自動取景 ================= */
+// 小朋友自己的角色加上出戰寵物：go() 走到指定位置，走路時擺腿、蹦跳，停下來會呼吸、面向 face
+function makeWalker(sc, scale){
+  const g = new THREE.Group(); sc.add(g);
+  const W = { g, av:null, pet:null, to:null, face:0, jump:0, phase:0,
+    refresh(over){ g.clear(); W.av = buildAvatar(Object.assign({}, D.avatar, over || {})); W.av.scale.setScalar(scale); g.add(W.av);
+      if (W.pet) sc.remove(W.pet); W.pet = petG.children.length ? petG.clone() : null; if (W.pet) { W.pet.scale.setScalar(scale * .62); sc.add(W.pet); } },
+    place(x, z, y = 0, face = 0){ W.to = null; W.face = face; g.position.set(x, y, z); g.rotation.y = face; if (W.pet) W.pet.position.set(x - 1.5 * scale, y, z - .6); },
+    go(x, z, y = 0, face = 0){ const p = g.position, d = Math.hypot(x - p.x, z - p.z); W.to = { x, y, z, x0:p.x, y0:p.y, z0:p.z, t:0, dur:Math.max(.5, Math.min(1.5, d / 9)) }; W.face = face; },
+    update(dt){
+      W.jump = Math.max(0, W.jump - dt); let y = W.to ? 0 : g.position.y, ang = W.face;
+      const legs = W.av && W.av.userData.legs;
+      if (W.to) { const o = W.to; o.t = Math.min(1, o.t + dt / o.dur); const e = o.t; W.phase += dt * 13;
+        g.position.x = o.x0 + (o.x - o.x0) * e; g.position.z = o.z0 + (o.z - o.z0) * e; y = o.y0 + (o.y - o.y0) * Math.min(1, e * 1.6) + (o.y !== o.y0 ? Math.sin(e * Math.PI) * 2 : 0);
+        ang = Math.atan2(o.x - o.x0, o.z - o.z0); if (legs) legs.forEach((l, i) => { l.rotation.x = Math.sin(W.phase + i * Math.PI) * .75; }); g.position.y = y; if (o.t >= 1) W.to = null;
+      } else if (legs) legs.forEach(l => { l.rotation.x *= .8; });
+      if (W.av) W.av.position.y = W.to ? Math.abs(Math.sin(W.phase)) * .18 : W.jump > 0 ? Math.sin(W.jump / .6 * Math.PI) * 1.6 : Math.abs(Math.sin(G.time * 2)) * .06;
+      let d = ang - g.rotation.y; d = Math.atan2(Math.sin(d), Math.cos(d)); g.rotation.y += d * Math.min(1, dt * 10);
+      if (W.pet) { const px = g.position.x - 1.7 * scale, pz = g.position.z - .7; W.pet.position.x += (px - W.pet.position.x) * Math.min(1, dt * 4); W.pet.position.z += (pz - W.pet.position.z) * Math.min(1, dt * 4); W.pet.position.y = g.position.y + Math.abs(Math.sin(G.time * 4)) * .25; W.pet.rotation.y = g.rotation.y; }
+    } };
+  return W;
+}
+// 把場景裡「一定要看得到的範圍」剛好放進沒有被題目框擋住的地方（電腦題目框在右邊，平板、手機在下面）
+const FIT = { W:0, H:0, fx:0, fy:0, fw:0, fh:0 };
+function fitView(panel, c, w, h, tilt = .22){
+  const W = innerWidth, H = innerHeight, top = 58, r = $(panel).getBoundingClientRect(), on = r.width > 0 && $(panel).style.visibility !== 'hidden';
+  let fw = W, fh = H - top; if (W >= 900) fw = (on ? r.left : W * .62); else fh = (on ? Math.max(H * .36, r.top) : H * .5) - top;
+  const k = FIT.W === W && FIT.H === H && FIT.sc === active ? .15 : 1; Object.assign(FIT, { W, H, sc:active }); FIT.fw += (fw - FIT.fw) * k; FIT.fh += (fh - FIT.fh) * k;
+  const ppu = Math.min(FIT.fw * .96 / w, FIT.fh * .94 / h), d = H / (2 * Math.tan(camera.fov * Math.PI / 360) * ppu);
+  camera.position.set(c[0], c[1] + Math.sin(tilt) * d, c[2] + Math.cos(tilt) * d); camera.lookAt(c[0], c[1], c[2]);
+  camera.setViewOffset(W, H, W / 2 - FIT.fw / 2, H / 2 - (top + FIT.fh / 2), W, H);
+}
+
 /* ================= 👥 人物廣場（聽力 Part 1：聽描述，把名字連到人）================= */
 const plazaS = new THREE.Scene(); plazaS.fog = new THREE.Fog(0xe2f7ff, 45, 110); skyDome(plazaS, 0x5cbcff, 0xe8f8ff, 0xc8f0ff);
 plazaS.add(new THREE.HemisphereLight(0xffffff, 0xd8c0ff, .62)); { const l = new THREE.DirectionalLight(0xfff4dd, .8); l.position.set(8,20,12); plazaS.add(l); }
 { const gr = M(cyl(30,28,2,48), 0x7fe08a); gr.position.y = -1; plazaS.add(gr);
-  const tile = M(cyl(13,13,.2,48), 0xfff0d0); tile.position.y = .05; plazaS.add(tile);
-  const ft = new THREE.Group(); ft.add(at(M(cyl(2.4,2.6,.9,24),0xd9e6ff),0,.45,0)); ft.add(at(M(cyl(2.1,2.1,.2,24),0x7fd8ff,{ ol:false }),0,.95,0)); ft.add(at(M(cyl(.3,.45,1.8,12),0xd9e6ff),0,1.8,0)); ft.add(at(M(ball(.55),0x7fd8ff),0,2.9,0)); ft.position.set(0,0,-9); plazaS.add(ft);
+  const tile = M(cyl(13,13,.2,48), 0xe8c89a); tile.position.y = .05; plazaS.add(tile);
+  const ft = new THREE.Group(); ft.add(at(M(cyl(2.4,2.6,.9,24),0xd9e6ff),0,.45,0)); ft.add(at(M(cyl(2.1,2.1,.2,24),0x7fd8ff,{ ol:false }),0,.95,0)); ft.add(at(M(cyl(.3,.45,1.8,12),0xd9e6ff),0,1.8,0)); ft.add(at(M(ball(.55),0x7fd8ff),0,2.9,0)); ft.position.set(-11,0,-9); plazaS.add(ft);
   for (let i = 0; i < 12; i++) { const a = i/12*Math.PI*2, r = 19 + (i%2)*3, t = new THREE.Group(); t.add(at(M(cyl(.35,.45,2.2,10),0xa86e4a),0,1.1,0)); t.add(at(M(ball(1.6),[0x5fd36f,0xff9fcf,0x8fe3ff][i%3]),0,3.2,0)); t.position.set(Math.cos(a)*r, 0, Math.sin(a)*r - 4); plazaS.add(t); }
   [[-12,-6],[12,-6]].forEach(([x,z]) => { const b = new THREE.Group(); b.add(at(M(box(3.2,.3,1),0xffb36b),0,1,0)); [-1.3,1.3].forEach(dx => b.add(at(M(box(.25,1,.8),0x8a5a3b),dx,.5,0))); b.position.set(x,0,z); plazaS.add(b); }); }
-const PZ_POS = [[-9,1],[-5.4,-2.2],[-1.8,1],[1.8,-2.2],[5.4,1],[9,-2.2]];
+const PZ_POS = [[-2.4,-4,4.4],[2.6,-4,4.4],[7.6,-4,4.4],[-4.9,1.5,0],[.1,1.5,0],[5.1,1.5,0]];   // x、z、高度（後排在舞台上）
+{ const st = M(box(18,4.4,4.6), 0xffc9e2); st.position.set(2.6,2.2,-5); plazaS.add(st); const tp = M(box(18.6,.3,5), 0xffffff); tp.position.set(2.6,4.32,-5); plazaS.add(tp);
+  for (let i = 0; i < 5; i++) plazaS.add(at(M(cyl(.5,.5,.12,20),[0xffd84a,0x8fe3ff,0xb79cff][i%3],{ ol:false }),-5 + i*3.8,2.2,-2.62)), plazaS.children[plazaS.children.length-1].rotation.x = Math.PI/2; }
+const pzKid = makeWalker(plazaS, .85), PZ_HOME = [-8.1, 1];
 const PZ_NAMES = { g:['Anna','Betty','Clare','Daisy','Emma','Grace','Helen','Holly','Jill','Katy','Lucy','Mary','Sally','Sarah','Vicky','Zoe'], b:['Ben','Dan','David','Fred','George','Harry','Jack','Michael','Nick','Oliver','Paul','Peter','Richard','Robert','Sam','Tom','William'] };
 // [代號, 外觀, 英文描述（唸出來）, 中文, 只限女生]
 const PZ_FEATS = [
-  ['glasses', { acc:'glasses' }, 'is wearing glasses', '戴眼鏡'],
+  ['glasses', { acc:'glasses' }, 'is wearing red glasses', '戴紅色眼鏡'],
   ['scarf', { acc:'scarf' }, 'has a red scarf', '圍紅色圍巾'],
   ['backpack', { acc:'backpack' }, 'has an orange backpack', '背橘色背包'],
   ['cape', { acc:'cape' }, 'is wearing a red cape', '穿紅色披風'],
@@ -1828,10 +1937,10 @@ plazaS.add(PZ.g);
 PZ.ring = M(new THREE.TorusGeometry(1.5,.14,10,40), 0xffd84a, { ol:false, emissive:0xffd84a, emissiveIntensity:.8 }); PZ.ring.rotation.x = Math.PI/2; PZ.ring.position.y = .2; PZ.ring.visible = false; plazaS.add(PZ.ring);
 function pzMakeRound(){
   const sexes = shuffle(['g','g','g','b','b','b']), used = new Set(), feats = [];
-  sexes.forEach(sx => { const f = shuffle(PZ_FEATS.filter(f => !feats.includes(f) && (!f[4] || sx === 'g')))[0]; feats.push(f); });
+  sexes.forEach(sx => { const f = shuffle(PZ_FEATS.filter(f => !feats.includes(f) && (!f[4] || sx === 'g') && !(f[0] === 'cape' && feats.some(x => x[0] === 'scarf')) && !(f[0] === 'scarf' && feats.some(x => x[0] === 'cape'))))[0]; feats.push(f); });   // 紅披風和紅圍巾不要同時出現
   const people = sexes.map((sx, i) => {
     const f = feats[i], spec = { skin:Math.floor(Math.random()*6), hair: sx === 'g' ? shuffle(['ponytail','bun','short'])[0] : shuffle(['short','spiky'])[0], hairC:shuffle([0,1,5])[0], eyes:shuffle(['dot','big','happy'])[0],
-      top:shuffle(['tee','hoodie','sports'])[0], topC:shuffle([0,1,4,5,7,8])[0], bottom: sx === 'g' && Math.random() < .5 ? 'skirt' : 'pants', bottomC:shuffle([0,5,7,9])[0], shoes:shuffle([0,2,8,9])[0], hat:'none', acc:'none' };
+      top:shuffle(['tee','hoodie','sports'])[0], topC:shuffle(f[0] === 'wings' ? [6,7] : [5,7,8])[0], bottom: sx === 'g' && Math.random() < .5 ? 'skirt' : 'pants', bottomC:shuffle([0,7,9])[0], shoes:shuffle([0,2,8,9])[0], hat:'none', acc:'none' };
     Object.assign(spec, f[1]); if (spec.top === 'dress') spec.bottom = 'pants';
     let nm; do { nm = shuffle(PZ_NAMES[sx])[0]; } while (used.has(nm)); used.add(nm);
     return { sx, f, spec, name:nm, i };
@@ -1844,16 +1953,17 @@ function startPlaza(){
   G.roundAns = 0; SFX.click(); hideAll(); active = plazaS; G.mode = 'plaza'; G.combo = 0; G.locked = true; PZ.correct = 0; PZ.earned = 0; PZ.i = -1;
   const R = pzMakeRound(); PZ.people = R.people; PZ.items = R.items; PZ.names = R.names; PZ.done = {};
   PZ.g.clear();
-  PZ.people.forEach((p, k) => { const av = buildAvatar(p.spec), [x, z] = PZ_POS[k]; av.position.set(x, 0, z); av.rotation.y = -x * .03; av.traverse(o => { o.userData.pz = k; }); PZ.g.add(av); p.av = av;
-    const tag = canvasSprite(128,128); drawSprite(tag, String(k + 1), { bg:'#6a3dff', stroke:'#2a1470', size:80 }); tag.scale.set(1.8,1.8,1); tag.position.set(x, 7.4, z); PZ.g.add(tag);
-    const nt = canvasSprite(512,128); nt.scale.set(5,1.25,1); nt.position.set(x, 8.9, z); nt.visible = false; PZ.g.add(nt); p.nt = nt; });
+  PZ.people.forEach((p, k) => { const av = buildAvatar(p.spec), [x, z, y] = PZ_POS[k]; av.position.set(x, y, z); av.traverse(o => { o.userData.pz = k; }); PZ.g.add(av); p.av = av;
+    const tag = canvasSprite(128,128); drawSprite(tag, String(k + 1), { bg:'#6a3dff', stroke:'#2a1470', size:80 }); tag.material.depthTest = false; tag.renderOrder = 5; tag.scale.set(1.35,1.35,1); tag.position.set(x + 1.75, y + .9, z + .6); PZ.g.add(tag); p.tag = tag;
+    const nt = canvasSprite(512,128); nt.material.depthTest = false; nt.renderOrder = 6; nt.scale.set(4.2,1.05,1); nt.position.set(x, y + 1.6, z + 1.4); nt.visible = false; PZ.g.add(nt); p.nt = nt; });
+  pzKid.refresh(); pzKid.place(...PZ_HOME);
   $('#hud').classList.remove('hidden'); $('#pz').classList.remove('hidden'); $('#pz').style.visibility = 'hidden'; plazaHud(); showBanner('LISTENING PART 1'); const run = PZ.run = (PZ.run || 0) + 1; after(1.4, () => { if (PZ.run === run) nextPlaza(); });
 }
 function plazaHud(){ $('#hearts').textContent = '👥'; $('#wave').textContent = `Q ${Math.min(PZ.i + 1, PZ.items.length) || 1}/${PZ.items.length}`; $('#hudCoin').textContent = '🪙 ' + PZ.earned;
   const f = feverMult(G.combo); $('#comboFill').style.width = Math.min(100, G.combo/5*100) + '%'; $('#comboTxt').textContent = G.combo ? 'COMBO ' + G.combo : ''; $('#fever').classList.toggle('on', f === 3); }
 function nextPlaza(){
   if (G.mode !== 'plaza') return; PZ.i++; if (PZ.i >= PZ.items.length) return endPlaza();
-  PZ.it = PZ.items[PZ.i]; PZ.sel = { n:null, p:null }; PZ.plays = 0; PZ.ring.visible = false;
+  PZ.it = PZ.items[PZ.i]; PZ.sel = { n:null, p:null }; PZ.plays = 0; PZ.ring.visible = false; if (PZ.i) pzKid.go(...PZ_HOME);
   $('#pz').style.visibility = ''; $('#pzTag').textContent = 'Listening Part 1 · Listen and draw lines';
   $('#pzQ').innerHTML = '聽對話，找出說的是<b>誰</b>：先點<b>名字</b>，再點<b>人</b>（3D 的人或號碼）';
   pzRender(); $('#pzTr').classList.add('hidden'); G.locked = false; G.away = false; G.awayAt = 0; plazaHud(); pzPlayBtn(); const run = PZ.run, ii = PZ.i; after(.5, () => { if (PZ.run === run && PZ.i === ii) playPlaza(); });
@@ -1867,14 +1977,15 @@ function pzRender(){
 function playPlaza(){ if (G.mode !== 'plaza' || G.locked || PZ.plays >= 2) return; PZ.plays++; pzPlayBtn(); speakSeq(PZ.it.s); }
 function pzPlayBtn(){ const b = $('#pzPlay'); b.disabled = PZ.plays >= 2; b.textContent = PZ.plays >= 2 ? '🔊 已經聽 2 次了（和考試一樣）' : `🔊 再聽一次（還可以 ${2 - PZ.plays} 次）`; }
 function pzPickName(n){ if (G.locked || G.mode !== 'plaza' || PZ.done[n]) return; SFX.click(); PZ.sel.n = n; pzRender(); pzTry(); }
-function pzPickPerson(k){ if (G.locked || G.mode !== 'plaza') return; SFX.click(); PZ.sel.p = k; const [x, z] = PZ_POS[k]; PZ.ring.position.set(x, .2, z); PZ.ring.visible = true; pzRender(); pzTry(); }
+function pzPickPerson(k){ if (G.locked || G.mode !== 'plaza') return; SFX.click(); PZ.sel.p = k; const [x, z, y] = PZ_POS[k]; PZ.ring.position.set(x, y + .25, z); PZ.ring.visible = true; pzRender(); pzTry(); }
 function pzTry(){
   if (PZ.sel.n == null || PZ.sel.p == null) return;
   G.locked = true; if ('speechSynthesis' in window) speechSynthesis.cancel();
   const it = PZ.it, ok = PZ.sel.n === it.p.name && PZ.sel.p === it.p.i, cheat = ok && G.away;
   logQ('人物廣場', it.p.name + '·' + it.p.f[0], ok && !cheat, (cheat ? '⚠離開 ' : '') + PZ.sel.n + '→' + (PZ.sel.p + 1));
   PZ.done[it.p.name] = 1; drawSprite(it.p.nt, it.p.name, { bg: ok && !cheat ? '#22b35e' : '#ff6f91', stroke:'#2a1470', size:66 }); it.p.nt.visible = true;
-  const pos = new THREE.Vector3(PZ_POS[it.p.i][0], 4, PZ_POS[it.p.i][1]);
+  const pos = new THREE.Vector3(PZ_POS[it.p.i][0], PZ_POS[it.p.i][2] + 3.4, PZ_POS[it.p.i][1]);
+  { const [x, z, y] = PZ_POS[PZ.sel.p]; pzKid.go(x - 1.9, z + 1, y, .5); if (ok) setTimeout(() => { pzKid.jump = .6; }, 900); }
   if (cheat) { G.combo = 0; plazaHud(); return pzTranscript('🤔 作答時離開了畫面，這題不算，也沒有金幣。', false); }
   if (ok) { G.combo++; PZ.correct++; const gain = coinGain(); D.coins += gain; PZ.earned += gain; save(); burst(pos, 34, [0x22b35e, 0xffffff, 0xffd23f]); coinSpray(pos, 7, false); SFX.coin(G.combo); floatText(pos.clone().add(new THREE.Vector3(0,2,0)), '+' + gain + ' 🪙', 'coin'); it.p.av.userData.jump = .5; plazaHud(); pzTranscript('🎉 連對了！', true); }
   else { G.combo = 0; SFX.hurt(); G.shake = .3; plazaHud(); pzTranscript('💥 連錯了！', false); }
@@ -1893,11 +2004,11 @@ function endPlaza(){
   $('#pzAgain').onclick = () => { closeModal(); startPlaza(); }; $('#pzMap').onclick = goMap;
 }
 function plazaUpdate(dt){
-  const side = innerWidth >= 900, port = innerWidth < innerHeight, cx = side ? 4.5 : 0;
-  camera.position.set(cx, port ? 12 : 9, port ? 30 : 21); camera.lookAt(cx, port ? 2 : 3, -1);
-  PZ.people.forEach((p, k) => { if (!p.av) return; const j = p.av.userData.jump || 0; p.av.userData.jump = Math.max(0, j - dt); p.av.position.y = Math.sin(j / .5 * Math.PI) * 1.2;
-    p.av.rotation.y = -PZ_POS[k][0] * .03 + Math.sin(G.time * 1.5 + k) * .12; if (p.av.userData.legs) p.av.userData.legs.forEach((l, i) => { l.rotation.x = Math.sin(G.time * 3 + k + i * Math.PI) * .08; }); });
-  if (PZ.ring.visible) PZ.ring.rotation.z += dt * 2;
+  fitView('#pz', [-.5, 5.1, -1.5], 23.4, 13.4);
+  PZ.people.forEach((p, k) => { if (!p.av) return; const j = p.av.userData.jump || 0; p.av.userData.jump = Math.max(0, j - dt); p.av.position.y = PZ_POS[k][2] + Math.sin(j / .5 * Math.PI) * 1.2;
+    const t = (G.time + k * 1.7) % 10.2, turn = PZ.still || t > 2.4 ? 0 : t / 2.4 * Math.PI * 2;               // 輪流轉一圈，背後也看得到
+    p.av.rotation.y = PZ_POS[k][0] * -.02 + turn + (PZ.still ? 0 : Math.sin(G.time * 1.5 + k) * .1); if (p.av.userData.legs) p.av.userData.legs.forEach((l, i) => { l.rotation.x = Math.sin(G.time * (turn ? 9 : 3) + k + i * Math.PI) * (turn ? .5 : .08); }); });
+  if (PZ.ring.visible) PZ.ring.rotation.z += dt * 2; pzKid.update(dt);
 }
 canvas.addEventListener('pointerdown', e => {
   if (active !== plazaS || G.mode !== 'plaza') return;
@@ -1921,13 +2032,14 @@ function ptDrawSign(text, col){ const x = PT_SIGN.c.getContext('2d'); x.fillStyl
   if (text) { x.fillStyle = col || '#2a1f5c'; x.font = '900 52px "Lilita One","Noto Sans TC",sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(text, 128, 52); } PT_SIGN.t.needsUpdate = true; }
 { const gr = M(cyl(30,28,2,48), 0x7fe08a); gr.position.y = -1; paintS.add(gr);
   // 樹、長椅、房子（有招牌）、池塘：這些是「位置」的參考，本身不用塗色
-  const tree = new THREE.Group(); tree.add(at(M(cyl(.5,.7,3.2,12),0xa86e4a),0,1.6,0)); tree.add(at(M(ball(2.2),0x5fd36f),0,4.2,0)); tree.position.set(-8,0,-3); paintS.add(tree);
-  const bench = new THREE.Group(); bench.add(at(M(box(3.8,.3,1.3),0xffb36b),0,2,0)); [-1.6,1.6].forEach(dx => bench.add(at(M(box(.3,2,1.1),0x8a5a3b),dx,1,0))); bench.position.set(-2.5,0,2); paintS.add(bench);
+  const tree = new THREE.Group(); tree.add(at(M(cyl(.5,.7,3.2,12),0xa86e4a),0,1.6,0)); tree.add(at(M(ball(2.2),0x5fd36f),0,4.2,0)); tree.position.set(-11.4,0,-3); paintS.add(tree);
+  const bench = new THREE.Group(); bench.add(at(M(box(6.6,.3,1.5),0xffb36b),0,2.5,0)); [-3,3].forEach(dx => bench.add(at(M(box(.3,2.5,1.2),0x8a5a3b),dx,1.25,0))); bench.position.set(-2.6,0,1.6); paintS.add(bench);
   const house = new THREE.Group(); house.add(at(M(box(5,3.6,4),0xffe0b8),0,1.8,0)); house.add(at(M(cone(3.9,2.4,4),0xff8fa8),0,4.8,0)).rotation.y = Math.PI/4; house.add(at(M(box(1.2,1.9,.2),0x8a5a3b),0,.95,2.05));
   const sign = new THREE.Mesh(new THREE.PlaneGeometry(2.8,1.05), new THREE.MeshBasicMaterial({ map:PT_SIGN.t })); sign.position.set(0,2.6,2.08); house.add(sign); house.position.set(6,0,-5); paintS.add(house);
-  const pond = M(cyl(2.6,2.6,.15,32),0x6fd0ff,{ ol:false }); pond.position.set(5,.08,3.2); paintS.add(pond); ptDrawSign('', null); }
+  const pond = M(cyl(2.6,2.6,.15,32),0x6fd0ff,{ ol:false }); pond.position.set(5.6,.08,3); paintS.add(pond); ptDrawSign('', null); }
 // 位置：[英文說法, x, y, z]
-const PT_SLOTS = { tree:['under the tree',-7.2,0,-1.2], intree:['in the tree',-6.3,4.6,-1.4], onbench:['on the bench',-2.5,2.15,2], underbench:['under the bench',-2.5,0,2], house:['next to the house',2.4,0,-3.2], roof:['on the roof',6,6.3,-4.4], pond:['next to the pond',8.4,0,3.2] };
+const PT_SLOTS = { tree:['under the tree',-11.2,0,.2], intree:['in the tree',-11.4,4.1,-.5], onbench:['on the bench',-4.2,2.65,1.6], underbench:['under the bench',-1,0,2], house:['next to the house',1.9,0,-2.6], roof:['on the roof',6,6,-4.5], pond:['next to the pond',9.2,0,2.6] };
+const ptKid = makeWalker(paintS, .72), PT_HOME = [-7.3, .6];
 const PT_TYPES = {
   ball:     ['ball', ['tree','onbench','underbench','house','pond','roof']],
   kite:     ['kite', ['intree','roof','house']],
@@ -1935,20 +2047,25 @@ const PT_TYPES = {
   bird:     ['bird', ['intree','roof','onbench','pond']],
   box:      ['box', ['tree','onbench','house','pond']],
   hat:      ['hat', ['onbench','underbench','tree','pond']],
-  umbrella: ['umbrella', ['house','pond','tree']],
+  umbrella: ['umbrella', ['house','pond']],
 };
 const PT_COLORS = { red:0xff4b4b, blue:0x2d7dff, green:0x3cc85a, yellow:0xffd23f, pink:0xff8fcf, purple:0x9a5cff, orange:0xff8a2a, brown:0x9a5a2e, gray:0x8f96a8, black:0x2a2a33 };
 const PT_COLOR_ZH = { red:'紅色', blue:'藍色', green:'綠色', yellow:'黃色', pink:'粉紅色', purple:'紫色', orange:'橘色', brown:'咖啡色', gray:'灰色', black:'黑色' };
 const PT_WORDS = ['SHOP','CAFE','HOTEL','PARK','BANK','MUSEUM','LIBRARY','BAKERY','FARM','STATION'];
+const PT_BLANK = 0xc6cad9;   // 還沒塗色：淺灰白，才看得出形狀
 function ptModel(type){
-  const g = new THREE.Group(), parts = [], W = 0xffffff, p = (m, x, y, z) => { g.add(at(m, x, y, z)); parts.push(m); return m; };
+  const g = new THREE.Group(), parts = [], W = PT_BLANK, p = (m, x, y, z) => { g.add(at(m, x, y, z)); parts.push(m); return m; };
   if (type === 'ball') p(M(ball(.55), W), 0, .55, 0);
   if (type === 'kite') { const k = p(M(box(1.2,1.2,.12), W), 0, .9, 0); k.rotation.z = Math.PI/4; g.add(at(M(cyl(.03,.03,1.2,6),0x3b2a6b,{ ol:false }),.1,-.2,0)); }
   if (type === 'cat') { p(M(ball(.5), W), 0, .5, 0); p(M(ball(.4), W), 0, 1.15, .1); [-1,1].forEach(d => { const e = p(M(cone(.14,.32,8), W), d*.22, 1.5, .1); e.rotation.z = -d*.3; }); [-.13,.13].forEach(x => g.add(at(M(ball(.06),0x1b1430,{ ol:false }),x,1.2,.46))); }
-  if (type === 'bird') { p(M(ball(.42), W), 0, .45, 0); p(M(ball(.28), W), 0, .85, .2); g.add(at(M(cone(.08,.24,8),0xffb02e),0,.85,.5)).rotation.x = Math.PI/2; [-1,1].forEach(d => { const w = p(M(box(.1,.4,.5), W), d*.42, .5, 0); w.rotation.z = d*.4; }); }
+  if (type === 'bird') { p(M(ball(.5), W), 0, .62, 0).scale.set(.85,.9,1.25); p(M(ball(.36), W), 0, 1.22, .5); g.add(at(M(cone(.13,.42,10),0xff9a1f),0,1.18,1)).rotation; g.children[g.children.length-1].rotation.x = Math.PI/2;
+    [-1,1].forEach(d => { g.add(at(M(ball(.07),0x1b1430,{ ol:false }),d*.2,1.32,.76)); const w = p(M(ball(.42), W), d*.5, .72, -.1); w.scale.set(.22,.6,1.1); w.userData.flap = d; g.add(at(M(cyl(.04,.04,.3,6),0xff9a1f,{ ol:false }),d*.16,.1,.05)); });
+    const tl = p(M(box(.42,.12,.7), W), 0, .78, -.85); tl.rotation.x = .45; }
   if (type === 'box') p(M(box(1,1,1), W), 0, .5, 0);
   if (type === 'hat') { p(M(cyl(.75,.75,.1,24), W), 0, .05, 0); p(M(cyl(.42,.46,.7,20), W), 0, .45, 0); }
   if (type === 'umbrella') { p(M(new THREE.SphereGeometry(1.1,24,12,0,Math.PI*2,0,Math.PI/2), W), 0, 1.9, 0); g.add(at(M(cyl(.05,.05,1.9,8),0x3b2a6b,{ ol:false }),0,.95,0)); }
+  if (type === 'car') { p(M(box(2,.6,1), W), 0, .6, 0); p(M(box(1.1,.55,.9), W), 0, 1.1, 0); [-.6,.6].forEach(x => [-.5,.5].forEach(z => { const w = M(cyl(.28,.28,.2,16),0x2a2a33); w.rotation.x = Math.PI/2; g.add(at(w,x,.3,z)); })); g.add(at(M(box(.9,.35,.94),0xbfeaff,{ ol:false }),0,1.1,0)); }
+  if (type === 'bag') { p(M(box(1.3,1,.6), W), 0, .5, 0); const h = p(M(new THREE.TorusGeometry(.4,.09,8,24,Math.PI), W), 0, 1, 0); h.rotation.z = 0; g.add(at(M(box(.25,.2,.1),0xffd23f),0,.75,.32)); }
   return { g, parts };
 }
 function ptMakeRound(){
@@ -1976,8 +2093,9 @@ PT.ring = M(new THREE.TorusGeometry(1.1,.12,10,40), 0xffd84a, { ol:false, emissi
 function startPaint(){
   G.roundAns = 0; SFX.click(); hideAll(); active = paintS; G.mode = 'paint'; G.combo = 0; G.locked = true; PT.correct = 0; PT.earned = 0; PT.i = -1;
   const R = ptMakeRound(); PT.objs = R.objs; PT.items = R.items; PT.g.clear(); ptDrawSign('', null);
-  PT.objs.forEach((o, k) => { const md = ptModel(o.type), [, x, y, z] = PT_SLOTS[o.slot]; md.g.position.set(x, y, z); md.g.scale.setScalar(1.4); md.g.traverse(m => { m.userData.pt = k; }); PT.g.add(md.g); o.md = md;
-    const tag = canvasSprite(128,128); drawSprite(tag, String(k + 1), { bg:'#6a3dff', stroke:'#2a1470', size:80 }); tag.scale.set(1.3,1.3,1); tag.position.set(x, y + (o.type === 'umbrella' ? 4.6 : 3.1), z); PT.g.add(tag); });
+  PT.objs.forEach((o, k) => { const md = ptModel(o.type), [, x, y, z] = PT_SLOTS[o.slot]; md.g.position.set(x, y, z); md.g.scale.setScalar(1.4); md.ry = o.type === 'bird' ? .95 : o.type === 'cat' ? .35 : 0; md.g.rotation.y = md.ry; md.g.traverse(m => { m.userData.pt = k; }); PT.g.add(md.g); o.md = md;
+    const tag = canvasSprite(128,128); drawSprite(tag, String(k + 1), { bg:'#6a3dff', stroke:'#2a1470', size:80 }); tag.material.depthTest = false; tag.renderOrder = 5; tag.scale.set(1.15,1.15,1); tag.position.set(x + (o.type === 'umbrella' ? 1.7 : 1.15), y + (o.type === 'umbrella' ? 1.2 : .75), z + .5); PT.g.add(tag); o.tag = tag; });   // 號碼貼在東西右邊，不會看錯是誰的
+  ptKid.refresh(); ptKid.place(...PT_HOME);
   $('#hud').classList.remove('hidden'); $('#pt').classList.remove('hidden'); $('#pt').style.visibility = 'hidden'; paintHud(); showBanner('LISTENING PART 5');
   const run = PT.run = PT.run + 1; after(1.4, () => { if (PT.run === run) nextPaint(); });
 }
@@ -1985,7 +2103,7 @@ function paintHud(){ $('#hearts').textContent = '🎨'; $('#wave').textContent =
   $('#comboFill').style.width = Math.min(100, G.combo/5*100) + '%'; $('#comboTxt').textContent = G.combo ? 'COMBO ' + G.combo : ''; }
 function nextPaint(){
   if (G.mode !== 'paint') return; PT.i++; if (PT.i >= PT.items.length) return endPaint();
-  PT.it = PT.items[PT.i]; PT.sel = { c:null, o:null }; PT.plays = 0; PT.ring.visible = false; const wr = PT.it.kind === 'write';
+  PT.it = PT.items[PT.i]; PT.sel = { c:null, o:null }; PT.plays = 0; PT.ring.visible = false; if (PT.i) ptKid.go(...PT_HOME); const wr = PT.it.kind === 'write';
   $('#pt').style.visibility = ''; $('#ptTag').textContent = 'Listening Part 5 · Listen and color and write';
   $('#ptQ').innerHTML = wr ? '聽對話，把聽到的字<b>寫在房子的招牌上</b>' : '聽對話：先選<b>顏色</b>，再點要塗的<b>東西</b>（3D 的東西或號碼）';
   $('#ptPal').innerHTML = wr ? '' : Object.keys(PT_COLORS).map(c => `<button class="ptc" data-c="${c}" style="--c:#${PT_COLORS[c].toString(16).padStart(6,'0')}"><i></i>${c}</button>`).join('');
@@ -2010,6 +2128,7 @@ function ptTry(){
   G.locked = true; if ('speechSynthesis' in window) speechSynthesis.cancel();
   const cheat = ok && G.away; logQ('彩繪工廠', it.kind === 'color' ? it.ph + '·' + it.c : 'write·' + it.w, ok && !cheat, (cheat ? '⚠離開 ' : '') + said);
   if (it.kind === 'color') ptPaintObj(it.oi, it.c); else ptDrawSign(it.w, ok && !cheat ? '#1f9c55' : '#d6336c');
+  { const w = it.kind === 'color' ? PT_SLOTS[PT.objs[PT.sel.o].slot] : ['', 4.4, 0, -1.6]; ptKid.go(w[1] - 1.8, w[3] + .9, 0, .9); if (ok) setTimeout(() => { ptKid.jump = .6; }, 900); }
   const g = it.kind === 'color' ? PT.objs[it.oi].md.g : null, pos = g ? g.position.clone().add(new THREE.Vector3(0, 1.5, 0)) : new THREE.Vector3(6, 3, -3);
   if (cheat) { G.combo = 0; paintHud(); return ptTranscript('🤔 作答時離開了畫面，這題不算，也沒有金幣。'); }
   if (ok) { G.combo++; PT.correct++; const gain = coinGain(); D.coins += gain; PT.earned += gain; save(); burst(pos, 30, [PT_COLORS[it.c] || 0x22b35e, 0xffffff, 0xffd23f]); SFX.coin(G.combo); floatText(pos.clone().add(new THREE.Vector3(0,1.5,0)), '+' + gain + ' 🪙', 'coin'); paintHud(); ptTranscript('🎉 答對了！'); }
@@ -2030,10 +2149,11 @@ function endPaint(){
   $('#ptAgain').onclick = () => { closeModal(); startPaint(); }; $('#ptMap').onclick = goMap;
 }
 function paintUpdate(dt){
-  const side = innerWidth >= 900, port = innerWidth < innerHeight, cx = side ? 4 : 0;
-  camera.position.set(cx, port ? 12 : 8.5, port ? 26 : 16.5); camera.lookAt(cx, port ? 2 : 2.4, -1.5);
-  PT.objs.forEach((o, k) => { if (o.md) o.md.g.rotation.y = Math.sin(G.time + k) * .15; });
-  if (PT.ring.visible) PT.ring.rotation.z += dt * 2;
+  fitView('#pt', [-1.1, 4, 0], 26, 11.6, .26);
+  PT.objs.forEach((o, k) => { if (!o.md || PT.still) return; const g = o.md.g, b = PT_SLOTS[o.slot][2], t = G.time * 2 + k; g.rotation.y = o.md.ry + Math.sin(G.time + k) * .18;
+    g.position.y = b + (o.type === 'ball' ? Math.abs(Math.sin(t * 1.4)) * .35 : o.type === 'cat' ? Math.abs(Math.sin(t)) * .08 : 0); if (o.type === 'kite') g.rotation.z = Math.sin(t) * .14;
+    o.md.parts.forEach(m => { if (m.userData.flap) m.rotation.z = m.userData.flap * Math.max(0, Math.sin(t * 4)) * .9; }); });
+  if (PT.ring.visible) PT.ring.rotation.z += dt * 2; ptKid.update(dt);
 }
 canvas.addEventListener('pointerdown', e => {
   if (active !== paintS || G.mode !== 'paint') return;
@@ -2050,6 +2170,7 @@ const RD = { waves:[], light:null, correct:0, earned:0, plays:0, run:0, forms:[]
   tw.add(at(M(cyl(.08,.08,2.4,8),0x3b2a6b,{ ol:false }),0,11.2,0)); RD.light = M(ball(.45),0xff4b4b,{ emissive:0xff2020, emissiveIntensity:1 }); RD.light.position.set(0,12.6,0); tw.add(RD.light); tw.position.set(-6,0,-4); radioS.add(tw);
   const hut = new THREE.Group(); hut.add(at(M(box(5,3.2,4),0xfff0d0),0,1.6,0)); hut.add(at(M(cone(3.8,2.2,4),0x6fb8ff),0,4.3,0)).rotation.y = Math.PI/4; hut.add(at(M(box(1.1,1.8,.2),0x8a5a3b),-.9,.9,2.05)); hut.add(at(M(box(1.4,1,.2),0x9fe6ff),1.1,1.9,2.05)); hut.position.set(3,0,-5); radioS.add(hut);
   for (let i = 0; i < 4; i++) { const w = M(new THREE.TorusGeometry(1, .07, 8, 40), 0x7fd8ff, { ol:false, emissive:0x7fd8ff, emissiveIntensity:.6, transparent:true, opacity:.8 }); w.rotation.x = Math.PI/2; w.position.set(-6, 12.6, -4); w.userData.t = i * .5; radioS.add(w); RD.waves.push(w); } }
+const rdKid = makeWalker(radioS, .85), RD_PATH = [[6.8,.8],[1.6,.2],[-3,0]];
 const RD_NUMW = ['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty'];
 const RD_SURN = ['Brown','Green','White','Hill','Black','Wood','Lane','Rose','Field','Stone','Grant','Wells','Clark','Moore','Price'];
 const RD_FIRST = { g:['Anna','Emma','Lucy','Sally','Grace','Katy','Holly','Daisy'], b:['Tom','Jack','Sam','Ben','Fred','Nick','Harry','Paul'] };
@@ -2078,7 +2199,7 @@ function rdMakeForm(){
 const RD_FORMS = 2;
 function startRadio(){
   G.roundAns = 0; SFX.click(); hideAll(); active = radioS; G.mode = 'radio'; G.combo = 0; G.locked = true; RD.correct = 0; RD.earned = 0; RD.fi = -1;
-  RD.forms = Array.from({ length:RD_FORMS }, rdMakeForm);
+  RD.forms = Array.from({ length:RD_FORMS }, rdMakeForm); rdKid.refresh(); rdKid.place(...RD_PATH[0]);
   $('#hud').classList.remove('hidden'); $('#rd').classList.remove('hidden'); $('#rd').style.visibility = 'hidden'; radioHud(); showBanner('LISTENING PART 2');
   const run = RD.run = RD.run + 1; after(1.4, () => { if (RD.run === run) nextRadio(); });
 }
@@ -2086,7 +2207,7 @@ function radioHud(){ $('#hearts').textContent = '📻'; $('#wave').textContent =
   $('#comboFill').style.width = Math.min(100, G.combo/5*100) + '%'; $('#comboTxt').textContent = G.combo ? 'COMBO ' + G.combo : ''; }
 function nextRadio(){
   if (G.mode !== 'radio') return; RD.fi++; if (RD.fi >= RD.forms.length) return endRadio();
-  const f = RD.form = RD.forms[RD.fi]; RD.plays = 0;
+  const f = RD.form = RD.forms[RD.fi]; RD.plays = 0; rdKid.go(...RD_PATH[Math.min(RD.fi, 1)], 0, -.3);
   $('#rd').style.visibility = ''; $('#rdTag').textContent = 'Listening Part 2 · Listen and write';
   $('#rdQ').innerHTML = '聽電話對話，把聽到的資料<b>填進表格</b>。數字可以寫阿拉伯數字（例如 12）。';
   $('#rdForm').innerHTML = `<div class="rdTitle">📋 ${esc(f.topic)}</div>` + f.fields.map((x, k) => `<label class="rdRow"><span>${k + 1}. ${esc(x.lab)}</span><input data-k="${k}" maxlength="20" autocomplete="off"></label>`).join('');
@@ -2108,6 +2229,7 @@ function rdCheck(){
     if (ok && !cheat) got++; });
   if (cheat) { G.combo = 0; radioHud(); return rdTranscript('🤔 作答時離開了畫面，這張表格不算，也沒有金幣。'); }
   if (got) { G.combo += got; RD.correct += got; let gain = 0; for (let i = 0; i < got; i++) gain += coinGain(); D.coins += gain; RD.earned += gain; save(); SFX.coin(G.combo); burst(new THREE.Vector3(-6, 12, -4), 20 + got * 8, [0x7fd8ff, 0xffffff, 0xffd23f]); }
+  if (got >= 3) rdKid.jump = .6; if (RD.fi + 1 === RD.forms.length) rdKid.go(...RD_PATH[2], 0, 0);
   if (got < f.fields.length) G.combo = 0; else SFX.crit();
   radioHud(); rdTranscript(got === f.fields.length ? '🎉 全部填對了！' : `填對 ${got} / ${f.fields.length} 格`);
 }
@@ -2127,8 +2249,7 @@ function endRadio(){
   $('#rdAgain').onclick = () => { closeModal(); startRadio(); }; $('#rdMap').onclick = goMap;
 }
 function radioUpdate(dt){
-  const side = innerWidth >= 900, port = innerWidth < innerHeight, cx = side ? 4 : 0;
-  camera.position.set(cx - 1, port ? 12 : 8, port ? 28 : 19); camera.lookAt(cx - 1, port ? 4 : 4.5, -3);
+  fitView('#rd', [.4, 6.4, -2], 22, 15.5, .16); rdKid.update(dt);
   const talking = 'speechSynthesis' in window && speechSynthesis.speaking;
   RD.waves.forEach(w => { w.userData.t += dt * (talking ? 1.2 : .5); const p = w.userData.t % 2; w.scale.setScalar(1 + p * 3); w.material.opacity = Math.max(0, .8 - p * .4); });
   RD.light.material.emissiveIntensity = .5 + Math.abs(Math.sin(G.time * (talking ? 8 : 3))) * .8;
@@ -2165,12 +2286,13 @@ const CN = { story:null, earned:0, run:0, scr:null, screenC:null, aiBusy:false }
   CN.scr = new THREE.Mesh(new THREE.PlaneGeometry(22, 8.6), new THREE.MeshBasicMaterial({ map:CN.tex })); CN.scr.position.set(0,7.6,-8.6); cinS.add(CN.scr);
   for (let r = 0; r < 3; r++) for (let i = -4; i <= 4; i++) { const s = new THREE.Group(); s.add(at(M(box(1.5,.5,1.4),0xff4d6d),0,.9,0)); s.add(at(M(box(1.5,1.4,.3),0xff4d6d),0,1.6,.6)); s.position.set(i*2, 0, 3 + r*2.6); cinS.add(s); }
   const pc = new THREE.Group(); pc.add(at(M(cyl(.6,.45,1.2,16),0xff4b4b),0,.6,0)); for (let i = 0; i < 6; i++) pc.add(at(M(ball(.22),0xfff3c4),Math.cos(i)*.3,1.3+Math.random()*.2,Math.sin(i)*.3)); pc.position.set(-9.5,0,4); cinS.add(pc); }
-function cnDrawScreen(st){
+const cnKid = makeWalker(cinS, .62), CN_STAR = M(new THREE.OctahedronGeometry(.7), 0xffd23f, { emissive:0xffb000, emissiveIntensity:.6 }); CN_STAR.position.set(8.5,1.4,-5.6); cinS.add(CN_STAR);
+function cnDrawScreen(st, t = 0){
   const x = CN.screenC.getContext('2d'); x.fillStyle = '#fffdf5'; x.fillRect(0,0,1024,400);
   st.p.forEach((em, k) => { const X = 12 + k * 337; x.fillStyle = '#ffffff'; x.strokeStyle = '#3b2a6b'; x.lineWidth = 8; x.fillRect(X, 14, 325, 372); x.strokeRect(X, 14, 325, 372);
     x.fillStyle = '#6d4ff2'; x.beginPath(); x.arc(X + 34, 50, 24, 0, 7); x.fill(); x.fillStyle = '#fff'; x.font = '900 30px "Lilita One",sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(String(k + 1), X + 34, 52);
     const parts = Array.from(new Intl.Segmenter ? new Intl.Segmenter('en', { granularity:'grapheme' }).segment(em) : em).map(s => s.segment || s);
-    x.font = '96px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif'; parts.forEach((g, i) => x.fillText(g, X + 162 + (i - (parts.length - 1) / 2) * 100, 215 + (i % 2 ? 22 : -18))); });
+    x.font = '96px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif'; parts.forEach((g, i) => { x.save(); x.fillStyle = '#2a1f5c'; x.translate(X + 162 + (i - (parts.length - 1) / 2) * 100 + Math.sin(t * 1.7 + i * 2 + k) * 5, 215 + (i % 2 ? 22 : -18) - Math.abs(Math.sin(t * 2.6 + i * 1.3 + k)) * 16); x.rotate(Math.sin(t * 2.2 + i + k) * .09); x.fillText(g, 0, 0); x.restore(); }); });
   CN.tex.needsUpdate = true;
 }
 function cnWords(t){ return (String(t).match(/[A-Za-z']+/g) || []); }
@@ -2189,14 +2311,14 @@ function cnCheck(text, st){
 }
 function startCinema(){
   G.roundAns = 0; SFX.click(); hideAll(); active = cinS; G.mode = 'cinema'; G.locked = false; G.away = false; G.awayAt = 0; CN.earned = 0; CN.checked = 0;
-  const done = (D.cnDone || []), pool = CN_STORIES.filter(s => !done.includes(s.id)); CN.story = shuffle(pool.length ? pool : CN_STORIES)[0]; cnDrawScreen(CN.story);
+  const done = (D.cnDone || []), pool = CN_STORIES.filter(s => !done.includes(s.id)); CN.story = shuffle(pool.length ? pool : CN_STORIES)[0]; cnDrawScreen(CN.story); cnKid.refresh(); cnKid.place(-8.5, -5.6); CN.step = 0; CN_STAR.visible = true;
   $('#cnTitle').textContent = '🎬 ' + CN.story.t; $('#cnText').value = ''; $('#cnRes').innerHTML = ''; $('#cnAi').innerHTML = ''; $('#cnHint').classList.add('hidden');
   $('#cnHint').innerHTML = '💡 可以用的字：' + CN.story.keys.map(v => `<span class="cnk">${v[0]}</span>`).join(' ');
   $('#hud').classList.remove('hidden'); $('#cn').classList.remove('hidden'); cinemaHud(); cnCount(); cnAiBtn(); showBanner('WRITING PART 7');
   if (SESSION && !SESSION.guest && API_URL) api('ai', { token:SESSION.token, op:'info' }).then(d => { CN.ai = d; cnAiBtn(); }).catch(() => { CN.ai = null; cnAiBtn(); });
 }
 function cinemaHud(){ $('#hearts').textContent = '🎬'; $('#wave').textContent = '寫故事'; $('#hudCoin').textContent = '🪙 ' + CN.earned; $('#comboFill').style.width = '0%'; $('#comboTxt').textContent = ''; }
-function cnCount(){ const n = cnWords($('#cnText').value).length; $('#cnCount').textContent = `${n} 個字` + (n >= 20 ? ' ✅' : '（至少 20 個）'); }
+function cnCount(){ const n = cnWords($('#cnText').value).length, st = Math.min(20, n); if (st !== CN.step && cnKid.av) { if (st === 20 && CN.step < 20) { SFX.coin(6); setTimeout(() => { cnKid.jump = .6; }, 600); } CN.step = st; cnKid.go(-8.5 + st / 20 * 15.6, -5.6, 0, st > 0 && st < 20 ? 1 : 0); } $('#cnCount').textContent = `${n} 個字` + (n >= 20 ? ' ✅' : '（至少 20 個）'); }
 function cnAiBtn(){ const b = $('#cnAiBtn'), a = CN.ai; b.classList.toggle('hidden', !(a && a.on)); if (a && a.on) { b.disabled = CN.aiBusy || a.left <= 0; b.textContent = CN.aiBusy ? '🤖 AI 老師正在看…' : `🤖 請 AI 老師看看（${a.unlimited ? '今天不限次數' : '今天還可以 ' + a.left + ' 次'}）`; } }
 function cnFree(){
   if (G.mode !== 'cinema') return; const t = $('#cnText').value; if (!cnWords(t).length) return toast('先寫一點故事喔！');
@@ -2230,13 +2352,17 @@ function cnFinish(){
   $('#cnSay').onclick = () => speak(CN.story.model); $('#cnAgain').onclick = () => { closeModal(); startCinema(); }; $('#cnMap').onclick = goMap;
 }
 function cinemaUpdate(dt){
-  const side = innerWidth >= 900, port = innerWidth < innerHeight, cx = side ? 7.5 : 0;
-  camera.position.set(cx, port ? 9 : 6.5, port ? 26 : 19.5); camera.lookAt(cx, port ? 5.5 : 6.4, -8);
+  fitView('#cn', [0, 6.2, -8], 24, 13, .1); cnKid.update(dt); CN_STAR.rotation.y += dt * 2;
+  CN.ft = (CN.ft || 0) + dt; if (tier > 0 && CN.story && CN.ft > .08) { CN.ft = 0; cnDrawScreen(CN.story, G.time); }
 }
 
 /* ================= 🛰️ 太空站（口說：找不同、問答資料卡、看圖說故事、回答自己的事）================= */
-const SP_COL = { red:'🔴', blue:'🔵', green:'🟢', yellow:'🟡', black:'⚫', white:'⚪', purple:'🟣', orange:'🟠', brown:'🟤' };
-const SP_THINGS = [['ball','⚽'], ['car','🚗'], ['kite','🪁'], ['hat','🎩'], ['bike','🚲'], ['umbrella','☂️'], ['bag','👜']];
+const SP_THINGS = ['ball','car','kite','hat','umbrella','bag','box'];
+const SP_HEX = { red:'#ff3b3b', blue:'#2d6dff', green:'#2fb54a', yellow:'#ffd21f', black:'#23232b', white:'#ffffff', purple:'#8f4dff', orange:'#ff8a1f', brown:'#8a5128' };
+const SP_SVG = { ball:'<circle cx="50" cy="52" r="34"/><path d="M22 38q28 20 56 0M50 18v68" fill="none"/>', car:'<path d="M8 66V50l16-4 12-18h30l14 18 14 5v15z"/><path d="M38 34h12v12H30zM55 34h9l8 12H55z" style="fill:#d8f3ff"/><circle cx="28" cy="68" r="9" style="fill:#555"/><circle cx="74" cy="68" r="9" style="fill:#555"/>',
+  kite:'<path d="M50 8 80 42 50 78 20 42z"/><path d="M50 8v70M20 42h60M50 78q12 8 0 18" fill="none"/>', hat:'<path d="M30 66V26q20-8 40 0v40z"/><ellipse cx="50" cy="68" rx="40" ry="9"/>', umbrella:'<path d="M10 52a40 36 0 0 1 80 0q-10-9-20 0-10-9-20 0-10-9-20 0-10-9-20 0z"/><path d="M50 52v32q0 8 9 8t9-8" fill="none"/>',
+  bag:'<path d="M18 42h64l6 44H12z"/><path d="M34 42q0-26 16-26t16 26" fill="none"/>', box:'<path d="M14 36 50 20l36 16v38L50 92 14 74z"/><path d="M14 36l36 18 36-18M50 54v38" fill="none"/>' };
+const spSvg = (t, c) => `<svg viewBox="0 0 100 100" width="120" height="120" style="background:#eef4ff;border-radius:18px" fill="${SP_HEX[c]}" stroke="#3b2a6b" stroke-width="3" stroke-linejoin="round">${SP_SVG[t]}</svg>`;
 const SP_COUNT = [['birds','🐦'], ['apples','🍎'], ['books','📚'], ['cats','🐱'], ['flowers','🌸'], ['trees','🌳']];
 const SP_CARDS = [
   () => { const n = shuffle(['Lucy','Emma','Sally','Grace'])[0], club = shuffle(['the art club','the music club','the swimming club'])[0], day = shuffle(['Monday','Wednesday','Friday'])[0], k = 6 + Math.floor(Math.random()*9);
@@ -2258,8 +2384,8 @@ const SP_ME = [
 function spMakeRound(){
   const items = [];
   // Part 1 找不同
-  if (Math.random() < .5) { const [t, em] = shuffle(SP_THINGS)[0], [mine, yours] = shuffle(Object.keys(SP_COL)).slice(0, 2);
-    items.push({ part:'Part 1・找不同', q:`In my picture, the ${t} is ${mine}. What color is the ${t} in your picture?`, show:`<div class="spPic">${em}<b>${SP_COL[yours]}</b></div><div class="small">你的圖：${yours} ${t}</div>`, keys:[yours], min:3, tip:`例：In my picture, the ${t} is ${yours}.` }); }
+  if (Math.random() < .5) { const t = shuffle(SP_THINGS)[0], [mine, yours] = shuffle(Object.keys(SP_HEX)).slice(0, 2);
+    items.push({ part:'Part 1・找不同', q:`In my picture, the ${t} is ${mine}. What color is the ${t} in your picture?`, td:[t, yours], show:`<div class="spPic">${spSvg(t, yours)}</div><div class="small">👆 這是你的圖，看看是什麼顏色</div>`, keys:[yours], min:3, tip:`例：In my picture, the ${t} is ${yours}.` }); }
   else { const [t, em] = shuffle(SP_COUNT)[0], [a, b] = shuffle([2,3,4,5,6,7,8]).slice(0, 2);
     items.push({ part:'Part 1・找不同', q:`In my picture, there are ${RD_NUMW[a]} ${t}. How many ${t} are there in your picture?`, show:`<div class="spPic">${em.repeat(b)}</div><div class="small">你的圖：數數看有幾個</div>`, keys:[String(b), RD_NUMW[b]], min:3, tip:`例：In my picture, there are ${RD_NUMW[b]} ${t}.` }); }
   // Part 2 資料卡問答
@@ -2279,11 +2405,13 @@ const spS = new THREE.Scene(); spS.background = new THREE.Color(0x120a3a);
 spS.add(new THREE.HemisphereLight(0xffffff, 0x5a3fb0, .8)); { const l = new THREE.DirectionalLight(0xffffff, .7); l.position.set(8,14,10); spS.add(l); }
 { const g = new THREE.BufferGeometry(), a = []; for (let i = 0; i < 900; i++) a.push(rnd(-90,90), rnd(-40,60), rnd(-110,-10)); g.setAttribute('position', new THREE.Float32BufferAttribute(a,3)); spS.add(new THREE.Points(g, new THREE.PointsMaterial({ color:0xffffff, size:.35, fog:false })));
   const pl = M(ball(9), 0x6fb8ff, { ol:false }); pl.position.set(-22,-6,-40); spS.add(pl); const ring = M(new THREE.TorusGeometry(13,.6,8,60), 0xffd84a, { ol:false }); ring.rotation.x = 1.2; ring.position.copy(pl.position); spS.add(ring);
-  SP.st = new THREE.Group(); SP.st.add(M(new THREE.TorusGeometry(6,.9,12,48), 0xe8ecff)); SP.st.add(M(cyl(1.6,1.6,4,24), 0xff8fb8)); [-1,1].forEach(d => { const w = M(box(6,.15,2.6), 0x3d6bff); w.position.x = d * 5.5; SP.st.add(w); }); SP.st.position.set(0,6,-14); spS.add(SP.st);
+  SP.st = new THREE.Group(); SP.st.add(M(new THREE.TorusGeometry(6,.9,12,48), 0xe8ecff)); SP.st.add(M(cyl(1.6,1.6,4,24), 0xff8fb8)); [-1,1].forEach(d => { const w = M(box(6,.15,2.6), 0x3d6bff); w.position.x = d * 5.5; SP.st.add(w); }); SP.st.position.set(3,8,-22); spS.add(SP.st);
   SP.mic = new THREE.Group(); SP.mic.add(at(M(cyl(.9,.9,2.4,24), 0x9a5cff),0,1.2,0)); SP.mic.add(at(M(ball(1.1), 0xd9d2ff),0,2.8,0)); SP.mic.add(at(M(cyl(.12,.12,1.6,10), 0x3b2a6b),0,-.6,0)); SP.mic.position.set(-6,-1,0); spS.add(SP.mic);
   SP.waves = [0,1,2].map(i => { const w = M(new THREE.TorusGeometry(1.6,.08,8,40), 0x7fd8ff, { ol:false, transparent:true, opacity:.7, emissive:0x7fd8ff, emissiveIntensity:.6 }); w.position.set(-6,1.8,0); w.userData.t = i * .6; spS.add(w); return w; }); }
+const spKid = makeWalker(spS, .95), spObj = new THREE.Group(); spS.add(spObj);
+function spShow3D(td){ spObj.clear(); if (!td) return; const m = ptModel(td[0]), c = new THREE.Color(SP_HEX[td[1]]); m.parts.forEach(x => x.material.color.copy(c)); m.g.scale.setScalar(2.4); m.g.position.y = -1.6; spObj.add(m.g); }
 function startStation(){
-  G.roundAns = 0; SFX.click(); hideAll(); active = spS; G.mode = 'station'; G.combo = 0; G.locked = true; SP.correct = 0; SP.earned = 0; SP.i = -1; SP.items = spMakeRound();
+  G.roundAns = 0; SFX.click(); hideAll(); active = spS; G.mode = 'station'; G.combo = 0; G.locked = true; SP.correct = 0; SP.earned = 0; SP.i = -1; SP.items = spMakeRound(); spKid.refresh({ hat:'helmet', top:'astro' }); spKid.place(-12, 0, 0, .3); spKid.go(-3.4, 0, 0, .35); spShow3D(null);
   $('#hud').classList.remove('hidden'); $('#sp').classList.remove('hidden'); $('#sp').style.visibility = 'hidden'; stationHud(); showBanner('SPEAKING');
   $('#spNoMic').classList.toggle('hidden', !!SPR); SP.ai = null;
   if (SESSION && !SESSION.guest && API_URL) api('ai', { token:SESSION.token, op:'info' }).then(d => { SP.ai = d; spAiBtn(); }).catch(() => {});
@@ -2292,7 +2420,7 @@ function startStation(){
 function stationHud(){ $('#hearts').textContent = '🛰️'; $('#wave').textContent = `Q ${Math.max(1, SP.i + 1)}/${SP.items.length}`; $('#hudCoin').textContent = '🪙 ' + SP.earned; $('#comboFill').style.width = Math.min(100, G.combo/5*100) + '%'; $('#comboTxt').textContent = G.combo ? 'COMBO ' + G.combo : ''; }
 function nextStation(){
   if (G.mode !== 'station') return; SP.i++; if (SP.i >= SP.items.length) return endStation();
-  const it = SP.it = SP.items[SP.i]; SP.text = ''; SP.tries = 0;
+  const it = SP.it = SP.items[SP.i]; SP.text = ''; SP.tries = 0; spShow3D(it.td);
   $('#sp').style.visibility = ''; $('#spTag').textContent = 'Speaking ' + it.part; $('#spQ').textContent = it.q; $('#spShow').innerHTML = it.show;
   $('#spText').value = ''; $('#spRes').innerHTML = ''; $('#spAi').innerHTML = ''; $('#spSend').classList.remove('hidden'); $('#spNext').classList.add('hidden');
   G.locked = false; G.away = false; G.awayAt = 0; stationHud(); spAiBtn(); spMicBtn(); setTimeout(() => speakSeq([['F', it.q]]), 300);
@@ -2320,7 +2448,7 @@ function spSubmit(){
   const it = SP.it, r = spCheck(text, it); SP.tries++;
   if (!r.ok && SP.tries < 2) { SFX.hurt(); $('#spRes').innerHTML = `<div class="qbox">${r.items.map(i => `<div class="qrow ${i.ok ? 'ok' : ''}">${i.ok ? '✅' : '⬜'} ${i.t}</div>`).join('')}<div class="gtip">再說一次看看！（還有 1 次機會）</div></div>`; return; }
   G.locked = true; const cheat = r.ok && G.away; logQ('太空站', it.part + '·' + it.q.slice(0, 40), r.ok && !cheat, (cheat ? '⚠離開 ' : '') + text.slice(0, 100));
-  if (r.ok && !cheat) { G.combo++; SP.correct++; const gain = coinGain(); D.coins += gain; SP.earned += gain; save(); SFX.coin(G.combo); burst(new THREE.Vector3(-6, 3, 0), 30, [0x7fd8ff, 0xffffff, 0xffd23f]); } else { G.combo = 0; SFX.hurt(); }
+  if (r.ok && !cheat) { G.combo++; SP.correct++; const gain = coinGain(); D.coins += gain; SP.earned += gain; save(); SFX.coin(G.combo); spKid.jump = .6; burst(new THREE.Vector3(-6, 3, 0), 30, [0x7fd8ff, 0xffffff, 0xffd23f]); } else { G.combo = 0; SFX.hurt(); }
   stationHud(); $('#spSend').classList.add('hidden'); $('#spNext').classList.remove('hidden'); $('#spNext').textContent = SP.i + 1 < SP.items.length ? '下一題 ▶' : '看結果 ▶';
   $('#spRes').innerHTML = `<div class="qbox"><b>${cheat ? '🤔 作答時離開了畫面，這題不算' : r.ok ? '🎉 說得很好！' : '💪 沒關係，看看可以怎麼說'}</b>${r.items.map(i => `<div class="qrow ${i.ok ? 'ok' : ''}">${i.ok ? '✅' : '⬜'} ${i.t}</div>`).join('')}
     <div style="margin-top:6px;font-weight:700">💡 ${esc(it.tip)} <button class="mini" id="spTipSay">🔊</button></div></div>`;
@@ -2345,8 +2473,7 @@ function endStation(){
   $('#spAgain').onclick = () => { closeModal(); startStation(); }; $('#spMap').onclick = goMap;
 }
 function stationUpdate(dt){
-  const side = innerWidth >= 900, port = innerWidth < innerHeight, cx = side ? 5 : 0;
-  camera.position.set(cx - 2, port ? 6 : 4, port ? 26 : 18); camera.lookAt(cx - 2, 2.5, -4);
+  fitView('#sp', [-.6, 3.6, 0], 16, 10.5, .1); spKid.update(dt); spKid.g.position.y = Math.sin(G.time * 1.3) * .35 + (SP.listening ? .4 : 0); spObj.position.set(4, 3.6 + Math.sin(G.time * 1.6) * .35, 0); spObj.rotation.y = Math.sin(G.time * .9) * .7;
   SP.st.rotation.z += dt * .15; SP.st.rotation.y = Math.sin(G.time * .3) * .3;
   SP.waves.forEach(w => { w.userData.t += dt * (SP.listening ? 1.6 : .4); const p = w.userData.t % 2; w.scale.setScalar(1 + p * 1.6); w.material.opacity = SP.listening ? Math.max(0, .8 - p * .4) : .1; });
 }
@@ -2362,6 +2489,7 @@ const VC = { items:[], i:-1, pts:{ L:0, R:0, S:0 }, max:{ L:0, R:0, S:0 }, earne
   [-1,1].forEach(d => { VC.boss.add(at(M(ball(.9),0xffffff,{ ol:false }),d*1.2,4.4,2.8)); VC.boss.add(at(M(ball(.45),0x1b1430,{ ol:false }),d*1.2,4.4,3.6)); VC.boss.add(at(M(ball(.15),0xffffff,{ ol:false, emissive:0xffffff, emissiveIntensity:.6 }),d*1.2+.15,4.6,3.95));
     const h = M(cone(.6,2,12),0xffd23f); h.position.set(d*1.8,6.6,0); h.rotation.z = -d*.5; VC.boss.add(h); const w = M(box(3.2,.2,2),0x8a1a3a); w.position.set(d*4,4.2,-.5); w.rotation.z = d*.5; VC.boss.add(w); });
   VC.boss.add(at(M(new THREE.TorusGeometry(.7,.15,8,20,Math.PI),0x1b1430,{ ol:false }),0,2.6,3.2)); VC.boss.position.set(0,0,-6); vcS.add(VC.boss); }
+const vcKid = makeWalker(vcS, .8); VC.shots = [];
 function vcMake(){
   const items = [];
   shuffle(LISTEN).slice(0, 5).forEach(x => items.push({ sec:'L', type:'lis', x }));
@@ -2376,17 +2504,17 @@ function startVolcano(){
   G.roundAns = 0; SFX.click(); hideAll(); active = vcS; G.mode = 'volcano'; G.combo = 0; G.locked = true; VC.i = -1; VC.earned = 0; VC.t0 = Date.now();
   VC.items = vcMake(); VC.pts = { L:0, R:0, S:0 }; VC.max = { L:0, R:0, S:0 };
   VC.items.forEach(it => { VC.max[it.sec] += it.type === 'form' || it.type === 'story' ? 5 : 1; }); VC.hpMax = VC.hp = VC.max.L + VC.max.R + VC.max.S;
-  VC.boss.scale.setScalar(1); VC.boss.visible = true;
+  VC.boss.scale.setScalar(1); VC.boss.visible = true; vcKid.refresh(); vcKid.place(-12, 1, 0, 2.2);
   $('#hud').classList.remove('hidden'); $('#vc').classList.remove('hidden'); $('#vc').style.visibility = 'hidden'; volcanoHud(); showBanner('FINAL EXAM!', true); SFX.siren();
   const run = VC.run = VC.run + 1; after(1.8, () => { if (VC.run === run) nextVolcano(); });
 }
 function volcanoHud(){ $('#hearts').textContent = '🌋'; $('#wave').textContent = `${Math.max(1, VC.i + 1)}/${VC.items.length}`; $('#hudCoin').textContent = '⏱️ ' + Math.floor((Date.now() - (VC.t0 || Date.now())) / 60000) + ' 分';
   $('#comboFill').style.width = Math.round(VC.hp / VC.hpMax * 100) + '%'; $('#comboTxt').textContent = `魔王 HP ${VC.hp} / ${VC.hpMax}`; }
-function vcHit(n){ if (n <= 0) return; VC.hp = Math.max(0, VC.hp - n); VC.bossBody.material.emissive.setHex(0xffffff); setTimeout(() => VC.bossBody.material.emissive.setHex(0), 150); burst(new THREE.Vector3(0, 4, -4), 20 + n * 6, [0xffd23f, 0xff4d8d, 0xffffff]); SFX.hit(); volcanoHud(); }
+function vcHit(n){ if (n <= 0) return; { const m = M(new THREE.OctahedronGeometry(.5), 0xffd23f, { emissive:0xffb000, emissiveIntensity:.9 }); m.position.copy(vcKid.g.position); m.position.y += 2.4; vcS.add(m); VC.shots.push({ m, a:m.position.clone(), t:0 }); vcKid.jump = .6; } VC.hp = Math.max(0, VC.hp - n); VC.bossBody.material.emissive.setHex(0xffffff); setTimeout(() => VC.bossBody.material.emissive.setHex(0), 150); burst(new THREE.Vector3(0, 4, -4), 20 + n * 6, [0xffd23f, 0xff4d8d, 0xffffff]); SFX.hit(); volcanoHud(); }
 function nextVolcano(){
   if (G.mode !== 'volcano') return; if (SP.listening) try { SP.rec.stop(); } catch (e) {}
   VC.i++; if (VC.i >= VC.items.length) return endVolcano();
-  const it = VC.it = VC.items[VC.i], prev = VC.items[VC.i - 1]; VC.plays = 0;
+  const it = VC.it = VC.items[VC.i], prev = VC.items[VC.i - 1]; VC.plays = 0; { const k = VC.i / VC.items.length; vcKid.go(-7.8 + k * 2.4, .6 - k * 3, 0, 2); }
   if (!prev || prev.sec !== it.sec) { showBanner(it.sec === 'L' ? 'LISTENING' : it.sec === 'R' ? 'READING & WRITING' : 'SPEAKING'); }
   $('#vc').style.visibility = ''; $('#vcTag').textContent = VC_SEC[it.sec] + `・第 ${VC.i + 1} 題 / 共 ${VC.items.length} 題`;
   let h = '';
@@ -2435,8 +2563,8 @@ function endVolcano(){
   $('#vcAgain').onclick = () => { closeModal(); startVolcano(); }; $('#vcMap').onclick = goMap;
 }
 function volcanoUpdate(dt){
-  const side = innerWidth >= 900, port = innerWidth < innerHeight, cx = side ? 5 : 0;
-  camera.position.set(cx - 1, port ? 9 : 7, port ? 28 : 19); camera.lookAt(cx - 1, port ? 4 : 4.5, -6);
+  fitView('#vc', [-1.8, 4.6, -4], 20.5, 13.5, .2); vcKid.update(dt);
+  VC.shots = VC.shots.filter(o => { o.t += dt * 2.4; o.m.position.lerpVectors(o.a, VC.boss.position, Math.min(1, o.t)); o.m.position.y += Math.sin(Math.min(1, o.t) * Math.PI) * 2 + o.t * 3; o.m.rotation.y += dt * 12; if (o.t < 1) return true; vcS.remove(o.m); o.m.material.dispose(); return false; });
   VC.boss.position.y = Math.sin(G.time * 2) * .4; VC.boss.rotation.y = Math.sin(G.time * .8) * .3; VC.boss.scale.setScalar(.6 + .4 * (VC.hp / (VC.hpMax || 1)));
 }
 
@@ -2446,10 +2574,10 @@ $('#rdCheck').onclick = rdCheck; $('#rdPlay').onclick = playRadio; $('#ptPlay').
 $('#ptOk').onclick = ptTry; $('#ptIn').addEventListener('keydown', e => { if (e.key === 'Enter') ptTry(); });
 $('#quit').onclick = quitRound;
 $('#play').onclick = goMap; $('#teamBtn').onclick = openTeam; $('#tmBack').onclick = goHome; $('#boardBtn').onclick = openBoard; $('#bRef').onclick = openBoard; $('#bBack').onclick = goHome; $('#mapBack').onclick = goHome; $('#btnWard').onclick = () => openWardrobe(false); $('#btnOut').onclick = () => logout(false); $('#wDone').onclick = wardDone; $('#wRand').onclick = randomAvatar;
-$('#tabLogin').onclick = () => setRegMode(false); $('#tabReg').onclick = () => setRegMode(true); $('#aGo').onclick = submitAuth; $('#aGuest').onclick = guest;
+$('#aEye').onclick = () => showPass($('#aPass').type === 'password'); $('#aForgot').onclick = forgotPass; $('#btnKey').onclick = setRescue; $('#tabLogin').onclick = () => setRegMode(false); $('#tabReg').onclick = () => setRegMode(true); $('#aGo').onclick = submitAuth; $('#aGuest').onclick = guest;
 ['#aUser','#aPass','#aPass2','#aCode'].forEach(id => $(id).addEventListener('keydown', e => { if (e.key === 'Enter') submitAuth(); })); $('#lqPlay').onclick = playListen; $('#up').onclick = upgrade; $('#egg').onclick = gacha; $('#dexBtn').onclick = showDex; $('#radar').onclick = useRadar;
 withCoins(Object.assign(D, blankD())); buildBase(); buildPet(); applyTier(); bootAuth(); camera.position.copy(camPos); requestAnimationFrame(frame);
-window.__fa = { startVolcano, VC, vcAnswer, startStation, SP, spMakeRound, spCheck, spSubmit, setTrial, TRIAL, isTrial, mapMe, refreshMapMe, checkDaily, dailyTag, dayStr, startCinema, CN, CN_STORIES, cnCheck, cnFree, cnFinish, cnAsk, startRadio, RD, rdCheck, rdMakeForm, RD_NUMW, startPaint, PT, ptPickColor, ptPickObj, ptTry, PT_TYPES, PT_SLOTS, quitRound, QUESTS, questRows, questDone, isOpen, checkUnlocks, shieldOf, qpInit, roundDone, startPlaza, PZ, pzPickName, pzPickPerson, PZ_FEATS, PETS, petLv, petXp, petStage, petName, addPetXp, checkEvolve, coinGain, buildPet, get petG(){ return petG; }, G, D, Q, TM, openTeam, teamCall, soloBoss, WV, get WORDS(){ return WORDS; }, get UNITS(){ return UNITS; }, openVillage, startVillage, showWordCard, linkWords, openWordDex, wSlots, openBoard, BD, renderBoard, podG, guest, showAuth, submitAuth, setRegMode, openWardrobe, pickWard, wardDone, buildAvatar, WARD, logout, bootAuth, push, NET, get session(){ return SESSION; }, LISTEN, PL, ISLANDS, goMap, enterIsland, pickPortal, get active(){ return active === scene ? 'main' : active === mapS ? 'map' : 'portal'; }, update, answer, startBattle, upgrade, gacha, goHome, get tier(){ return tier; }, set tier(v){ tier = v; applyTier(); }, renderer };
+window.__fa = { setRescue, forgotPass, THREE, camera, plazaS, paintS, PZ_POS, ptModel, plazaUpdate, paintUpdate, fitView, get mapHop(){ return mapHop; }, get scn(){ return active; }, startVolcano, VC, vcAnswer, startStation, SP, spMakeRound, spCheck, spSubmit, setTrial, TRIAL, isTrial, mapMe, refreshMapMe, checkDaily, dailyTag, dayStr, startCinema, CN, CN_STORIES, cnCheck, cnFree, cnFinish, cnAsk, startRadio, RD, rdCheck, rdMakeForm, RD_NUMW, startPaint, PT, ptPickColor, ptPickObj, ptTry, PT_TYPES, PT_SLOTS, quitRound, QUESTS, questRows, questDone, isOpen, checkUnlocks, shieldOf, qpInit, roundDone, startPlaza, PZ, pzPickName, pzPickPerson, PZ_FEATS, PETS, petLv, petXp, petStage, petName, addPetXp, checkEvolve, coinGain, buildPet, get petG(){ return petG; }, G, D, Q, TM, openTeam, teamCall, soloBoss, WV, get WORDS(){ return WORDS; }, get UNITS(){ return UNITS; }, openVillage, startVillage, showWordCard, linkWords, openWordDex, wSlots, openBoard, BD, renderBoard, podG, guest, showAuth, submitAuth, setRegMode, openWardrobe, pickWard, wardDone, buildAvatar, WARD, logout, bootAuth, push, NET, get session(){ return SESSION; }, LISTEN, PL, ISLANDS, goMap, enterIsland, pickPortal, get active(){ return active === scene ? 'main' : active === mapS ? 'map' : 'portal'; }, update, answer, startBattle, upgrade, gacha, goHome, get tier(){ return tier; }, set tier(v){ tier = v; applyTier(); }, renderer };
 </script>
 </body>
 </html>
