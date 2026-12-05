@@ -346,12 +346,38 @@ html,body{background:#bfe4ff}
 #tdBox{display:grid;grid-template-columns:1fr 1fr;gap:3px 8px;padding:10px 12px;font-size:15px}#tdBox>b,#tdBox>.tdT,#tdBox>.btn,#tdBox>.tdW,#tdBox>.small,#tdBox>.shgoal{grid-column:1/-1}#tdBox .tdT{margin:0;font-size:17px}#tdBox .btn{margin-top:4px;padding:9px;font-size:18px}#tdBox .tdW{margin-top:7px}
 #hmTabs{display:flex;gap:6px}#hmTabs button{flex:1;border:0;border-radius:14px;padding:6px 2px;font-family:inherit;font-size:19px;background:rgba(255,255,255,.25);color:#fff;cursor:pointer;position:relative;line-height:1.2}#hmTabs small{display:block;font-size:13px;font-weight:900}#hmTabs button.on{background:#fff;color:#4a2cc4;box-shadow:0 4px 0 #3a22a8}#hmTabs button.dot::after{content:'';position:absolute;right:8px;top:6px;width:11px;height:11px;border-radius:50%;background:#ff4d6d;border:2px solid #fff}.hmP{display:none}.hmP.on{display:block}
 .hmG{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.hmG .btn{padding:7px 4px;font-size:18px;line-height:1.2}.hmF{font-size:12px;line-height:1.5;color:#e5dbff}.hmF .credit{color:#ffe46b}
-#home,#map,#vc,#sp,#cn,#sl,#rd,#pt,#pz,#lq,#hud,#q,#radar,#auth,#ward,#board,#wvUnits,#team,#wv,#sb,#net,#toast,#banner,#modal,#newVer{zoom:var(--ui)}
+#home,#map,#vc,#sp,#cn,#sl,#rd,#pt,#pz,#lq,#hud,#q,#radar,#auth,#ward,#board,#wvUnits,#team,#wv,#sb,#net,#toast,#banner,#modal,#newVer,#sc{zoom:var(--ui)}
 .isl small{font-size:14.5px}.isl b{font-size:18px}.qmini{font-size:15px;line-height:1.6}.goalbig,#goalBox{font-size:16px}#goalBox .small,#shieldBox .small{font-size:14.5px}
 #mapList .isl{padding:7px 12px}.islT{color:#fff;font-weight:900;font-size:16px;margin:6px 2px 0}.islG{display:grid;grid-template-columns:1fr 1fr;gap:8px}#mapList .islG .isl{padding:7px 8px;gap:6px;min-width:0}#mapList .islG .isl span{font-size:20px}#mapList .islG .isl b{font-size:16px;white-space:nowrap}
 .isl.next{border-color:#ffd84a!important;background:#fffbe8!important;opacity:1}.isl.next b{color:var(--ink)}
 .bfix{font-size:20px;font-weight:900;color:#fff;padding:4px 2px}.bline .btile,#wvTiles .btile{font-size:20px}
 #newVer{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:60;background:#ffd84a;color:#2a1470;border:3px solid #fff;border-radius:18px;padding:10px 18px;font-family:inherit;font-weight:900;font-size:17px;box-shadow:0 6px 0 #c79300;cursor:pointer;white-space:nowrap}
+#sc{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);width:min(880px,calc(100% - 20px));padding:10px 14px 14px;max-height:calc(64vh / var(--ui));overflow:auto;background:linear-gradient(160deg,#4fb0ff 0%,#7d8bff 55%,#a47bff 100%);border:4px solid #fff;border-radius:28px;box-shadow:0 10px 0 rgba(60,70,190,.45),0 18px 40px rgba(50,40,150,.35);color:#fff}
+@media (min-width:900px){#sc{left:auto;right:12px;top:64px;bottom:12px;transform:none;width:min(520px,calc(41vw / var(--ui)));max-height:none}}
+#hmBot #scBtn{flex:0 0 112px;font-size:22px;padding:6px 4px;line-height:1.15}#hmBot.three #play{font-size:20px;min-width:0;padding:14px 4px}#hmBot.three #storyBtn,#hmBot.three #scBtn{flex:0 0 96px}
+.scTop{display:flex;align-items:center;gap:8px;font-size:18px;margin-bottom:6px}.scTop b{flex:1}.scProg{font-weight:900;font-size:15px;white-space:nowrap}
+.scCount{background:#fff;color:var(--ink);border-radius:14px;padding:6px 10px;font-weight:700;margin:6px 0}.scCount b{color:#d6336c;font-size:20px}
+.scBig{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.scBig .btn{font-size:18px;padding:10px 6px;line-height:1.25}.scBig small{display:block;font-size:13px;font-weight:900}
+.scH{font-weight:900;font-size:17px;margin:10px 2px 4px}.scSets{display:grid;grid-template-columns:1fr 1fr;gap:6px}.scList{display:flex;flex-direction:column;gap:6px}
+.scSet{position:relative;overflow:hidden;text-align:left;background:#fff;color:var(--ink);border:3px solid #e2d9ff;border-radius:14px;padding:7px 10px 9px;font-family:inherit;font-size:15px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:6px}.scSet b{font-weight:900}.scSet span{font-weight:900;color:#7a55ee;white-space:nowrap}.scSet i{position:absolute;left:0;bottom:0;height:5px;background:#2fd17a}.scSet.done{border-color:#2fd17a}
+.scNote{background:rgba(255,255,255,.2);border-radius:14px;padding:8px 10px;font-size:14.5px;line-height:1.6;margin-top:10px}
+.scHp{position:relative;height:18px;background:rgba(0,0,0,.25);border-radius:9px;overflow:hidden;margin-bottom:6px}.scHp i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#ff5d8f,#ffb35c);transition:width .4s}.scHp span{position:relative;display:block;font-size:12px;line-height:18px;font-weight:900;padding-left:8px}
+.scTag{font-size:13.5px;font-weight:900;margin-bottom:4px}.scCard .scTag{color:#7a55ee}
+.scCard{background:#fff;color:var(--ink);border-radius:18px;padding:10px 12px}
+.scQ{font-size:20px;font-weight:700;line-height:1.5;margin-bottom:8px}.scQ u{text-decoration-thickness:3px;color:#7a55ee}.scBl{display:inline-block;min-width:70px;border-bottom:3px solid #7a55ee}
+.scBox{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0;padding:8px;border:2px dashed #b9a6ff;border-radius:12px}
+.scW{font-family:inherit;font-size:17px;font-weight:700;padding:5px 10px;border-radius:10px;border:2px solid #b9a6ff;background:#f6f2ff;color:var(--ink);cursor:pointer}.scW.ro{cursor:default;background:#fff}.scW.ok,.scTok.ok,.scO.ok{background:#d9ffe8!important;border-color:#2fd17a!important;color:#14713d!important}
+.scInRow{display:flex;gap:8px;align-items:stretch;margin-top:6px}.scInRow input,.scInRow textarea{flex:1;font-family:inherit;font-size:20px;padding:8px 10px;border-radius:12px;border:3px solid #b9a6ff;min-width:0;color:var(--ink)}
+.scToks{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.scTok{font-family:inherit;font-size:19px;padding:5px 9px;border-radius:10px;border:2px solid #d9d0ff;background:#fff;color:var(--ink);cursor:pointer}.scTok.on{border-color:#7a55ee;background:#efe8ff}
+.scOpts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.scOpts .btn{font-size:18px;padding:8px 14px}
+.scLine{min-height:34px;font-size:18px;font-weight:700;border-bottom:3px solid #b9a6ff;margin:6px 0;padding:4px}
+.scScore{font-size:22px;font-weight:900;text-align:center;margin:8px 0}.scScore b{font-size:44px;color:#ffe46b}
+.scWrong{background:#fff;color:var(--ink);border-radius:14px;padding:8px 10px;display:flex;flex-direction:column;gap:8px}
+.scFollow{background:#fff3c4;border-radius:12px;padding:8px 10px;margin:6px 0;font-size:17px}
+.scPass{font-size:20px;line-height:1.8;margin-bottom:8px}.scPass .ok{color:#1f9c55}.scPass .miss{color:#d6336c;text-decoration:underline}
+#scSaid{width:100%;font-family:inherit;font-size:17px;border-radius:12px;border:3px solid #b9a6ff;padding:6px 8px;margin-top:6px;box-sizing:border-box;color:var(--ink)}
+.shSheet{display:flex;flex-direction:column;gap:8px}.shRow{border-top:2px dashed #e2d9ff;padding-top:6px}.shRow.ok{background:#f0fff6}.shRow.bad{background:#fff3f6}.shQ{font-size:17px;line-height:1.5}.shA{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.shA input,.shA textarea,.shA select{font-family:inherit;font-size:18px;padding:5px 8px;border-radius:10px;border:2px solid #b9a6ff;color:var(--ink);flex:1;min-width:90px}.shA textarea{width:100%;flex-basis:100%}.shRes{font-size:15px;margin-top:3px}.shRes b{color:#d6336c}
+#sc .qbox{margin-top:8px;background:#fff;color:var(--ink);border:3px solid #e2d9ff;border-radius:16px;padding:8px 10px}#sc .qrow.ok{color:#14713d}#sc .aiBetter{color:var(--ink)}#sc .scCard .small,#sc .qbox .small{color:#6a5a99}#sc .gtip{color:var(--ink)}#sc .aiCard{color:var(--ink)}#sc .qbox.good{border-color:#2fd17a}#sc .qbox.bad{border-color:#ff8fb0}#sc .btn.egg{margin-top:8px}
 </style>
 </head>
 <body>
@@ -374,7 +400,7 @@ html,body{background:#bfe4ff}
     <div class="hmG"><button class="btn buy" id="up"></button><button class="btn egg" id="egg"></button><button class="btn" id="dexBtn"></button><button class="btn buy" id="boardBtn">🏆<small>排行榜</small></button><button class="btn egg" id="teamBtn">👥<small>我的隊伍</small></button><button class="btn go hidden" id="repBtn">📊<small>學習報告</small></button></div>
     <div class="small hmF">💻 建議用筆電的 Chrome 或 Edge，其次 Android 平板、iPad。<br>試玩版・非官方：題目為原創練習題，與劍橋大學英語考評部無隸屬關係。<br><span class="credit">✨ 創作：Chris &amp; Ian　© 2026</span></div>
   </div>
-  <div id="hmBot"><button class="btn go" id="play">🗺️ 出發探險</button><button class="btn buy" id="storyBtn">📖<small>故事圖書館</small></button></div>
+  <div id="hmBot"><button class="btn go" id="play">🗺️ 出發探險</button><button class="btn buy" id="storyBtn">📖<small>故事圖書館</small></button><button class="btn egg hidden" id="scBtn">🏫<small>美語班</small></button></div>
 </div>
 
 <div id="map" class="hidden"><div class="topbar"><div class="logo" style="font-size:36px">ISLAND <span>MAP</span></div><button class="btn go back" id="mapBack">🏰 回基地</button></div><div class="small">選一座島出發，也可以直接點 3D 的島</div><div class="small" id="mapHint"></div><div class="small" id="mapOn"></div><div id="mapList"></div></div>
@@ -393,7 +419,7 @@ html,body{background:#bfe4ff}
 <div class="row" style="margin-top:6px"><button class="btn" id="cnCheckBtn">✔ 檢查</button><button class="btn go" id="cnDone">完成這篇 ▶</button></div>
 <button class="btn buy" id="cnGuide" style="width:100%;margin-top:8px">🧭 不會寫？一步一步引導我</button><div id="cnGd"></div>
 <button class="btn egg hidden" id="cnAiBtn" style="width:100%;margin-top:8px"></button><div id="cnRes"></div><div id="cnAi"></div></div>
-<div id="sl" class="hidden"><div id="slIn"></div></div><div id="sb" class="hidden"></div>
+<div id="sl" class="hidden"><div id="slIn"></div></div><div id="sc" class="hidden"><div id="scIn"></div></div><div id="sb" class="hidden"></div>
 <div id="rd" class="hidden"><div id="rdTag"></div><div id="rdQ"></div><button class="btn" id="rdPlay"></button><div id="rdForm"></div><button class="btn go" id="rdCheck">✔ 檢查表格</button><div id="rdTr" class="hidden"></div></div>
 <div id="pt" class="hidden"><div id="ptTag"></div><div id="ptQ"></div><button class="btn" id="ptPlay"></button><div id="ptPal"></div><div id="ptObj"></div><div id="ptWrite" class="hidden"><input id="ptIn" maxlength="14" autocomplete="off" placeholder="把聽到的字打在這裡"><button class="btn go" id="ptOk">✔ 寫上去</button></div><div id="ptTr" class="hidden"></div></div>
 <div id="pz" class="hidden"><div id="pzTag"></div><div id="pzQ"></div><button class="btn" id="pzPlay"></button><div class="small" style="margin-top:6px">名字：</div><div id="pzNames"></div><div class="small">人：</div><div id="pzPeople"></div><div id="pzTr" class="hidden"></div></div>
@@ -708,7 +734,7 @@ function renderHome(){
   const fe = +D.freeEgg || 0; $('#egg').innerHTML = fe ? `🎁<small>免費扭蛋 ${fe} 次</small>` : `🥚<small>扭蛋 🪙 ${GACHA}</small>`; $('#egg').classList.toggle('pulse', fe > 0); $('#egg').disabled = (!fe && D.coins < GACHA) || G.eggT > 0;
   $('#streakTag').innerHTML = dailyTag();
   $('#who').textContent = SESSION ? (SESSION.guest ? '🎮 試玩帳號（只存在這台電腦）' : '👤 ' + SESSION.user) : '';
-  $('#dexBtn').innerHTML = `📕<small>夥伴圖鑑 ${PETS.filter(x => D.pets[x[0]]).length}/${PETS.length}</small>`; hmTab(); $('#hmTabs [data-t=rp]').classList.toggle('dot', rwList().some(x => !x.done && rwStat(x).ok)); $('#hmTabs [data-t=goal]').classList.toggle('dot', /goalnew/.test($('#goalBox').innerHTML));
+  $('#dexBtn').innerHTML = `📕<small>夥伴圖鑑 ${PETS.filter(x => D.pets[x[0]]).length}/${PETS.length}</small>`; hmTab(); $('#hmTabs [data-t=rp]').classList.toggle('dot', rwList().some(x => !x.done && rwStat(x).ok)); $('#hmTabs [data-t=goal]').classList.toggle('dot', /goalnew/.test($('#goalBox').innerHTML)); scBtnDraw();
 }
 let hmNow = 'goal'; try { hmNow = localStorage.getItem('fa_tab') || 'goal'; } catch (e) {}
 function hmTab(t){ if (t) { hmNow = t; try { localStorage.setItem('fa_tab', t); } catch (e) {} } if (!$(`.hmP[data-p="${hmNow}"]`)) hmNow = 'goal'; document.querySelectorAll('.hmP').forEach(p => p.classList.toggle('on', p.dataset.p === hmNow)); document.querySelectorAll('#hmTabs button').forEach(b => { b.classList.toggle('on', b.dataset.t === hmNow); b.onclick = () => { SFX.click(); hmTab(b.dataset.t); }; }); }
@@ -847,7 +873,7 @@ function update(dt){
   // 扭蛋動畫
   if (G.eggT > 0) { G.eggT -= dt; egg.position.y = 2.2; egg.rotation.z = Math.sin(G.time*38)*.32*(1.6-G.eggT); spot.intensity = 3+Math.sin(G.time*20)*1.6; if (G.eggT <= 0) { G.eggT = 0; revealEgg(); } }
   lifeT.value = G.time; updateFx(dt); if (![mapS, plazaS, paintS, radioS, cinS, spS, vcS].includes(active) && camera.view && camera.view.enabled) camera.clearViewOffset();
-  if (active === scene) updateCamera(dt); else if (active === mapS) mapUpdate(dt); else if (active === avS) wardUpdate(dt); else if (active === boardS) boardUpdate(dt); else if (active === wordS) villageUpdate(dt); else if (active === teamS) teamUpdate(dt); else if (active === plazaS) plazaUpdate(dt); else if (active === paintS) paintUpdate(dt); else if (active === radioS) radioUpdate(dt); else if (active === cinS) cinemaUpdate(dt); else if (active === spS) stationUpdate(dt); else if (active === vcS) volcanoUpdate(dt); else if (active === stS) storyUpdate(dt); else portalUpdate(dt);
+  if (active === scene) updateCamera(dt); else if (active === mapS) mapUpdate(dt); else if (active === avS) wardUpdate(dt); else if (active === boardS) boardUpdate(dt); else if (active === wordS) villageUpdate(dt); else if (active === teamS) teamUpdate(dt); else if (active === plazaS) plazaUpdate(dt); else if (active === paintS) paintUpdate(dt); else if (active === radioS) radioUpdate(dt); else if (active === cinS) cinemaUpdate(dt); else if (active === spS) stationUpdate(dt); else if (active === vcS) volcanoUpdate(dt); else if (active === stS) storyUpdate(dt); else if (active === scS) schoolUpdate(dt); else portalUpdate(dt);
   { const f = SCENE_LIFE.get(active); if (f) f(dt); } camLife(dt);
 }
 const dyingList = [];
@@ -1206,7 +1232,7 @@ function setSession(s){ SESSION = s; try { s ? localStorage.setItem(SESS_KEY, JS
 
 /* ---------- 登入畫面 ---------- */
 let regMode = false, needCode = false;
-function hideAll(){ if (window.SP_STOP) window.SP_STOP(); ['#home','#map','#hud','#q','#lq','#pz','#pt','#rd','#cn','#sp','#vc','#sl','#sb','#radar','#ward','#auth','#board','#wv','#wvUnits','#team'].forEach(s => $(s).classList.add('hidden')); $('#fever').classList.remove('on'); closeModal(); }
+function hideAll(){ if (window.SP_STOP) window.SP_STOP(); ['#home','#map','#hud','#q','#lq','#pz','#pt','#rd','#cn','#sp','#vc','#sl','#sb','#radar','#ward','#auth','#board','#wv','#wvUnits','#team','#sc'].forEach(s => $(s).classList.add('hidden')); if (window.scMicStop) scMicStop(); $('#fever').classList.remove('on'); closeModal(); }
 function showAuth(){
   hideAll(); G.mode = 'auth'; G.locked = true; active = scene; $('#auth').classList.remove('hidden'); setRegMode(false); showPass(false);
   try { if (!$('#aUser').value) $('#aUser').value = localStorage.getItem('fa_lastuser') || ''; } catch (e) {}
@@ -1277,7 +1303,7 @@ async function submitAuth(){
   $('#aGo').disabled = false;
 }
 function guest(){ setSession({ user:'試玩', guest:true }); let isNew = true; try { isNew = !localStorage.getItem(userKey()); } catch (e) {} applyProgress(null); enterGame(isNew); }
-function enterGame(isNew){ if (window.FA_SAVE_MS) syncWords(); else setTimeout(syncWords, 3000 + Math.random() * 9000); TRIAL.clear(); if (SESSION && !SESSION.guest && API_URL) { setTimeout(() => teamCall('get'), 1500); api('ai', { token:SESSION.token, op:'info' }).then(d => setTrial(d && d.trial)).catch(() => {}); } hideAll(); refreshAvatars(); buildBase(); buildPet(); if (isNew) openWardrobe(true); else goHome(); }
+function enterGame(isNew){ scLoad(); if (window.FA_SAVE_MS) syncWords(); else setTimeout(syncWords, 3000 + Math.random() * 9000); TRIAL.clear(); if (SESSION && !SESSION.guest && API_URL) { setTimeout(() => teamCall('get'), 1500); api('ai', { token:SESSION.token, op:'info' }).then(d => setTrial(d && d.trial)).catch(() => {}); } hideAll(); refreshAvatars(); buildBase(); buildPet(); if (isNew) openWardrobe(true); else goHome(); }
 function logout(force){
   const go = async () => {
     if (!force) { closeModal(); toast('☁️ 儲存進度中…', 4000); for (let i = 0; i < 40 && NET.busy; i++) await new Promise(r => setTimeout(r, 150)); await push(); if (SESSION && !SESSION.guest && API_URL) api('online', { token:SESSION.token, bye:1 }).catch(() => {}); } else push();
@@ -3422,6 +3448,408 @@ async function checkVersion(){
     const b = document.createElement('button'); b.id = 'newVer'; b.textContent = '✨ 遊戲有新版本！點這裡更新'; b.onclick = () => { push(); setTimeout(() => location.replace(location.pathname + '?v=' + Date.now()), 900); }; document.body.append(b); } catch (e) {}
 }
 setInterval(() => { const b = $('#newVer'), ok = G.mode === 'home' || G.mode === 'map' || G.mode === 'auth'; if (b) b.style.display = ok ? '' : 'none'; if (ok && document.visibilityState === 'visible') checkVersion(); }, 4000);   // 只在主畫面、地圖提醒，不會打斷答題
+/* ================= 🏫 美語班：補習班考試特訓 =================
+ * 題目放在後台（Code.gs 的 SCHOOL_SETS，不在網頁裡），只開放給 Players 分頁 T 欄「美語班」填「開放」的帳號。
+ * 進度存在 D.sc：i＝每題 [熟練 0～4, 下次複習的日子, 錯幾次]、best＝模擬考最高分、ex＝每次模擬考 [日期, 分數]、o＝口說／朗讀最好幾顆星、rp＝每天領過幾次獎勵點。
+ * 不算進劍橋練習盾牌、解鎖經驗，也沒有離開罰金。
+ */
+const SC = { sets:[], set:null, ai:null, mode:'', list:[], i:-1, it:null, ok:0, n:0, earned:0, done:false, again:{}, wrong:[], step:0, picked:[], busy:false, rec:null, listening:false, oral:null, stars:[], bossHp:1, hit:0 };
+const scDay = () => Math.floor((Date.now() + 8 * 3600e3) / 864e5);
+const scDate = () => new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
+function scD(){ D.sc = Object.assign({ i:{}, best:{}, ex:{}, o:{}, rp:{}, sh:{} }, D.sc); ['i','best','ex','o','rp','sh'].forEach(k => { if (!D.sc[k] || typeof D.sc[k] !== 'object') D.sc[k] = {}; }); return D.sc; }
+const scRec = id => scD().i[id] || [0, 0, 0];
+const scNorm = s => String(s || '').replace(/[’‘`´]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, ' ').trim();
+const scWord = s => scNorm(s).toLowerCase().replace(/[.!?,]+$/, '').trim();
+const scWords = s => String(s || '').toLowerCase().match(/[a-z0-9']+/g) || [];
+const SC_IRR = ['was','were','went','did','had','made','gave','took','saw','came','got','ate','drank','wore','ran','swam','rode','wrote','read','told','said','found','bought','brought','thought','felt','left','kept','slept','sat','stood','won','lost','broke','fell','flew','grew','knew','threw','drew','sang','began','became','met','paid','put','cut','hurt','spent','sent','built','taught','caught','fought','heard','held','hid','led','lit','meant','sold','spoke','stole','woke','forgot','understood','helped'];
+const SC_SEC = { V:['📚','Vocabulary'], G:['✏️','Grammar'], S:['🔤','Spelling'] };
+const SC_RULE = { 6:'動作動詞＋時態', 12:'改成進行式', 21:'縮寫和括號', 24:'複數名詞', 26:'連綴動詞', 10:'不發音的字母', 17:'押韻、軟音 c／g', 18:'軟音 c／g 字義', 25:'複數字義、類比' };
+
+/* ---------- 3D：美語教室＋期末魔王（一本會動的大書） ---------- */
+const scS = new THREE.Scene(); scS.background = new THREE.Color(0xbfe8ff);
+scS.add(new THREE.HemisphereLight(0xffffff, 0xd8c0ff, .75)); { const l = new THREE.DirectionalLight(0xfff4dd, .6); l.position.set(6,16,14); scS.add(l); }
+{ const fl = M(cyl(16,15,1.2,48), 0xf0cf9a); fl.position.y = -.6; scS.add(fl);
+  const bd = M(box(14,5.6,.5), 0x2f8f5a); bd.position.set(0,5.4,-9); scS.add(bd); const fr = M(box(14.8,.5,.7), 0xc98a4b); fr.position.set(0,2.5,-8.8); scS.add(fr);
+  SC.board = canvasSprite(1024, 256); SC.board.scale.set(12, 3, 1); SC.board.position.set(0, 5.6, -8.5); scS.add(SC.board);
+  [-10, 10].forEach((x, i) => { const sh = M(box(3,6,1.4), 0xb07a4a); sh.position.set(x,3,-6); scS.add(sh); for (let k = 0; k < 3; k++) for (let j = 0; j < 4; j++) { const b = M(box(.5,1.2,.9), [0xff6b8b,0x5cc8ff,0xffd23f,0x7be08a][(j + k + i) % 4], { ol:false }); b.position.set(x - 1 + j * .65, 1.3 + k * 1.8, -5.6); scS.add(b); } });
+  [-7, 7].forEach(x => { const t = M(box(3,.3,2), 0xd9a066); t.position.set(x,1.6,-4.5); scS.add(t); [-1.2,1.2].forEach(d => { const lg = M(box(.25,1.6,.25), 0x8a5a3b); lg.position.set(x + d,.8,-4.5); scS.add(lg); }); });
+  const bs = SC.boss = new THREE.Group(); const cv = M(box(3.6,4.4,.5), 0x7a55ee); cv.position.set(0,2.6,-.35); bs.add(cv); const pg = M(box(3.3,4.1,.6), 0xfffaf0); pg.position.set(0,2.6,0); bs.add(pg);
+  const cv2 = M(box(3.6,4.4,.3), 0x9b72ff); cv2.position.set(0,2.6,.45); bs.add(cv2); SC.bossFace = new THREE.Group(); bs.add(SC.bossFace);
+  [-.75,.75].forEach(d => { const e = M(ball(.42), 0xffffff); e.position.set(d,3.4,.7); SC.bossFace.add(e); const p = M(ball(.2), 0x2a1a4a, { ol:false }); p.position.set(d,3.35,1.05); SC.bossFace.add(p); });
+  const mo = M(box(1.6,.5,.2), 0xd6336c); mo.position.set(0,2.2,.65); SC.bossFace.add(mo); [-.45,0,.45].forEach(d => { const t = M(box(.28,.22,.1), 0xffffff, { ol:false }); t.position.set(d,2.4,.78); SC.bossFace.add(t); });
+  [-1,1].forEach(d => { const a = M(cyl(.18,.18,1.6,8), 0x7a55ee); a.position.set(d * 2.1,2.4,.2); a.rotation.z = d * .9; bs.add(a); });
+  const tag = canvasSprite(512, 128); drawSprite(tag, '期末魔王', { bg:'#d6336c', size:64 }); tag.scale.set(3.2,.8,1); tag.position.set(0,5.5,0); bs.add(tag);
+  bs.position.set(5,0,0); scS.add(bs); }
+const scKid = makeWalker(scS, .95);
+// 🖍️ 塗塗：原創的塗鴉火柴人（美語班小幫手）。答對跳舞、連對轉圈、答錯滑倒再爬起來
+const DD = { g:new THREE.Group(), act:'idle', t:0 };
+{ const g = DD.g, C = 0x8fe3ff, ink = 0x2a1a4a, body = M(ball(1), C); body.scale.set(.8, 1.1, .42); body.position.y = 2.35; g.add(body);
+  [-.3,.3].forEach(d => { const e = M(ball(.13), ink, { ol:false }); e.position.set(d, 2.65, .4); g.add(e); });
+  const sm = M(new THREE.TorusGeometry(.26, .06, 6, 16, Math.PI), ink, { ol:false }); sm.position.set(0, 2.38, .41); sm.rotation.z = Math.PI; g.add(sm);
+  [-.42,.42].forEach(d => { const c = M(ball(.1), 0xff9fc0, { ol:false }); c.position.set(d * 1.25, 2.4, .36); g.add(c); });
+  const ant = M(new THREE.TorusGeometry(.22, .06, 6, 16), 0xffd23f); ant.position.set(.15, 3.65, 0); g.add(ant); const st = M(cyl(.05,.05,.5,6), ink, { ol:false }); st.position.set(.08, 3.35, 0); st.rotation.z = -.3; g.add(st);
+  const limb = (x, y, len) => { const pv = new THREE.Group(); pv.position.set(x, y, 0); const c = M(cyl(.11, .11, len, 8), C); c.position.y = -len / 2; pv.add(c); const h = M(ball(.17), C); h.position.y = -len; pv.add(h); g.add(pv); return pv; };
+  DD.arms = [limb(-.72, 2.55, 1.1), limb(.72, 2.55, 1.1)]; DD.legs = [limb(-.32, 1.35, 1.3), limb(.32, 1.35, 1.3)];
+  const tag = canvasSprite(256, 96); drawSprite(tag, '塗塗', { bg:'#2fb7e8', size:56 }); tag.scale.set(1.5, .56, 1); tag.position.set(0, 4.35, 0); g.add(tag);
+  g.position.set(-1.6, 0, 1.6); g.scale.setScalar(.85); scS.add(g); }
+function ddDo(a){ DD.act = a; DD.t = 0; }
+function ddUpdate(dt){
+  const g = DD.g, e = DD.t += dt, t = G.time, a = DD.act, [la, ra] = DD.arms, [ll, rl] = DD.legs;
+  if (a === 'dance' && e > 1.4 || a === 'spin' && e > 1.6 || a === 'flop' && e > 1.6) { DD.act = 'idle'; }
+  g.rotation.set(0, Math.sin(t * .8) * .25, 0); g.position.y = 0;
+  if (DD.act === 'idle') { g.position.y = Math.abs(Math.sin(t * 2.2)) * .12; la.rotation.z = -.5 + Math.sin(t * 2.2) * .25; ra.rotation.z = .5 - Math.sin(t * 2.2 + 1) * .25; ll.rotation.z = rl.rotation.z = 0; }
+  else if (DD.act === 'dance') { g.position.y = Math.abs(Math.sin(e * 11)) * .9; la.rotation.z = -2.4 + Math.sin(e * 16) * .6; ra.rotation.z = 2.4 + Math.sin(e * 16 + 1.5) * .6; ll.rotation.z = Math.sin(e * 11) * .6; rl.rotation.z = -Math.sin(e * 11) * .6; g.rotation.y = Math.sin(e * 8) * .6; }
+  else if (DD.act === 'spin') { g.position.y = Math.sin(Math.min(1, e / 1.2) * Math.PI) * 1.6; g.rotation.y = e * 14; la.rotation.z = -2.8; ra.rotation.z = 2.8; ll.rotation.z = .5; rl.rotation.z = -.5; }
+  else { const k = e < .25 ? e / .25 : e < 1 ? 1 : Math.max(0, 1 - (e - 1) / .5); g.rotation.z = -1.45 * k; g.position.y = .35 * k; la.rotation.z = -1.2 * k - .3; ra.rotation.z = 1.2 * k + .3; ll.rotation.z = Math.sin(e * 30) * .5 * k; rl.rotation.z = -Math.sin(e * 30) * .5 * k; }
+}
+function scBoard(t){ drawSprite(SC.board, t, { size:110, color:'#ffffff' }); }
+function scShoot(ok){
+  const from = scKid.g.position.clone().add(new THREE.Vector3(.8, 2.6, 0)), to = SC.boss.position.clone().add(new THREE.Vector3(0, 2.8, .8));
+  ddDo(!ok ? 'flop' : G.combo >= 3 && G.combo % 3 === 0 ? 'spin' : 'dance'); if (!ok) { SC.boss.userData.laugh = .8; return; }
+  const m = M(ball(.32), 0xffd23f, { ol:false, emissive:0xffb000, emissiveIntensity:.8 }); m.position.copy(from); scS.add(m); SC.stars.push({ m, from, to, t:0 });
+}
+function schoolUpdate(dt){
+  fitView('#sc', [.3, 3.2, 0], 19, 10.5, .14); scKid.update(dt); ddUpdate(dt);
+  SC.stars = SC.stars.filter(s => { s.t += dt * 2.6; const e = Math.min(1, s.t); s.m.position.lerpVectors(s.from, s.to, e); s.m.position.y += Math.sin(e * Math.PI) * 1.6; if (e >= 1) { scS.remove(s.m); SC.hit = .4; burst(s.to, 22, [0xffd23f, 0xffffff, 0xff8fb8]); return false; } return true; });
+  const b = SC.boss, k = Math.max(.35, SC.bossHp); SC.hit = Math.max(0, SC.hit - dt); b.userData.laugh = Math.max(0, (b.userData.laugh || 0) - dt);
+  b.scale.setScalar(.75 + .35 * k); b.position.x = 5 + (SC.hit > 0 ? Math.sin(G.time * 60) * .18 : 0); b.position.y = Math.abs(Math.sin(G.time * (b.userData.laugh ? 9 : 1.6))) * (b.userData.laugh ? .5 : .15);
+  b.rotation.z = SC.bossHp <= 0 ? Math.min(1.4, (b.rotation.z || 0) + dt * 2) : Math.sin(G.time * 1.2) * .06; b.rotation.y = -.35 + Math.sin(G.time * .7) * .12;
+}
+
+/* ---------- 讀後台的題目（同一台裝置會暫存一份，打開比較快） ---------- */
+function scLoad(){
+  SC.sets = []; SC.ai = null; if (!SESSION || SESSION.guest) return;
+  try { const c = JSON.parse(localStorage.getItem('fa_sc_' + SESSION.user.toLowerCase()) || 'null'); if (c && c.sets) SC.sets = c.sets; } catch (e) {}
+  if (!API_URL) return; const tok = SESSION.token;
+  api('school', { token:tok, op:'get' }).then(d => { if (!SESSION || SESSION.token !== tok) return; SC.sets = d.sets || []; SC.ai = d.ai || null;
+    try { if (SC.sets.length) localStorage.setItem('fa_sc_' + SESSION.user.toLowerCase(), JSON.stringify({ sets:SC.sets })); else localStorage.removeItem('fa_sc_' + SESSION.user.toLowerCase()); } catch (e) {}
+    if (G.mode === 'home') renderHome(); }).catch(() => {});
+}
+const scDaysLeft = s => s && s.exam ? Math.ceil((Date.parse(s.exam + 'T00:00:00+08:00') - Date.now()) / 864e5) : null;
+function scBtnDraw(){ const b = $('#scBtn'); if (!b) return; const s = SC.sets[0]; b.classList.toggle('hidden', !s); $('#hmBot').classList.toggle('three', !!s); if (!s) return; const d = scDaysLeft(s); b.innerHTML = `🏫<small>${d != null && d >= 0 ? (d ? `倒數 ${d} 天` : '今天考試') : '美語班'}</small>`; }
+
+/* ---------- 選單 ---------- */
+function openSchool(){
+  const s = SC.set = SC.sets[0]; if (!s) return toast('美語班還沒開放喔');
+  SFX.click(); stStop && stStop(); hideAll(); active = scS; G.mode = 'school'; G.locked = true; scD(); scMicStop();
+  scKid.refresh(); scKid.place(-4.5, 0, 0, 1.1); SC.bossHp = 1; SC.boss.rotation.z = 0; scBoard(s.board || 'FINAL EXAM'); walkIn(scS, () => scKid.g.position, 1.2);
+  $('#sc').classList.remove('hidden'); scMenu();
+}
+function scMastered(items){ return items.filter(x => scRec(x.id)[0] >= 2).length; }
+function scMenu(){
+  const s = SC.set, I = s.items, d = scDaysLeft(s), best = scD().best[s.id], today = scDay();
+  const due = I.filter(x => { const r = scRec(x.id); return r[0] < 2 || r[1] <= today; }).length;
+  const grp = (sec, key, name) => { const g = I.filter(x => x.sec === sec && (sec === 'V' ? x.wk === key : x.pg === key)), m = scMastered(g), p = g.length ? Math.round(m / g.length * 100) : 0;
+    return `<button class="scSet${p >= 80 ? ' done' : ''}" data-sec="${sec}" data-key="${key}"><b>${name}</b><span>${m}/${g.length}</span><i style="width:${p}%"></i></button>`; };
+  const pages = sec => [...new Set(I.filter(x => x.sec === sec).map(x => x.pg))].sort((a, b) => a - b);
+  $('#scIn').innerHTML = `<div class="scTop"><button class="mini" id="scHome">⬅ 回基地</button><b>🏫 ${esc(s.name)}</b></div>
+    <div class="scCount">${d != null && d > 0 ? `📅 距離考試還有 <b>${d}</b> 天` : d === 0 ? '📅 <b>今天考試，加油！</b>' : '📅 考試結束了，可以繼續複習'}${s.when ? `（${esc(s.when)}）` : ''}</div>
+    <div class="scBig"><button class="btn go" id="scDaily">📝 今日特訓<small>12 題・還要練的有 ${due} 題</small></button><button class="btn egg" id="scExam">👾 期末模擬考<small>${(() => { const b = scD().sh || {}, n = Object.keys(b).length; return n ? `已考 ${n} 頁` : '整頁寫，跟紙本一樣'; })()}</small></button>
+    <button class="btn" id="scOral">🎤 口說練習<small>回答＋例子＋原因</small></button><button class="btn buy" id="scRead">📖 朗讀練習<small>大聲唸課文</small></button></div>
+    <div class="scH">${SC_SEC.V.join(' ')}</div><div class="scSets">${[1,2,3,4,5].map(w => grp('V', w, 'Week ' + w)).join('')}</div>
+    <div class="scH">${SC_SEC.G.join(' ')}</div><div class="scSets">${pages('G').map(p => grp('G', p, `p.${p} ${SC_RULE[p] || ''}`)).join('')}</div>
+    <div class="scH">${SC_SEC.S.join(' ')}</div><div class="scSets">${pages('S').map(p => grp('S', p, `p.${p} ${SC_RULE[p] || ''}`)).join('')}</div>
+    <div class="scNote">✍️ 外師提醒：寫字要工整，寫完再檢查一次<b>大寫、句點、拼字</b>。<br>📄 每天選 3 個今天練的句子，<b>寫在紙上</b>給爸媽簽名。</div>`;
+  $('#scHome').onclick = goHome; $('#scDaily').onclick = () => scStart('daily'); $('#scExam').onclick = scSheetMenu; $('#scOral').onclick = scOralMenu; $('#scRead').onclick = scReadMenu;
+  document.querySelectorAll('#scIn .scSet').forEach(b => b.onclick = () => scStart('set', b.dataset.sec, +b.dataset.key));
+}
+
+/* ---------- 出題 ---------- */
+function scPick(pool, n){
+  const today = scDay(), w = x => { const r = scRec(x.id); return (r[1] <= today ? 3 : 0) + (r[0] < 2 ? 2 : 0) + (r[2] ? 1 : 0) + Math.random() * 1.5 - r[0] * .3; };
+  return pool.slice().sort((a, b) => w(b) - w(a)).slice(0, n);
+}
+function scStart(mode, sec, key){
+  const I = SC.set.items; let list;
+  if (mode === 'exam') { const take = (f, n) => shuffle(I.filter(f)).slice(0, n);
+    list = [].concat(take(x => x.sec === 'V' && x.t === 'voc', 9), take(x => x.sec === 'V' && x.t === 'sen' && !x.mine, 1), take(x => x.sec === 'G', 8), take(x => x.sec === 'S' && x.t !== 'ord', 7)); }
+  else if (mode === 'set') list = scPick(I.filter(x => x.sec === sec && (sec === 'V' ? x.wk === key : x.pg === key)), 10);
+  else { const used = {}; list = []; ['V','V','V','V','V','G','G','G','G','S','S','S'].forEach(s => { const x = scPick(I.filter(y => y.sec === s && !used[y.id] && !y.mine), 1)[0]; if (x) { used[x.id] = 1; list.push(x); } }); list = shuffle(list); }
+  Object.assign(SC, { mode, list, i:-1, ok:0, n:0, earned:0, again:{}, wrong:[], bossHp:1 }); SC.boss.rotation.z = 0; G.combo = 0;
+  scNext();
+}
+function scNext(){
+  if (G.mode !== 'school') return; SC.i++; if (SC.i >= SC.list.length) return scEnd();
+  const it = SC.it = SC.list[SC.i], exam = SC.mode === 'exam', r = scRec(it.id), typeIt = exam || r[0] >= 1 || it.t !== 'voc';
+  SC.step = 0; SC.picked = []; SC.done = false; SC.senTry = 0; G.locked = false;
+  const head = `<div class="scTop"><button class="mini" id="scBack">⬅ 回美語班</button><b>${exam ? '👾 期末模擬考' : SC.mode === 'daily' ? '📝 今日特訓' : '📚 練習'}</b><span class="scProg">${SC.i + 1}/${SC.list.length}　🪙 ${SC.earned}${G.combo > 1 ? '　🔥' + G.combo : ''}</span></div>
+    <div class="scHp"><i style="width:${Math.round(SC.bossHp * 100)}%"></i><span>期末魔王</span></div>
+    <div class="scTag">${SC_SEC[it.sec][0]} ${it.sec === 'V' ? 'Week ' + it.wk : 'p.' + it.pg}${it.rule ? '・' + esc(it.rule) : ''}${it.src === 'own' ? '' : '・作業本'}</div>`;
+  let body = '';
+  const sayBtn = t => `<button class="mini scSay" data-say="${esc(t)}">🔊</button>`;
+  if (it.t === 'voc') body = `<div class="scQ">${scBlank(it.q)} ${sayBtn(it.q)}</div><div class="scBox">${it.box.map(w => `<button class="scW${typeIt ? ' ro' : ''}" data-w="${esc(w)}">${esc(w)}</button>`).join('')}</div>` + (typeIt ? scInput('寫出單字') : '<div class="small">點一下框框裡的字（答對後，下次要自己拼）</div>');
+  else if (it.t === 'ty') body = `<div class="scQ">${scBlank(it.q.replace(/\[(.+?)\]/, '<u>$1</u>'), 1)} ${it.say ? sayBtn(it.say) : ''}</div><div class="small">${it.rule === '縮寫' ? '把底線的字寫成縮寫' : it.rule === '複數' ? '寫出複數' : '寫出完整的字'}</div>` + scInput('');
+  else if (it.t === 'rw') body = `<div class="scQ">${esc(it.q)} ${sayBtn(it.q)}</div><div class="small">${it.rule === '加括號' ? '在需要的地方加上括號 ( )，寫出整句' : '改成進行式（am／is／are＋ing），寫出整句'}</div>` + scInput('寫出整個句子', 1);
+  else if (it.t === 'verb' || it.t === 'tap') body = `<div class="small">${it.t === 'verb' ? '① 點出句子裡的<b>動作動詞</b>' : '點出句子裡的<b>連綴動詞</b>（linking verb）'}</div><div class="scToks">${it.q.split(' ').map((w, i) => `<button class="scTok" data-i="${i}">${esc(w)}</button>`).join('')}</div><div id="scStep2"></div>`;
+  else if (it.t === 'ch') body = `<div class="scQ">${esc(it.q)} ${it.say ? sayBtn(it.say) : ''}</div><div class="scOpts">${shuffle(it.o).map(o => `<button class="btn scO" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
+  else if (it.t === 'ord') body = `<div class="scQ">${esc(it.q)}</div><div class="scLine" id="scLine"></div><div class="scBox">${shuffle(it.o).map(w => `<button class="scW" data-w="${esc(w)}">${esc(w)}</button>`).join('')}</div><button class="mini" id="scOrdClr">↩️ 重排</button>`;
+  else if (it.t === 'sen') body = `<div class="scQ">${it.q ? esc(it.q) + ' …' : `用 <b>${esc(it.word)}</b> 自己造一個句子`}</div><div class="small">${it.q ? `接著寫完這個句子，要用到 <b>${esc(it.word)}</b>` : '開頭大寫、最後加句點，至少 6 個字'}</div>` + scInput(it.q ? '接著寫…' : 'Write your sentence.', 1) + `<div id="scAiS"></div>`;
+  $('#scIn').innerHTML = head + `<div class="scCard">${body}</div><div id="scRes"></div><div class="row" id="scNextRow" style="display:none"><button class="btn go" id="scNx">下一題 ▶</button></div>`;
+  $('#scBack').onclick = () => { if (SC.n && SC.mode === 'exam' && !confirm('模擬考還沒寫完，確定要離開嗎？（這次不算分）')) return; scMenu(); };
+  document.querySelectorAll('#scIn .scSay').forEach(b => b.onclick = () => speak(b.dataset.say));
+  if (it.t === 'voc' && !typeIt) document.querySelectorAll('#scIn .scW').forEach(b => b.onclick = () => scAnswer(b.dataset.w));
+  if (it.t === 'ch') document.querySelectorAll('#scIn .scO').forEach(b => b.onclick = () => scAnswer(b.dataset.o));
+  if (it.t === 'verb' || it.t === 'tap') document.querySelectorAll('#scIn .scTok').forEach(b => b.onclick = () => scTap(b));
+  if (it.t === 'ord') { document.querySelectorAll('#scIn .scW').forEach(b => b.onclick = () => { if (SC.done) return; b.classList.add('hidden'); SC.picked.push(b.dataset.w); $('#scLine').textContent = SC.picked.join(' → '); if (SC.picked.length === it.o.length) scAnswer(SC.picked); }); $('#scOrdClr').onclick = () => { if (SC.done) return; SC.picked = []; $('#scLine').textContent = ''; document.querySelectorAll('#scIn .scW').forEach(b => b.classList.remove('hidden')); }; }
+  const inp = $('#scInp'); if (inp) { inp.onpaste = e => e.preventDefault(); inp.ondrop = e => e.preventDefault(); inp.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); scSubmit(); } }; $('#scGo').onclick = scSubmit; setTimeout(() => { try { inp.focus({ preventScroll:true }); } catch (e) {} }, 50); }
+  $('#scNx').onclick = scNext; scHint();
+}
+function scBlank(q, html){ const t = html ? q : esc(q); return t.replace(/_{3,}/g, '<span class="scBl">______</span>'); }
+function scInput(ph, wide){ return `<div class="scInRow">${wide ? `<textarea id="scInp" rows="2" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="${esc(ph)}"></textarea>` : `<input id="scInp" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="${esc(ph)}">`}<button class="btn go" id="scGo">檢查</button></div>`; }
+function scHint(){ const it = SC.it; if (SC.mode === 'exam') return; if (it.t === 'sen' && !it.q) { /* 自己造句：先給一個開頭 */ } }
+function scTap(b){
+  const it = SC.it; if (SC.done) return; const w = b.textContent.replace(/[.,!?]+$/, '');
+  if (SC.step === 0) {
+    if (w.toLowerCase() === 'will' && it.t === 'verb') return toast('will 是幫手（helping verb），點它後面真正的動作！', 2600);
+    document.querySelectorAll('#scIn .scTok').forEach(x => x.classList.remove('on')); b.classList.add('on');
+    if (it.t === 'tap') return scAnswer(w);
+    if (w.toLowerCase() !== it.v.toLowerCase()) return scAnswer(w);
+    SC.step = 1; b.classList.add('ok'); $('#scStep2').innerHTML = `<div class="small" style="margin-top:8px">② <b>${esc(w)}</b> 是什麼時態？</div><div class="scOpts">${it.o.map(o => `<button class="btn scO" data-o="${o}">${o}</button>`).join('')}</div>`;
+    document.querySelectorAll('#scStep2 .scO').forEach(x => x.onclick = () => scAnswer(x.dataset.o));
+  }
+}
+function scSubmit(){
+  const it = SC.it, v = $('#scInp') ? $('#scInp').value : ''; if (SC.done) return; if (!scNorm(v)) return toast('先寫答案喔！');
+  if (it.t === 'sen') return scSen(v);
+  scAnswer(v);
+}
+function scIsRight(it, v){
+  if (it.t === 'rw') { const a = scNorm(v), ok = it.a.some(x => scNorm(x) === a); if (ok) return [true];
+    const loose = s => scNorm(s).toLowerCase().replace(/[^a-z0-9' ]/g, '').replace(/\s+/g, ' ').trim();
+    return [false, it.a.some(x => loose(x) === loose(a)) ? '字都對了！再檢查<b>大寫、標點、括號</b>。' : '']; }
+  if (it.t === 'ord') return [v.join('|') === it.a.join('|')];
+  if (it.t === 'verb' && SC.step === 0) return [false, `動作動詞是 <b>${esc(it.v)}</b>，不是 ${esc(v)}`];
+  const a = scWord(v), ok = it.a.some(x => scWord(x) === a);
+  if (!ok && it.a.some(x => scWord(x).replace(/'/g, '') === a.replace(/'/g, ''))) return [false, '撇號 \' 要寫出來喔！'];
+  if (!ok && (it.t === 'voc' || it.t === 'ty') && a && it.a.some(x => scLev(a, scWord(x)) <= 2)) return [false, '差一點點，拼字再檢查一次！'];
+  return [ok];
+}
+function scLev(a, b){ const d = Array.from({ length:a.length + 1 }, (_, i) => [i]); for (let j = 1; j <= b.length; j++) d[0][j] = j; for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i-1][j] + 1, d[i][j-1] + 1, d[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1)); return d[a.length][b.length]; }
+function scAnswer(v, forced){
+  const it = SC.it; if (SC.done || G.mode !== 'school') return;
+  const [ok, why] = forced || scIsRight(it, v), exam = SC.mode === 'exam'; SC.done = true; G.locked = true; SC.n++;
+  const r = scRec(it.id).slice(), today = scDay();
+  if (ok) { r[0] = Math.min(4, r[0] + 1); r[1] = today + [0, 1, 1, 2, 4][r[0]]; } else { r[0] = 0; r[1] = today; r[2]++; }
+  scD().i[it.id] = r; NET.logs.push({ t:Date.now(), island:'美語班', qid:it.id, ok:!!ok, detail:String(Array.isArray(v) ? v.join(' ') : v).slice(0, 120) });
+  if (ok) { SC.ok++; G.combo++; const g = Math.round(coinGain() / 2); D.coins += g; SC.earned += g; SFX.coin(G.combo); scKid.jump = .6; scShoot(true); }
+  else { G.combo = 0; SFX.hurt(); scShoot(false); SC.wrong.push(it); if (!exam && !SC.again[it.id] && SC.list.length - SC.i > 1) { SC.again[it.id] = 1; SC.list.splice(Math.min(SC.list.length, SC.i + 3), 0, it); } }
+  SC.bossHp = Math.max(0, 1 - SC.ok / Math.max(1, SC.list.length - Object.keys(SC.again).length)); save();
+  const ans = it.t === 'verb' ? `${it.v}（${it.a[0]}）` : it.t === 'tap' ? it.v : it.t === 'ord' ? it.a.join(' → ') : it.a[0];
+  document.querySelectorAll('#scIn .scW,#scIn .scO,#scIn .scTok').forEach(b => { const t = (b.dataset.w || b.dataset.o || b.textContent).replace(/[.,!?]+$/, ''); if (it.a.includes(t) || t === it.v) b.classList.add('ok'); });
+  $('#scRes').innerHTML = exam ? `<div class="qbox"><b>${ok ? '✅' : '❌'}</b> 已作答，考完再一起看答案</div>`
+    : `<div class="qbox ${ok ? 'good' : 'bad'}"><b>${ok ? '🎉 答對了！' : '❌ 正確答案：' + esc(ans)}</b>${why ? `<div>${why}</div>` : ''}<div class="small">${esc(it.zh || '')}</div>${!ok && SC.again[it.id] && SC.list.indexOf(it) > SC.i ? '<div class="small">💪 等一下會再考一次這題</div>' : ''}</div>`;
+  $('#scNextRow').style.display = ''; $('#scNx').textContent = SC.i + 1 < SC.list.length ? '下一題 ▶' : '看結果 ▶'; $('#scNx').focus({ preventScroll:true });
+  const pr = document.querySelector('#scIn .scProg'); if (pr) pr.textContent = `${SC.i + 1}/${SC.list.length}　🪙 ${SC.earned}${G.combo > 1 ? '　🔥' + G.combo : ''}`; const hp = document.querySelector('#scIn .scHp i'); if (hp) hp.style.width = Math.round(SC.bossHp * 100) + '%';
+}
+/* 造句：免費自動檢查（有沒有用到單字、大寫、句點、夠長），有開放 AI 老師的可以再請 AI 看文法 */
+function scSenCheck(it, v){
+  const full = scNorm((it.q ? it.q + ' ' : '') + v), w = scWords(full), mine = scWords(v);
+  const rows = [
+    [it.a.some(f => mine.includes(f.toLowerCase())), `用到 ${it.word}`],
+    [/^[A-Z]/.test(full), '第一個字母大寫'],
+    [/[.!?]["')]?$/.test(full), '句子最後有句點 .'],
+    [!/(^|\s)i(\s|'|$)/.test(full), '「I（我）」要大寫'],
+    [w.length >= 6 && mine.length >= (it.q ? 2 : 6), it.q ? '把句子寫完整' : '至少 6 個字'],
+  ];
+  return rows;
+}
+function scSen(v){
+  const it = SC.it, rows = scSenCheck(it, v), ok = rows.every(r => r[0]);
+  if (!ok && !SC.senTry && SC.mode !== 'exam') { SC.senTry = 1; SFX.hurt(); $('#scRes').innerHTML = `<div class="qbox">${rows.map(r => `<div class="qrow ${r[0] ? 'ok' : ''}">${r[0] ? '✅' : '⬜'} ${r[1]}</div>`).join('')}<div class="gtip">修改一下，再按「檢查」！</div></div>`; return; }
+  SC.senTry = 0; scAnswer(v, [ok, rows.map(r => `${r[0] ? '✅' : '⬜'} ${r[1]}`).join('<br>')]);
+  if (SC.mode !== 'exam') { const ex = it.ex || ''; $('#scRes').insertAdjacentHTML('beforeend', scAiOn() ? `<button class="btn egg" id="scAiSen">🤖 請 AI 老師看看我的句子</button>` : ''); if ($('#scAiSen')) $('#scAiSen').onclick = () => scAiSen(v); }
+}
+const scAiOn = () => !!(SC.ai && SC.ai.on);
+async function scAiSen(v){
+  if (SC.busy) return; SC.busy = true; const b = $('#scAiSen'); if (b) { b.disabled = true; b.textContent = '🤖 AI 老師正在看…'; }
+  try { const it = SC.it, d = await api('school', { token:SESSION.token, op:'sent', word:it.word, start:it.q || '', text:v }); const f = d.fb || {};
+    $('#scAiS').innerHTML = `<div class="aiCard"><b>🤖 AI 老師</b><div>${f.ok ? '✅ ' : '✏️ '}${esc(f.praise || '')}</div>${(f.fixes || []).map(x => `<div class="aiFix"><s>${esc(x.wrong)}</s> → <b>${esc(x.right)}</b><div class="small">${esc(x.why)}</div></div>`).join('')}${f.better ? `<div class="aiBetter">✍️ 可以這樣寫：<br>${esc(f.better)} <button class="mini" id="scBetSay">🔊</button></div>` : ''}</div>`;
+    if (f.better) $('#scBetSay').onclick = () => speak(f.better); if (b) b.remove();
+  } catch (e) { $('#scAiS').innerHTML = `<div class="gtip">${esc(e.message === 'NOAPI' ? '目前不能連到 AI 老師' : e.message)}</div>`; if (b) { b.disabled = false; b.textContent = '🤖 請 AI 老師看看我的句子'; } }
+  SC.busy = false;
+}
+function scEnd(){
+  G.locked = true; const s = SC.set, exam = SC.mode === 'exam', total = SC.list.length - Object.keys(SC.again).length, score = Math.round(SC.ok / Math.max(1, SC.list.length) * 100);
+  SC.bossHp = 0; SFX.win(); const sd = scD(), day = scDate();
+  let msg = '';
+  if (exam) { sd.ex[s.id] = (sd.ex[s.id] || []).concat([[day, score]]).slice(-30); if (sd.best[s.id] == null || score > sd.best[s.id]) { sd.best[s.id] = score; msg = '🏆 新的最高分！'; } if (score >= 90) addRp(3, '期末模擬考 90 分以上', 'scx' + s.id + day); }
+  else { const n = sd.rp[day] || 0; if (SC.ok >= Math.ceil(total * .7) && n < 3) { sd.rp = { [day]:n + 1 }; addRp(1, '美語班練習'); } }
+  const bonus = exam ? Math.round(score / 2) : SC.ok >= total ? 20 : 0; D.coins += bonus; SC.earned += bonus; save();
+  const wrongs = [...new Map(SC.wrong.map(x => [x.id, x])).values()];
+  $('#scIn').innerHTML = `<div class="scTop"><b>${exam ? '👾 模擬考成績' : '🎉 練習完成'}</b></div>
+    <div class="scScore">${exam ? `<b>${score}</b> 分` : `答對 <b>${SC.ok}</b> / ${SC.list.length}`}　🪙 +${SC.earned}</div>${msg ? `<div class="scCount">${msg}</div>` : ''}
+    ${wrongs.length ? `<div class="scH">📌 要再看一次的題目（${wrongs.length}）</div><div class="scWrong">${wrongs.map(x => `<div><b>${esc(x.t === 'verb' ? x.v + '（' + x.a[0] + '）' : x.t === 'tap' ? x.v : x.t === 'ord' ? x.a.join(' → ') : x.t === 'sen' ? (x.q ? x.q + ' …' : x.word) : x.a[0])}</b>　<span class="small">${esc((x.t === 'sen' ? '' : x.q.replace(/\[|\]/g, '')).slice(0, 80))}</span><div class="small">${esc(x.zh || '')}</div></div>`).join('')}</div>` : '<div class="scCount">全部答對，魔王被打倒了！</div>'}
+    <div class="row"><button class="btn go" id="scAgain">${wrongs.length && !exam ? '再練一次錯的' : '再來一輪'}</button><button class="btn" id="scBackM">回美語班</button></div>`;
+  $('#scAgain').onclick = () => { if (wrongs.length && !exam) { Object.assign(SC, { list:shuffle(wrongs), i:-1, ok:0, n:0, earned:0, again:{}, wrong:[], bossHp:1 }); SC.boss.rotation.z = 0; scNext(); } else scStart(SC.mode === 'set' ? 'daily' : SC.mode); };
+  $('#scBackM').onclick = () => { SC.boss.rotation.z = 0; SC.bossHp = 1; scMenu(); };
+}
+
+/* ---------- 🎤 口說：像外師一樣問大問題，練「回答＋例子＋原因」 ---------- */
+function scMicStop(){ if (SC.listening && SC.rec) { SC.listening = false; try { SC.rec.abort(); } catch (e) {} } }
+function scListen(btn, area, done){
+  if (!SPR) return; if (SC.listening) { try { SC.rec.stop(); } catch (e) {} return; }
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  const r = SC.rec = new SPR(); r.lang = 'en-US'; r.interimResults = true; r.continuous = true; r.maxAlternatives = 1; let fin = area.value ? area.value.trim() + ' ' : '';
+  const draw = () => { btn.textContent = SC.listening ? '⏹️ 說完了' : '🎤 按一下開始說'; btn.classList.toggle('on', SC.listening); };
+  r.onresult = e => { let tmp = ''; for (let i = e.resultIndex; i < e.results.length; i++) { const t = e.results[i][0].transcript; if (e.results[i].isFinal) fin += t + ' '; else tmp += t; } area.value = (fin + tmp).trim(); };
+  r.onerror = e => toast(e.error === 'not-allowed' ? '🎤 麥克風被擋住了：請按網址列左邊的圖示，允許使用麥克風' : e.error === 'no-speech' ? '沒有聽到聲音，再說一次看看' : '🎤 錄音有問題：' + e.error, 3000);
+  r.onend = () => { SC.listening = false; draw(); if (done) done(); };
+  try { r.start(); SC.listening = true; draw(); } catch (e) { toast('🎤 沒辦法開始錄音，請改用打字'); }
+}
+function scOralMenu(){
+  scMicStop(); const s = SC.set, o = scD().o;
+  $('#scIn').innerHTML = `<div class="scTop"><button class="mini" id="scBack">⬅ 回美語班</button><b>🎤 口說練習</b></div>
+    <div class="scNote">外師會問一個大問題，再追問「舉個例子」「為什麼」。<br>練習用<b>三句話</b>回答：<b>① 回答問題 ② 你做過的例子（用過去式）③ 原因（because）</b>。<br>每一句都要有<b>誰＋做什麼</b>，不要只說「To …」。</div>
+    <div class="scList">${s.oral.map(q => `<button class="scSet" data-id="${q.id}"><b>${esc(q.q)}</b><span>${'⭐'.repeat(o[q.id] || 0) || (q.src === 'mid' ? '期中考過' : '')}</span></button>`).join('')}</div>`;
+  $('#scBack').onclick = scMenu; document.querySelectorAll('#scIn .scSet').forEach(b => b.onclick = () => scOral(s.oral.find(q => q.id === b.dataset.id)));
+}
+function scOralCheck(q, text){
+  const w = scWords(text), t = ' ' + w.join(' ') + ' ';
+  const past = w.some(x => SC_IRR.includes(x) || (/^[a-z]{3,}ed$/.test(x) && !['need','feed','speed','seed','red','bed','bread','hundred'].includes(x)));
+  const rows = [
+    [w.length >= 18, `說了 18 個字以上（現在 ${w.length} 個）`],
+    [q.keys.some(k => w.includes(k)), '有回答到問題'],
+    [past && /\b(i|we|my)\b/.test(t), '有說自己做過的例子（過去式，例如 I helped…、I gave…）'],
+    [/\b(because|so)\b/.test(t), '有說原因（because…）'],
+    [!/^to\b/.test(w.join(' ')) && !/^(the )?(good )?(citizens?|people) to\b/.test(w.join(' ')), '句子完整：有「誰＋做什麼」，不是「To …」開頭'],
+  ];
+  return rows;
+}
+function scOral(q){
+  SC.oral = { q, follow:'', prev:'', tries:0 }; scMicStop();
+  $('#scIn').innerHTML = `<div class="scTop"><button class="mini" id="scBack">⬅ 換一題</button><b>🎤 口說練習</b></div>
+    <div class="scCard"><div class="scTag">👨‍🏫 外師問：</div><div class="scQ">${esc(q.q)} <button class="mini" id="scQSay">🔊</button></div><div id="scFollow"></div>
+    <button class="mini" id="scFrame">🧭 不會說？給我句子開頭</button><div id="scFr"></div>
+    ${SPR ? '<div class="row" style="margin-top:6px"><button class="btn egg" id="scMic">🎤 按一下開始說</button></div>' : '<div class="small">⚠️ 這個瀏覽器不能錄音（建議用電腦的 Chrome 或 Edge），先用打字練習。</div>'}
+    <textarea id="scSaid" rows="3" spellcheck="false" autocomplete="off" placeholder="說完後，聽到的句子會出現在這裡（也可以修改或打字）"></textarea>
+    <div class="small">👀 看一下上面是不是你說的話；瀏覽器有時會自己補字。</div>
+    <div class="row"><button class="btn go" id="scOralGo">✅ 說好了，檢查</button></div></div><div id="scRes"></div><div id="scAiO"></div>`;
+  $('#scBack').onclick = scOralMenu; $('#scQSay').onclick = () => speak(SC.oral.follow || q.q); $('#scSaid').onpaste = e => e.preventDefault();
+  $('#scFrame').onclick = () => { $('#scFr').innerHTML = `<div class="gtip">${q.frame.map((f, i) => `${['①','②','③'][i]} ${esc(f)}`).join('<br>')}</div>`; };
+  if (SPR) $('#scMic').onclick = () => scListen($('#scMic'), $('#scSaid'));
+  $('#scOralGo').onclick = scOralGo; setTimeout(() => speak(q.q), 300);
+}
+function scOralGo(){
+  const O = SC.oral, q = O.q, text = $('#scSaid').value.trim(); scMicStop(); if (scWords(text).length < 2) return toast('先按 🎤 說說看（或打字）喔！');
+  if (O.follow) { $('#scRes').innerHTML = `<div class="qbox good"><b>👍 回答了追問！</b>${scAiOn() ? '<div class="small">可以再請 AI 老師看看這次說得怎麼樣。</div>' : ''}</div>`; scAiOralBtn(text); return; }
+  const rows = scOralCheck(q, text), n = rows.filter(r => r[0]).length, stars = n >= 5 ? 3 : n >= 4 ? 2 : n >= 3 ? 1 : 0; O.tries++;
+  const o = scD().o; if (stars > (o[q.id] || 0)) o[q.id] = stars; NET.logs.push({ t:Date.now(), island:'美語班', qid:q.id, ok:stars >= 2, detail:text.slice(0, 120) });
+  if (stars >= 2) { const g = coinGain(); D.coins += g; SFX.coin(1); scKid.jump = .6; scShoot(true); } else SFX.hurt(); save();
+  $('#scRes').innerHTML = `<div class="qbox ${stars >= 2 ? 'good' : ''}"><b>${'⭐'.repeat(stars) || '💪'} ${stars >= 3 ? '說得很完整！' : stars >= 2 ? '很不錯！' : '再試一次，用三句話說說看'}</b>${rows.map(r => `<div class="qrow ${r[0] ? 'ok' : ''}">${r[0] ? '✅' : '⬜'} ${r[1]}</div>`).join('')}
+    ${stars < 2 && O.tries < 2 ? `<div class="gtip">🧭 照這三個開頭再說一次：<br>${q.frame.map((f, i) => `${['①','②','③'][i]} ${esc(f)}`).join('<br>')}</div>` : `<div class="aiBetter">🗣️ 可以這樣說：<br>${esc(q.model)} <button class="mini" id="scModSay">🔊</button></div>`}</div>`;
+  if ($('#scModSay')) $('#scModSay').onclick = () => speak(q.model); scAiOralBtn(text);
+  if (!scAiOn() && stars >= 2) { const f = SC.set.follow[Math.floor(Math.random() * SC.set.follow.length)]; scFollow(f, text); }
+}
+function scAiOralBtn(text){ if (!scAiOn()) return; $('#scRes').insertAdjacentHTML('beforeend', `<button class="btn egg" id="scAiOral">🤖 請 AI 老師檢查，並像外師一樣追問</button>`); $('#scAiOral').onclick = () => scAiOral(text); }
+function scFollow(f, text){ const O = SC.oral; O.prev = (O.prev ? O.prev + '\n' : '') + `Teacher: ${O.follow || O.q.q}\nChild: ${text}`; O.follow = f;
+  $('#scFollow').innerHTML = `<div class="scFollow">👨‍🏫 外師追問：<b>${esc(f)}</b> <button class="mini" id="scFSay">🔊</button><div class="small">按 🎤 回答追問（一兩句就好）</div></div>`; $('#scFSay').onclick = () => speak(f); $('#scSaid').value = ''; setTimeout(() => speak(f), 400); }
+async function scAiOral(text){
+  if (SC.busy) return; SC.busy = true; const b = $('#scAiOral'); if (b) { b.disabled = true; b.textContent = '🤖 AI 老師正在聽…'; }
+  const O = SC.oral;
+  try { const d = await api('school', { token:SESSION.token, op:'oral', q:O.q.q, prev:O.prev, follow:O.follow, text }); const f = d.fb || {};
+    $('#scAiO').innerHTML = `<div class="aiCard"><b>🤖 AI 老師</b><div>👍 ${esc(f.praise || '')}</div>${(f.fixes || []).map(x => `<div class="aiFix"><s>${esc(x.wrong)}</s> → <b>${esc(x.right)}</b><div class="small">${esc(x.why)}</div></div>`).join('')}
+      ${f.better ? `<div class="aiBetter">🗣️ 可以這樣說：<br>${esc(f.better)} <button class="mini" id="scAiBet">🔊</button></div>` : ''}${f.tip ? `<div class="gtip">💡 ${esc(f.tip)}</div>` : ''}</div>`;
+    if (f.better) $('#scAiBet').onclick = () => speak(f.better); if (b) b.remove();
+    if (f.follow) scFollow(f.follow, text);
+  } catch (e) { $('#scAiO').innerHTML = `<div class="gtip">${esc(e.message === 'NOAPI' ? '目前不能連到 AI 老師' : e.message)}</div>`; if (b) { b.disabled = false; b.textContent = '🤖 請 AI 老師檢查，並像外師一樣追問'; } }
+  SC.busy = false;
+}
+
+/* ---------- 📖 朗讀：聽老師唸，再自己唸，唸到的字變綠色 ---------- */
+function scReadMenu(){
+  scMicStop(); const s = SC.set, o = scD().o;
+  $('#scIn').innerHTML = `<div class="scTop"><button class="mini" id="scBack">⬅ 回美語班</button><b>📖 朗讀練習</b></div>
+    <div class="scNote">外師最後會請你唸一段課文。先聽一次，再<b>慢慢、清楚</b>地唸，句點的地方停一下。</div>
+    <div class="scList">${s.read.map(r => `<button class="scSet" data-id="${r.id}"><b>${esc(r.t)}</b><span>${'⭐'.repeat(o[r.id] || 0) || esc(r.src)}</span></button>`).join('')}</div>`;
+  $('#scBack').onclick = scMenu; document.querySelectorAll('#scIn .scSet').forEach(b => b.onclick = () => scRead(s.read.find(r => r.id === b.dataset.id)));
+}
+function scRead(r){
+  scMicStop(); const toks = r.x.split(' ');
+  $('#scIn').innerHTML = `<div class="scTop"><button class="mini" id="scBack">⬅ 換一篇</button><b>📖 ${esc(r.t)}</b></div>
+    <div class="scCard"><div class="scPass" id="scPass">${toks.map((w, i) => `<span data-i="${i}">${esc(w)}</span>`).join(' ')}</div>
+    <div class="row"><button class="btn" id="scListenT">🔊 聽老師唸</button>${SPR ? '<button class="btn egg" id="scMic">🎤 換我唸</button>' : ''}</div>
+    ${SPR ? '' : '<div class="small">⚠️ 這個瀏覽器不能錄音，請大聲唸給爸媽聽。</div>'}<textarea id="scSaid" rows="2" class="hidden"></textarea></div><div id="scRes"></div>`;
+  $('#scBack').onclick = scReadMenu; $('#scListenT').onclick = () => speak(r.x);
+  if (SPR) $('#scMic').onclick = () => { if (!SC.listening) { $('#scSaid').value = ''; $('#scRes').innerHTML = '<div class="small">🎤 開始唸吧！唸完按「⏹️ 說完了」</div>'; } scListen($('#scMic'), $('#scSaid'), () => scReadDone(r)); };
+}
+function scReadDone(r){
+  const said = scWords($('#scSaid').value), toks = r.x.split(' '), want = toks.map(t => scWords(t)[0] || ''); if (!said.length) return;
+  let j = 0; const hit = want.map(w => { if (!w) return true; for (let k = j; k < Math.min(said.length, j + 4); k++) if (said[k] === w) { j = k + 1; return true; } return false; });
+  const p = Math.round(hit.filter(Boolean).length / want.length * 100), stars = p >= 90 ? 3 : p >= 75 ? 2 : p >= 55 ? 1 : 0;
+  document.querySelectorAll('#scPass span').forEach((s, i) => { s.className = hit[i] ? 'ok' : 'miss'; });
+  const o = scD().o; if (stars > (o[r.id] || 0)) o[r.id] = stars; NET.logs.push({ t:Date.now(), island:'美語班', qid:r.id, ok:stars >= 2, detail:'朗讀 ' + p + '%' });
+  if (stars >= 2) { const g = coinGain(); D.coins += g; SFX.coin(1); scKid.jump = .6; scShoot(true); } else SFX.hurt(); save();
+  const miss = toks.filter((t, i) => !hit[i]).map(t => t.replace(/[.,!?"]/g, '')).filter(Boolean);
+  $('#scRes').innerHTML = `<div class="qbox ${stars >= 2 ? 'good' : ''}"><b>${'⭐'.repeat(stars) || '💪'} 唸對 ${p}%</b>${miss.length ? `<div class="small">紅色的字再練一下：${[...new Set(miss)].slice(0, 12).map(w => `<button class="mini scSay" data-say="${esc(w)}">${esc(w)} 🔊</button>`).join(' ')}</div>` : '<div>全部都唸到了，好棒！</div>'}</div>`;
+  document.querySelectorAll('#scRes .scSay').forEach(b => b.onclick = () => speak(b.dataset.say));
+}
+
+/* ---------- 📄 整頁模擬考：跟紙本一樣整頁寫完再交卷（期中考就是講義原頁重考） ---------- */
+const SC_SHEET_TIP = { voc:'看框框裡的字，寫在空格上', ty:'寫出答案', rw:'寫出整個句子', verb:'寫出動作動詞，再選時態', tap:'寫出連綴動詞', ch:'選出押韻的字', ord:'照 ABC 順序寫', sen:'把句子寫完（大寫、句點）' };
+function scSheets(){
+  const I = SC.set.items, out = [];
+  [1,2,3,4,5].forEach(w => { const mine = I.filter(x => x.sec === 'V' && x.wk === w && x.mine); out.push({ key:'V' + w, name:`Vocabulary Week ${w}`, items:I.filter(x => x.sec === 'V' && x.wk === w && !x.mine && (/-(d|q)$/.test(x.id) || (/-[sw]$/.test(x.id) && x.src === '作業本'))).sort((a, b) => 'dsqw'.indexOf(a.id.slice(-1)) - 'dsqw'.indexOf(b.id.slice(-1))).concat(mine.slice(0, 2)) }); });
+  ['G','S'].forEach(sec => [...new Set(I.filter(x => x.sec === sec).map(x => x.pg))].sort((a, b) => a - b).forEach(p => out.push({ key:sec + p, name:`${SC_SEC[sec][1]} p.${p} ${SC_RULE[p] || ''}`, items:I.filter(x => x.sec === sec && x.pg === p && x.src === '作業本') })));
+  return out;
+}
+function scSheetMenu(){
+  const sd = scD(), b = sd.sh, L = scSheets(), done = L.filter(x => b[x.key] != null), avg = done.length ? Math.round(done.reduce((a, x) => a + b[x.key], 0) / done.length) : null;
+  $('#scIn').innerHTML = `<div class="scTop"><button class="mini" id="scBack">⬅ 回美語班</button><b>👾 期末模擬考</b></div>
+    <div class="scNote">期中考就是講義上的原頁重考，所以這裡跟紙本一樣：<b>整頁寫完再交卷</b>。<br>⚠️ 不確定的字<b>不要用刪去法照順序填</b>：先寫有把握的，最後再回來想。</div>
+    <div class="scCount">已考 ${done.length}/${L.length} 頁${avg != null ? `，平均 <b>${avg}</b> 分` : ''}</div>
+    <div class="scList">${L.map(x => `<button class="scSet${b[x.key] >= 90 ? ' done' : ''}" data-k="${x.key}"><b>${esc(x.name)}</b><span>${b[x.key] != null ? b[x.key] + ' 分' : x.items.length + ' 題'}</span><i style="width:${b[x.key] || 0}%"></i></button>`).join('')}</div>
+    <div class="row"><button class="btn" id="scQuick">⚡ 隨機 25 題快速考</button></div>`;
+  $('#scBack').onclick = scMenu; $('#scQuick').onclick = () => scStart('exam');
+  document.querySelectorAll('#scIn .scSet').forEach(x => x.onclick = () => scSheet(L.find(y => y.key === x.dataset.k)));
+}
+function scSheet(sh){
+  scMicStop(); SC.sheet = sh; SC.bossHp = 1; SC.boss.rotation.z = 0; G.combo = 0; const box = (sh.items.find(x => x.box) || {}).box;
+  const row = (it, n) => { const q = it.t === 'sen' ? (it.q ? esc(it.q) + ' …' : `用 <b>${esc(it.word)}</b> 造句`) : scBlank(it.q.replace(/\[(.+?)\]/, '<u>$1</u>'), 1);
+    let inp = `<input class="shIn" data-n="${n}" spellcheck="false" autocomplete="off" autocapitalize="off">`;
+    if (it.t === 'rw' || it.t === 'sen') inp = `<textarea class="shIn" data-n="${n}" rows="2" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>`;
+    if (it.t === 'ch') inp = `<select class="shIn" data-n="${n}"><option value="">選一個</option>${it.o.map(o => `<option>${esc(o)}</option>`).join('')}</select>`;
+    if (it.t === 'verb') inp = `<input class="shIn" data-n="${n}" placeholder="verb" spellcheck="false" autocomplete="off" autocapitalize="off"><select class="shIn2" data-n="${n}"><option value="">時態</option>${it.o.map(o => `<option>${o}</option>`).join('')}</select>`;
+    if (it.t === 'ord') inp = it.o.map((_, k) => `<input class="shIn shOrd" data-n="${n}" data-k="${k}" spellcheck="false" autocomplete="off" autocapitalize="off">`).join('');
+    return `<div class="shRow" id="shR${n}"><div class="shQ"><b>${n + 1}.</b> ${q}${it.t === 'ord' ? '<div class="small">' + esc(it.o.join(', ')) + '</div>' : ''}</div><div class="shA">${inp}</div><div class="shRes"></div></div>`; };
+  $('#scIn').innerHTML = `<div class="scTop"><button class="mini" id="scBack">⬅ 回模擬考</button><b>📄 ${esc(sh.name)}</b></div>
+    <div class="scCard shSheet">${box ? `<div class="scBox">${box.map(w => `<span class="scW ro">${esc(w)}</span>`).join('')}</div>` : ''}<div class="small">✏️ ${esc(SC_SHEET_TIP[sh.items[0].t] || '')}。全部寫完再按「交卷」。</div>${sh.items.map(row).join('')}</div>
+    <div class="row"><button class="btn go" id="scHand">📝 交卷</button></div><div id="scRes"></div>`;
+  $('#scBack').onclick = () => { if ([...document.querySelectorAll('#scIn .shIn')].some(x => x.value) && !SC.sheetDone && !confirm('還沒交卷，確定要離開嗎？')) return; scSheetMenu(); };
+  document.querySelectorAll('#scIn .shIn,#scIn .shIn2').forEach(x => { x.onpaste = e => e.preventDefault(); x.ondrop = e => e.preventDefault(); });
+  SC.sheetDone = false; $('#scHand').onclick = scHandIn;
+}
+function scHandIn(){
+  const sh = SC.sheet; if (SC.sheetDone) return; const val = (n, cls = '.shIn') => { const e = document.querySelector(`#scIn ${cls}[data-n="${n}"]`); return e ? e.value : ''; };
+  const empty = sh.items.filter((it, n) => !scNorm(val(n))).length; if (empty && !confirm(`還有 ${empty} 題沒寫，確定要交卷嗎？`)) return;
+  SC.sheetDone = true; let ok = 0; const res = [], today = scDay();
+  sh.items.forEach((it, n) => { let v = val(n), r;
+    if (it.t === 'verb') r = [scWord(v) === it.v.toLowerCase() && val(n, '.shIn2') === it.a[0]];
+    else if (it.t === 'tap') r = [scWord(v) === it.v.toLowerCase()];
+    else if (it.t === 'ord') { v = [...document.querySelectorAll(`#scIn .shOrd[data-n="${n}"]`)].map(e => scWord(e.value)); r = [v.join('|') === it.a.join('|')]; }
+    else if (it.t === 'sen') r = [scNorm(v) && scSenCheck(it, v).every(x => x[0])];
+    else r = scIsRight(it, v);
+    res.push({ it, v, ok:!!r[0], why:r[1] }); if (r[0]) ok++;
+    const q = scRec(it.id).slice(); if (r[0]) { q[0] = Math.min(4, q[0] + 1); q[1] = today + [0, 1, 1, 2, 4][q[0]]; } else { q[0] = 0; q[1] = today; q[2]++; } scD().i[it.id] = q;
+    NET.logs.push({ t:Date.now(), island:'美語班', qid:it.id, ok:!!r[0], detail:'整頁 ' + String(Array.isArray(v) ? v.join(' ') : v).slice(0, 100) }); });
+  // 抓「兩題互換／照順序塞」：寫的是同一頁另一題的答案
+  const ans = res.map(x => scWord(x.it.a[0])), swaps = [];
+  res.forEach((x, i) => { if (x.ok || x.it.t !== 'voc') return; const j = ans.indexOf(scWord(x.v)); if (j >= 0 && j !== i) swaps.push([i, j]); });
+  const score = Math.round(ok / sh.items.length * 100), sd = scD(), b = sd.sh, best = b[sh.key] == null || score > b[sh.key];
+  if (best) b[sh.key] = score; const g = Math.round(ok * coinGain() / 3); D.coins += g; if (score >= 90) { addRp(1, '模擬考整頁 90 分', 'sh' + sh.key + scDate()); ddDo('spin'); } else ddDo(score >= 70 ? 'dance' : 'flop');
+  SC.bossHp = 1 - ok / sh.items.length; if (ok) scShoot(true); SFX[score >= 70 ? 'win' : 'hurt'](); save();
+  res.forEach((x, n) => { const r = document.getElementById('shR' + n); r.classList.add(x.ok ? 'ok' : 'bad');
+    const ansTxt = x.it.t === 'verb' ? `${x.it.v}（${x.it.a[0]}）` : x.it.t === 'tap' ? x.it.v : x.it.t === 'ord' ? x.it.a.join(', ') : x.it.t === 'sen' ? (x.it.ex || '') : x.it.a[0];
+    r.querySelector('.shRes').innerHTML = x.ok ? '✅' : `❌ ${ansTxt ? '<b>' + esc(ansTxt) + '</b>' : ''}${x.why ? ' <span class="small">' + (x.it.t === 'sen' ? '' : x.why) + '</span>' : ''} <span class="small">${esc(x.it.zh || '')}</span>`; });
+  document.querySelectorAll('#scIn .shIn,#scIn .shIn2').forEach(e => e.disabled = true); $('#scHand').classList.add('hidden');
+  $('#scRes').innerHTML = `<div class="qbox ${score >= 70 ? 'good' : 'bad'}"><div class="scScore"><b>${score}</b> 分　<span class="small">（${ok}/${sh.items.length}）${best ? '🏆 最高分' : ''}　🪙 +${g}</span></div>
+    ${swaps.length ? `<div class="gtip">🔄 有 ${swaps.length} 題寫成<b>同一頁別題的答案</b>（${swaps.slice(0, 4).map(([i, j]) => `第 ${i + 1} 題寫了第 ${j + 1} 題的字`).join('、')}）。這就是刪去法照順序填造成的：<b>先把每個字的意思弄懂</b>，不確定的最後再寫。</div>` : ''}
+    <div class="row"><button class="btn go" id="scShAgain">再寫一次這頁</button><button class="btn" id="scShWrong">練錯的題</button></div></div>`;
+  $('#scShAgain').onclick = () => scSheet(sh); const wr = res.filter(x => !x.ok).map(x => x.it);
+  $('#scShWrong').classList.toggle('hidden', !wr.length); $('#scShWrong').onclick = () => { Object.assign(SC, { mode:'set', list:shuffle(wr), i:-1, ok:0, n:0, earned:0, again:{}, wrong:[], bossHp:1 }); SC.boss.rotation.z = 0; scNext(); };
+  $('#scRes').scrollIntoView({ block:'nearest' });
+}
+
+$('#scBtn').onclick = openSchool;
 $('#repBtn').onclick = openReport; $('#storyBtn').onclick = openShelf;
 $('#cnGuide').onclick = () => showGuide($('#cnGd'), CN_GUIDE[CN.story.id], CN, () => ({ kind:'write', task:'Look at three pictures and write a story of 20 or more words. ' + CN.story.task, text:$('#cnText').value }), 'cinema', cnAiBtn);
 $('#spGuide').onclick = () => SP.it && showGuide($('#spGd'), spGuide(SP.it), SP, () => ({ kind:'speak', task:SP.it.part + ' - Examiner asks: ' + SP.it.q + (SP.it.st ? ' Pictures: ' + CN_STORIES.find(x => x.id === SP.it.st).task : ' The child sees: ' + $('#spShow').textContent.trim().slice(0, 120) + (SP.it.td ? ' a ' + SP.it.td[1] + ' ' + SP.it.td[0] : '')), text:$('#spText').value }), 'station', spAiBtn);
@@ -3434,7 +3862,7 @@ $('#play').onclick = tdPlay; $('#teamBtn').onclick = openTeam; $('#tmBack').oncl
 $('#aEye').onclick = () => showPass($('#aPass').type === 'password'); $('#aForgot').onclick = forgotPass; $('#btnKey').onclick = setRescue; $('#tabLogin').onclick = () => setRegMode(false); $('#tabReg').onclick = () => setRegMode(true); $('#aGo').onclick = submitAuth; $('#aGuest').onclick = guest;
 ['#aUser','#aPass','#aPass2','#aCode'].forEach(id => $(id).addEventListener('keydown', e => { if (e.key === 'Enter') submitAuth(); })); $('#lqPlay').onclick = playListen; $('#up').onclick = upgrade; $('#egg').onclick = gacha; $('#dexBtn').onclick = showDex; $('#radar').onclick = useRadar;
 withCoins(Object.assign(D, blankD())); buildBase(); buildPet(); applyTier(); bootAuth(); camera.position.copy(camPos); requestAnimationFrame(frame);
-window.__fa = { get UI(){ return UI; }, VC_CUT, hmTab, shN, LF, SCENE_LIFE, LIFE, CAM, MOOD, VL, PLZ, VOL, avLife, buildAvatarX:buildAvatar, applyTier, mockPrize, skStat, skW, shieldCalc, wvHard, vcW, vcMake, Q, SHIELD_CUT, tooNear, distractors, nextWord, buildCheck, buildPick, rdMakeFormX:rdMakeForm, spMakeRoundX:spMakeRound, nextVolcano, mergeWords, goTo, goChips, GO_SK, tdOf, tdStory, tdDone, tdRender, tdStart, tdPlay, rwStat, rwPick, rwPing, rwList, rwPut, mockHist, mockAdd, stSet, stLevelEgg, STORIES, STORY_GL, ST, startStory, openShelf, stPage, stNext, stQuiz, stEnd, stSaid, stMatch, stPlay, stLine, petModel, addRp, rpInit, rpWeek, openRewards, initRewards, get RW(){ return RW; }, initAiPlus, addWhy, addSentence, openReport, get AIP(){ return AIP; }, CN_GUIDE, spGuide, shieldLive, initSkills, roll, petXpOf:petXp, OL, pollOnline, renderOnline, PICS, picOk, utter, speakSeq, PT_COLORS, ptPaintObj, SP_HEX, spShow3D, spObj, setRescue, forgotPass, THREE, camera, plazaS, paintS, PZ_POS, ptModel, plazaUpdate, paintUpdate, fitView, get mapHop(){ return mapHop; }, get scn(){ return active; }, startVolcano, VC, vcAnswer, startStation, SP, spMakeRound, spCheck, spSubmit, setTrial, TRIAL, isTrial, mapMe, refreshMapMe, checkDaily, dailyTag, dayStr, startCinema, CN, CN_STORIES, cnCheck, cnFree, cnFinish, cnAsk, startRadio, RD, rdCheck, rdMakeForm, RD_NUMW, startPaint, PT, ptPickColor, ptPickObj, ptTry, PT_TYPES, PT_SLOTS, quitRound, QUESTS, questRows, questDone, isOpen, checkUnlocks, shieldOf, qpInit, roundDone, startPlaza, PZ, pzPickName, pzPickPerson, PZ_FEATS, PETS, petLv, petXp, petStage, petName, addPetXp, checkEvolve, coinGain, buildPet, get petG(){ return petG; }, G, D, Q, TM, openTeam, teamCall, soloBoss, WV, get WORDS(){ return WORDS; }, get UNITS(){ return UNITS; }, openVillage, startVillage, showWordCard, linkWords, openWordDex, wSlots, openBoard, BD, renderBoard, podG, guest, showAuth, submitAuth, setRegMode, openWardrobe, pickWard, wardDone, buildAvatar, WARD, logout, bootAuth, push, NET, get session(){ return SESSION; }, LISTEN, PL, ISLANDS, goMap, enterIsland, pickPortal, get active(){ return active === scene ? 'main' : active === mapS ? 'map' : 'portal'; }, update, answer, startBattle, upgrade, gacha, goHome, get tier(){ return tier; }, set tier(v){ tier = v; applyTier(); }, renderer };
+window.__fa = { SC, scS, openSchool, scMenu, scStart, scNext, scAnswer, scSubmit, scIsRight, scSenCheck, scOral, scOralGo, scSheet, scSheets, scSheetMenu, scHandIn, scOralCheck, scRead, scReadDone, scReadMenu, scOralMenu, scD, scLoad, scBtnDraw, get UI(){ return UI; }, VC_CUT, hmTab, shN, LF, SCENE_LIFE, LIFE, CAM, MOOD, VL, PLZ, VOL, avLife, buildAvatarX:buildAvatar, applyTier, mockPrize, skStat, skW, shieldCalc, wvHard, vcW, vcMake, Q, SHIELD_CUT, tooNear, distractors, nextWord, buildCheck, buildPick, rdMakeFormX:rdMakeForm, spMakeRoundX:spMakeRound, nextVolcano, mergeWords, goTo, goChips, GO_SK, tdOf, tdStory, tdDone, tdRender, tdStart, tdPlay, rwStat, rwPick, rwPing, rwList, rwPut, mockHist, mockAdd, stSet, stLevelEgg, STORIES, STORY_GL, ST, startStory, openShelf, stPage, stNext, stQuiz, stEnd, stSaid, stMatch, stPlay, stLine, petModel, addRp, rpInit, rpWeek, openRewards, initRewards, get RW(){ return RW; }, initAiPlus, addWhy, addSentence, openReport, get AIP(){ return AIP; }, CN_GUIDE, spGuide, shieldLive, initSkills, roll, petXpOf:petXp, OL, pollOnline, renderOnline, PICS, picOk, utter, speakSeq, PT_COLORS, ptPaintObj, SP_HEX, spShow3D, spObj, setRescue, forgotPass, THREE, camera, plazaS, paintS, PZ_POS, ptModel, plazaUpdate, paintUpdate, fitView, get mapHop(){ return mapHop; }, get scn(){ return active; }, startVolcano, VC, vcAnswer, startStation, SP, spMakeRound, spCheck, spSubmit, setTrial, TRIAL, isTrial, mapMe, refreshMapMe, checkDaily, dailyTag, dayStr, startCinema, CN, CN_STORIES, cnCheck, cnFree, cnFinish, cnAsk, startRadio, RD, rdCheck, rdMakeForm, RD_NUMW, startPaint, PT, ptPickColor, ptPickObj, ptTry, PT_TYPES, PT_SLOTS, quitRound, QUESTS, questRows, questDone, isOpen, checkUnlocks, shieldOf, qpInit, roundDone, startPlaza, PZ, pzPickName, pzPickPerson, PZ_FEATS, PETS, petLv, petXp, petStage, petName, addPetXp, checkEvolve, coinGain, buildPet, get petG(){ return petG; }, G, D, Q, TM, openTeam, teamCall, soloBoss, WV, get WORDS(){ return WORDS; }, get UNITS(){ return UNITS; }, openVillage, startVillage, showWordCard, linkWords, openWordDex, wSlots, openBoard, BD, renderBoard, podG, guest, showAuth, submitAuth, setRegMode, openWardrobe, pickWard, wardDone, buildAvatar, WARD, logout, bootAuth, push, NET, get session(){ return SESSION; }, LISTEN, PL, ISLANDS, goMap, enterIsland, pickPortal, get active(){ return active === scene ? 'main' : active === mapS ? 'map' : 'portal'; }, update, answer, startBattle, upgrade, gacha, goHome, get tier(){ return tier; }, set tier(v){ tier = v; applyTier(); }, renderer };
 </script>
 </body>
 </html>
