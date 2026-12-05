@@ -377,6 +377,7 @@ html,body{background:#bfe4ff}
 .scPass{font-size:20px;line-height:1.8;margin-bottom:8px}.scPass .ok{color:#1f9c55}.scPass .miss{color:#d6336c;text-decoration:underline}
 #scSaid{width:100%;font-family:inherit;font-size:17px;border-radius:12px;border:3px solid #b9a6ff;padding:6px 8px;margin-top:6px;box-sizing:border-box;color:var(--ink)}
 .shSheet{display:flex;flex-direction:column;gap:8px}.shRow{border-top:2px dashed #e2d9ff;padding-top:6px}.shRow.ok{background:#f0fff6}.shRow.bad{background:#fff3f6}.shQ{font-size:17px;line-height:1.5}.shA{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.shA input,.shA textarea,.shA select{font-family:inherit;font-size:18px;padding:5px 8px;border-radius:10px;border:2px solid #b9a6ff;color:var(--ink);flex:1;min-width:90px}.shA textarea{width:100%;flex-basis:100%}.shRes{font-size:15px;margin-top:3px}.shRes b{color:#d6336c}
+.scPlan{background:#fff;color:var(--ink);border-radius:16px;padding:8px 10px;margin:6px 0;display:flex;flex-direction:column;gap:6px;border:3px solid #ffd84a}.scStep{font-size:15px;line-height:1.6}.scStep.done{color:#14713d}.scStep.now{background:#fff8d6;border-radius:10px;padding:4px 6px}.scStep .btn{font-size:16px;padding:6px 12px;margin-top:4px}.scNow{background:#ffe46b;color:#3b2a00;border-radius:12px;padding:8px 10px;font-weight:700;margin:6px 0;animation:scPulse 1.2s infinite alternate}@keyframes scPulse{from{transform:scale(1)}to{transform:scale(1.02)}}
 #sc .qbox{margin-top:8px;background:#fff;color:var(--ink);border:3px solid #e2d9ff;border-radius:16px;padding:8px 10px}#sc .qrow.ok{color:#14713d}#sc .aiBetter{color:var(--ink)}#sc .scCard .small,#sc .qbox .small{color:#6a5a99}#sc .gtip{color:var(--ink)}#sc .aiCard{color:var(--ink)}#sc .qbox.good{border-color:#2fd17a}#sc .qbox.bad{border-color:#ff8fb0}#sc .btn.egg{margin-top:8px}
 </style>
 </head>
@@ -3528,6 +3529,37 @@ function scLoad(){
 const scDaysLeft = s => s && s.exam ? Math.ceil((Date.parse(s.exam + 'T00:00:00+08:00') - Date.now()) / 864e5) : null;
 function scBtnDraw(){ const b = $('#scBtn'); if (!b) return; const s = SC.sets[0]; b.classList.toggle('hidden', !s); $('#hmBot').classList.toggle('three', !!s); if (!s) return; const d = scDaysLeft(s); b.innerHTML = `🏫<small>${d != null && d >= 0 ? (d ? `倒數 ${d} 天` : '今天考試') : '美語班'}</small>`; }
 
+/* ---------- 📅 今天的計畫：遊戲先學 → 紙本再考（期末練習卷.pdf 的頁碼）→ 口說或朗讀 ---------- */
+const SC_PLAN = { U3F: [
+  { d:'2026-12-06', game:['V1','V2'], paper:'單字表（第 1 頁）＋ Vocabulary Week 1、2（第 3、4 頁）' },
+  { d:'2026-12-07', game:['V3','V4','V5'], paper:'單字表（第 2 頁）＋ Vocabulary Week 3、4、5（第 5、6、7 頁）' },
+  { d:'2026-12-08', game:['G6','G12','G21','G24','G26'], paper:'Grammar 1～4（第 8、9、10、11 頁）' },
+  { d:'2026-12-09', game:['S10','S17','S18','S25'], paper:'Spelling 1～4（第 12～15 頁）＋ 口說準備卡（第 16 頁）' } ] };
+const scKeyName = k => k[0] === 'V' ? 'Vocabulary Week ' + k.slice(1) : `${SC_SEC[k[0]][1]} p.${k.slice(1)}`;
+function scPlanToday(){
+  const L = SC_PLAN[SC.set && SC.set.id]; if (!L) return null; const t = scDate();
+  if (t < L[0].d) return Object.assign({ early:1 }, L[0]); return L.find(x => x.d === t) || null;
+}
+const scPD = () => { const sd = scD(), t = scDate(); sd.pd = Object.assign({}, sd.pd); sd.pd[t] = Object.assign({}, sd.pd[t]); Object.keys(sd.pd).sort().slice(0, -10).forEach(k => delete sd.pd[k]); return sd.pd[t]; };
+function scPlanMark(k){ const p = scPlanToday(); const before = p && scPlanGameDone(p); scPD()[k] = 1; save(); return p && !before && scPlanGameDone(p) && !scPD().paper; }
+const scPlanGameDone = p => p.game.every(k => (scD().pd || {})[scDate()] && scD().pd[scDate()][k]);
+function scPlanHtml(){
+  const p = scPlanToday(), s = SC.set, d = scDaysLeft(s);
+  if (!p) return d === 0 || d === 1 ? `<div class="scPlan"><b>📅 ${d ? '明天' : '今天'}考試，加油！</b><div>考前只要：<b>口說 1 題＋朗讀 1 篇</b>，再看一次紙本上錯過的字。早點睡！</div></div>` : '';
+  const pd = (scD().pd || {})[scDate()] || {}, gd = scPlanGameDone(p), sp = pd.sp, ok = '✅', no = '⬜';
+  return `<div class="scPlan"><b>📅 ${p.early ? '明天開始（12/6）的計畫，今天可以先試' : '今天的計畫'}</b>
+    <div class="scStep${gd ? ' done' : ''}">① 🎮 先在遊戲練：${p.game.map(k => `<button class="mini scPG" data-k="${k}">${pd[k] ? ok : no} ${scKeyName(k)}</button>`).join(' ')}</div>
+    <div class="scStep${pd.paper ? ' done' : gd ? ' now' : ''}">② 📄 再寫紙本：<b>${esc(p.paper)}</b><br>${pd.paper ? '✅ 寫完了，好棒！' : `<button class="btn ${gd ? 'go' : ''}" id="scPaper">✅ 紙本寫完了${gd ? '' : '（先練完遊戲喔）'}</button>`}</div>
+    <div class="scStep${sp ? ' done' : ''}">③ 🎤 口說 1 題 或 📖 朗讀 1 篇　${sp ? ok + ' 做完了' : `<button class="mini" id="scPO">🎤 口說</button> <button class="mini" id="scPR">📖 朗讀</button>`}</div>
+    ${gd && !pd.paper ? '<div class="scNow">🎮 遊戲練完了！<b>現在拿出紙本練習卷</b>，不看書、自己寫，寫完請爸媽對答案。</div>' : ''}</div>`;
+}
+function scPlanBind(){
+  document.querySelectorAll('#scIn .scPG').forEach(b => b.onclick = () => { const k = b.dataset.k; scStart('set', k[0], +k.slice(1)); });
+  const pb = $('#scPaper'); if (pb) pb.onclick = () => { const p = scPlanToday(); if (!scPlanGameDone(p) && !confirm('遊戲還沒練完，確定紙本已經寫完了嗎？')) return; scPD().paper = 1; save(); addRp(1, '紙本練習卷', 'pp' + scDate()); ddDo('spin'); scMenu(); };
+  if ($('#scPO')) $('#scPO').onclick = scOralMenu; if ($('#scPR')) $('#scPR').onclick = scReadMenu;
+}
+const scPaperNote = () => { const p = scPlanToday(); return p ? `<div class="scNow">🎮 今天的遊戲練完了！<b>現在拿出紙本練習卷：${esc(p.paper)}</b></div>` : ''; };
+
 /* ---------- 選單 ---------- */
 function openSchool(){
   const s = SC.set = SC.sets[0]; if (!s) return toast('美語班還沒開放喔');
@@ -3544,13 +3576,13 @@ function scMenu(){
   const pages = sec => [...new Set(I.filter(x => x.sec === sec).map(x => x.pg))].sort((a, b) => a - b);
   $('#scIn').innerHTML = `<div class="scTop"><button class="mini" id="scHome">⬅ 回基地</button><b>🏫 ${esc(s.name)}</b></div>
     <div class="scCount">${d != null && d > 0 ? `📅 距離考試還有 <b>${d}</b> 天` : d === 0 ? '📅 <b>今天考試，加油！</b>' : '📅 考試結束了，可以繼續複習'}${s.when ? `（${esc(s.when)}）` : ''}</div>
-    <div class="scBig"><button class="btn go" id="scDaily">📝 今日特訓<small>12 題・還要練的有 ${due} 題</small></button><button class="btn egg" id="scExam">👾 期末模擬考<small>${(() => { const b = scD().sh || {}, n = Object.keys(b).length; return n ? `已考 ${n} 頁` : '整頁寫，跟紙本一樣'; })()}</small></button>
+    ${scPlanHtml()}<div class="scBig"><button class="btn go" id="scDaily">📝 今日特訓<small>12 題・還要練的有 ${due} 題</small></button><button class="btn egg" id="scExam">👾 期末模擬考<small>${(() => { const b = scD().sh || {}, n = Object.keys(b).length; return n ? `已考 ${n} 頁` : '整頁寫，跟紙本一樣'; })()}</small></button>
     <button class="btn" id="scOral">🎤 口說練習<small>回答＋例子＋原因</small></button><button class="btn buy" id="scRead">📖 朗讀練習<small>大聲唸課文</small></button></div>
     <div class="scH">${SC_SEC.V.join(' ')}</div><div class="scSets">${[1,2,3,4,5].map(w => grp('V', w, 'Week ' + w)).join('')}</div>
     <div class="scH">${SC_SEC.G.join(' ')}</div><div class="scSets">${pages('G').map(p => grp('G', p, `p.${p} ${SC_RULE[p] || ''}`)).join('')}</div>
     <div class="scH">${SC_SEC.S.join(' ')}</div><div class="scSets">${pages('S').map(p => grp('S', p, `p.${p} ${SC_RULE[p] || ''}`)).join('')}</div>
     <div class="scNote">✍️ 外師提醒：寫字要工整，寫完再檢查一次<b>大寫、句點、拼字</b>。<br>📄 每天選 3 個今天練的句子，<b>寫在紙上</b>給爸媽簽名。</div>`;
-  $('#scHome').onclick = goHome; $('#scDaily').onclick = () => scStart('daily'); $('#scExam').onclick = scSheetMenu; $('#scOral').onclick = scOralMenu; $('#scRead').onclick = scReadMenu;
+  scPlanBind(); $('#scHome').onclick = goHome; $('#scDaily').onclick = () => scStart('daily'); $('#scExam').onclick = scSheetMenu; $('#scOral').onclick = scOralMenu; $('#scRead').onclick = scReadMenu;
   document.querySelectorAll('#scIn .scSet').forEach(b => b.onclick = () => scStart('set', b.dataset.sec, +b.dataset.key));
 }
 
@@ -3560,7 +3592,7 @@ function scPick(pool, n){
   return pool.slice().sort((a, b) => w(b) - w(a)).slice(0, n);
 }
 function scStart(mode, sec, key){
-  const I = SC.set.items; let list;
+  const I = SC.set.items; let list; SC.setKey = mode === 'set' ? sec + key : '';
   if (mode === 'exam') { const take = (f, n) => shuffle(I.filter(f)).slice(0, n);
     list = [].concat(take(x => x.sec === 'V' && x.t === 'voc', 9), take(x => x.sec === 'V' && x.t === 'sen' && !x.mine, 1), take(x => x.sec === 'G', 8), take(x => x.sec === 'S' && x.t !== 'ord', 7)); }
   else if (mode === 'set') list = scPick(I.filter(x => x.sec === sec && (sec === 'V' ? x.wk === key : x.pg === key)), 10);
@@ -3672,15 +3704,16 @@ function scEnd(){
   G.locked = true; const s = SC.set, exam = SC.mode === 'exam', total = SC.list.length - Object.keys(SC.again).length, score = Math.round(SC.ok / Math.max(1, SC.list.length) * 100);
   SC.bossHp = 0; SFX.win(); const sd = scD(), day = scDate();
   let msg = '';
+  const paperNow = SC.mode === 'set' && SC.setKey && SC.ok >= Math.ceil(total * .6) && scPlanMark(SC.setKey);
   if (exam) { sd.ex[s.id] = (sd.ex[s.id] || []).concat([[day, score]]).slice(-30); if (sd.best[s.id] == null || score > sd.best[s.id]) { sd.best[s.id] = score; msg = '🏆 新的最高分！'; } if (score >= 90) addRp(3, '期末模擬考 90 分以上', 'scx' + s.id + day); }
   else { const n = sd.rp[day] || 0; if (SC.ok >= Math.ceil(total * .7) && n < 3) { sd.rp = { [day]:n + 1 }; addRp(1, '美語班練習'); } }
   const bonus = exam ? Math.round(score / 2) : SC.ok >= total ? 20 : 0; D.coins += bonus; SC.earned += bonus; save();
   const wrongs = [...new Map(SC.wrong.map(x => [x.id, x])).values()];
   $('#scIn').innerHTML = `<div class="scTop"><b>${exam ? '👾 模擬考成績' : '🎉 練習完成'}</b></div>
-    <div class="scScore">${exam ? `<b>${score}</b> 分` : `答對 <b>${SC.ok}</b> / ${SC.list.length}`}　🪙 +${SC.earned}</div>${msg ? `<div class="scCount">${msg}</div>` : ''}
+    <div class="scScore">${exam ? `<b>${score}</b> 分` : `答對 <b>${SC.ok}</b> / ${SC.list.length}`}　🪙 +${SC.earned}</div>${msg ? `<div class="scCount">${msg}</div>` : ''}${paperNow ? scPaperNote() : SC.mode === 'set' && SC.setKey && SC.ok < Math.ceil(total * .6) ? '<div class="scCount">答對六成以上才算練完這一區，再來一次！</div>' : ''}
     ${wrongs.length ? `<div class="scH">📌 要再看一次的題目（${wrongs.length}）</div><div class="scWrong">${wrongs.map(x => `<div><b>${esc(x.t === 'verb' ? x.v + '（' + x.a[0] + '）' : x.t === 'tap' ? x.v : x.t === 'ord' ? x.a.join(' → ') : x.t === 'sen' ? (x.q ? x.q + ' …' : x.word) : x.a[0])}</b>　<span class="small">${esc((x.t === 'sen' ? '' : x.q.replace(/\[|\]/g, '')).slice(0, 80))}</span><div class="small">${esc(x.zh || '')}</div></div>`).join('')}</div>` : '<div class="scCount">全部答對，魔王被打倒了！</div>'}
     <div class="row"><button class="btn go" id="scAgain">${wrongs.length && !exam ? '再練一次錯的' : '再來一輪'}</button><button class="btn" id="scBackM">回美語班</button></div>`;
-  $('#scAgain').onclick = () => { if (wrongs.length && !exam) { Object.assign(SC, { list:shuffle(wrongs), i:-1, ok:0, n:0, earned:0, again:{}, wrong:[], bossHp:1 }); SC.boss.rotation.z = 0; scNext(); } else scStart(SC.mode === 'set' ? 'daily' : SC.mode); };
+  $('#scAgain').onclick = () => { if (wrongs.length && !exam) { Object.assign(SC, { setKey:'', list:shuffle(wrongs), i:-1, ok:0, n:0, earned:0, again:{}, wrong:[], bossHp:1 }); SC.boss.rotation.z = 0; scNext(); } else scStart(SC.mode === 'set' ? 'daily' : SC.mode); };
   $('#scBackM').onclick = () => { SC.boss.rotation.z = 0; SC.bossHp = 1; scMenu(); };
 }
 
@@ -3734,7 +3767,7 @@ function scOralGo(){
   if (O.follow) { $('#scRes').innerHTML = `<div class="qbox good"><b>👍 回答了追問！</b>${scAiOn() ? '<div class="small">可以再請 AI 老師看看這次說得怎麼樣。</div>' : ''}</div>`; scAiOralBtn(text); return; }
   const rows = scOralCheck(q, text), n = rows.filter(r => r[0]).length, stars = n >= 5 ? 3 : n >= 4 ? 2 : n >= 3 ? 1 : 0; O.tries++;
   const o = scD().o; if (stars > (o[q.id] || 0)) o[q.id] = stars; NET.logs.push({ t:Date.now(), island:'美語班', qid:q.id, ok:stars >= 2, detail:text.slice(0, 120) });
-  if (stars >= 2) { const g = coinGain(); D.coins += g; SFX.coin(1); scKid.jump = .6; scShoot(true); } else SFX.hurt(); save();
+  scPlanMark('sp'); if (stars >= 2) { const g = coinGain(); D.coins += g; SFX.coin(1); scKid.jump = .6; scShoot(true); } else SFX.hurt(); save();
   $('#scRes').innerHTML = `<div class="qbox ${stars >= 2 ? 'good' : ''}"><b>${'⭐'.repeat(stars) || '💪'} ${stars >= 3 ? '說得很完整！' : stars >= 2 ? '很不錯！' : '再試一次，用三句話說說看'}</b>${rows.map(r => `<div class="qrow ${r[0] ? 'ok' : ''}">${r[0] ? '✅' : '⬜'} ${r[1]}</div>`).join('')}
     ${stars < 2 && O.tries < 2 ? `<div class="gtip">🧭 照這三個開頭再說一次：<br>${q.frame.map((f, i) => `${['①','②','③'][i]} ${esc(f)}`).join('<br>')}</div>` : `<div class="aiBetter">🗣️ 可以這樣說：<br>${esc(q.model)} <button class="mini" id="scModSay">🔊</button></div>`}</div>`;
   if ($('#scModSay')) $('#scModSay').onclick = () => speak(q.model); scAiOralBtn(text);
@@ -3778,7 +3811,7 @@ function scReadDone(r){
   const p = Math.round(hit.filter(Boolean).length / want.length * 100), stars = p >= 90 ? 3 : p >= 75 ? 2 : p >= 55 ? 1 : 0;
   document.querySelectorAll('#scPass span').forEach((s, i) => { s.className = hit[i] ? 'ok' : 'miss'; });
   const o = scD().o; if (stars > (o[r.id] || 0)) o[r.id] = stars; NET.logs.push({ t:Date.now(), island:'美語班', qid:r.id, ok:stars >= 2, detail:'朗讀 ' + p + '%' });
-  if (stars >= 2) { const g = coinGain(); D.coins += g; SFX.coin(1); scKid.jump = .6; scShoot(true); } else SFX.hurt(); save();
+  scPlanMark('sp'); if (stars >= 2) { const g = coinGain(); D.coins += g; SFX.coin(1); scKid.jump = .6; scShoot(true); } else SFX.hurt(); save();
   const miss = toks.filter((t, i) => !hit[i]).map(t => t.replace(/[.,!?"]/g, '')).filter(Boolean);
   $('#scRes').innerHTML = `<div class="qbox ${stars >= 2 ? 'good' : ''}"><b>${'⭐'.repeat(stars) || '💪'} 唸對 ${p}%</b>${miss.length ? `<div class="small">紅色的字再練一下：${[...new Set(miss)].slice(0, 12).map(w => `<button class="mini scSay" data-say="${esc(w)}">${esc(w)} 🔊</button>`).join(' ')}</div>` : '<div>全部都唸到了，好棒！</div>'}</div>`;
   document.querySelectorAll('#scRes .scSay').forEach(b => b.onclick = () => speak(b.dataset.say));
@@ -3845,7 +3878,7 @@ function scHandIn(){
     ${swaps.length ? `<div class="gtip">🔄 有 ${swaps.length} 題寫成<b>同一頁別題的答案</b>（${swaps.slice(0, 4).map(([i, j]) => `第 ${i + 1} 題寫了第 ${j + 1} 題的字`).join('、')}）。這就是刪去法照順序填造成的：<b>先把每個字的意思弄懂</b>，不確定的最後再寫。</div>` : ''}
     <div class="row"><button class="btn go" id="scShAgain">再寫一次這頁</button><button class="btn" id="scShWrong">練錯的題</button></div></div>`;
   $('#scShAgain').onclick = () => scSheet(sh); const wr = res.filter(x => !x.ok).map(x => x.it);
-  $('#scShWrong').classList.toggle('hidden', !wr.length); $('#scShWrong').onclick = () => { Object.assign(SC, { mode:'set', list:shuffle(wr), i:-1, ok:0, n:0, earned:0, again:{}, wrong:[], bossHp:1 }); SC.boss.rotation.z = 0; scNext(); };
+  $('#scShWrong').classList.toggle('hidden', !wr.length); $('#scShWrong').onclick = () => { Object.assign(SC, { setKey:'', mode:'set', list:shuffle(wr), i:-1, ok:0, n:0, earned:0, again:{}, wrong:[], bossHp:1 }); SC.boss.rotation.z = 0; scNext(); };
   $('#scRes').scrollIntoView({ block:'nearest' });
 }
 
@@ -3862,7 +3895,7 @@ $('#play').onclick = tdPlay; $('#teamBtn').onclick = openTeam; $('#tmBack').oncl
 $('#aEye').onclick = () => showPass($('#aPass').type === 'password'); $('#aForgot').onclick = forgotPass; $('#btnKey').onclick = setRescue; $('#tabLogin').onclick = () => setRegMode(false); $('#tabReg').onclick = () => setRegMode(true); $('#aGo').onclick = submitAuth; $('#aGuest').onclick = guest;
 ['#aUser','#aPass','#aPass2','#aCode'].forEach(id => $(id).addEventListener('keydown', e => { if (e.key === 'Enter') submitAuth(); })); $('#lqPlay').onclick = playListen; $('#up').onclick = upgrade; $('#egg').onclick = gacha; $('#dexBtn').onclick = showDex; $('#radar').onclick = useRadar;
 withCoins(Object.assign(D, blankD())); buildBase(); buildPet(); applyTier(); bootAuth(); camera.position.copy(camPos); requestAnimationFrame(frame);
-window.__fa = { SC, scS, openSchool, scMenu, scStart, scNext, scAnswer, scSubmit, scIsRight, scSenCheck, scOral, scOralGo, scSheet, scSheets, scSheetMenu, scHandIn, scOralCheck, scRead, scReadDone, scReadMenu, scOralMenu, scD, scLoad, scBtnDraw, get UI(){ return UI; }, VC_CUT, hmTab, shN, LF, SCENE_LIFE, LIFE, CAM, MOOD, VL, PLZ, VOL, avLife, buildAvatarX:buildAvatar, applyTier, mockPrize, skStat, skW, shieldCalc, wvHard, vcW, vcMake, Q, SHIELD_CUT, tooNear, distractors, nextWord, buildCheck, buildPick, rdMakeFormX:rdMakeForm, spMakeRoundX:spMakeRound, nextVolcano, mergeWords, goTo, goChips, GO_SK, tdOf, tdStory, tdDone, tdRender, tdStart, tdPlay, rwStat, rwPick, rwPing, rwList, rwPut, mockHist, mockAdd, stSet, stLevelEgg, STORIES, STORY_GL, ST, startStory, openShelf, stPage, stNext, stQuiz, stEnd, stSaid, stMatch, stPlay, stLine, petModel, addRp, rpInit, rpWeek, openRewards, initRewards, get RW(){ return RW; }, initAiPlus, addWhy, addSentence, openReport, get AIP(){ return AIP; }, CN_GUIDE, spGuide, shieldLive, initSkills, roll, petXpOf:petXp, OL, pollOnline, renderOnline, PICS, picOk, utter, speakSeq, PT_COLORS, ptPaintObj, SP_HEX, spShow3D, spObj, setRescue, forgotPass, THREE, camera, plazaS, paintS, PZ_POS, ptModel, plazaUpdate, paintUpdate, fitView, get mapHop(){ return mapHop; }, get scn(){ return active; }, startVolcano, VC, vcAnswer, startStation, SP, spMakeRound, spCheck, spSubmit, setTrial, TRIAL, isTrial, mapMe, refreshMapMe, checkDaily, dailyTag, dayStr, startCinema, CN, CN_STORIES, cnCheck, cnFree, cnFinish, cnAsk, startRadio, RD, rdCheck, rdMakeForm, RD_NUMW, startPaint, PT, ptPickColor, ptPickObj, ptTry, PT_TYPES, PT_SLOTS, quitRound, QUESTS, questRows, questDone, isOpen, checkUnlocks, shieldOf, qpInit, roundDone, startPlaza, PZ, pzPickName, pzPickPerson, PZ_FEATS, PETS, petLv, petXp, petStage, petName, addPetXp, checkEvolve, coinGain, buildPet, get petG(){ return petG; }, G, D, Q, TM, openTeam, teamCall, soloBoss, WV, get WORDS(){ return WORDS; }, get UNITS(){ return UNITS; }, openVillage, startVillage, showWordCard, linkWords, openWordDex, wSlots, openBoard, BD, renderBoard, podG, guest, showAuth, submitAuth, setRegMode, openWardrobe, pickWard, wardDone, buildAvatar, WARD, logout, bootAuth, push, NET, get session(){ return SESSION; }, LISTEN, PL, ISLANDS, goMap, enterIsland, pickPortal, get active(){ return active === scene ? 'main' : active === mapS ? 'map' : 'portal'; }, update, answer, startBattle, upgrade, gacha, goHome, get tier(){ return tier; }, set tier(v){ tier = v; applyTier(); }, renderer };
+window.__fa = { SC, scS, openSchool, scMenu, scStart, scNext, scAnswer, scSubmit, scIsRight, scSenCheck, scOral, scOralGo, scSheet, scSheets, scSheetMenu, scHandIn, scPlanToday, scPlanMark, scPlanHtml, SC_PLAN, scOralCheck, scRead, scReadDone, scReadMenu, scOralMenu, scD, scLoad, scBtnDraw, get UI(){ return UI; }, VC_CUT, hmTab, shN, LF, SCENE_LIFE, LIFE, CAM, MOOD, VL, PLZ, VOL, avLife, buildAvatarX:buildAvatar, applyTier, mockPrize, skStat, skW, shieldCalc, wvHard, vcW, vcMake, Q, SHIELD_CUT, tooNear, distractors, nextWord, buildCheck, buildPick, rdMakeFormX:rdMakeForm, spMakeRoundX:spMakeRound, nextVolcano, mergeWords, goTo, goChips, GO_SK, tdOf, tdStory, tdDone, tdRender, tdStart, tdPlay, rwStat, rwPick, rwPing, rwList, rwPut, mockHist, mockAdd, stSet, stLevelEgg, STORIES, STORY_GL, ST, startStory, openShelf, stPage, stNext, stQuiz, stEnd, stSaid, stMatch, stPlay, stLine, petModel, addRp, rpInit, rpWeek, openRewards, initRewards, get RW(){ return RW; }, initAiPlus, addWhy, addSentence, openReport, get AIP(){ return AIP; }, CN_GUIDE, spGuide, shieldLive, initSkills, roll, petXpOf:petXp, OL, pollOnline, renderOnline, PICS, picOk, utter, speakSeq, PT_COLORS, ptPaintObj, SP_HEX, spShow3D, spObj, setRescue, forgotPass, THREE, camera, plazaS, paintS, PZ_POS, ptModel, plazaUpdate, paintUpdate, fitView, get mapHop(){ return mapHop; }, get scn(){ return active; }, startVolcano, VC, vcAnswer, startStation, SP, spMakeRound, spCheck, spSubmit, setTrial, TRIAL, isTrial, mapMe, refreshMapMe, checkDaily, dailyTag, dayStr, startCinema, CN, CN_STORIES, cnCheck, cnFree, cnFinish, cnAsk, startRadio, RD, rdCheck, rdMakeForm, RD_NUMW, startPaint, PT, ptPickColor, ptPickObj, ptTry, PT_TYPES, PT_SLOTS, quitRound, QUESTS, questRows, questDone, isOpen, checkUnlocks, shieldOf, qpInit, roundDone, startPlaza, PZ, pzPickName, pzPickPerson, PZ_FEATS, PETS, petLv, petXp, petStage, petName, addPetXp, checkEvolve, coinGain, buildPet, get petG(){ return petG; }, G, D, Q, TM, openTeam, teamCall, soloBoss, WV, get WORDS(){ return WORDS; }, get UNITS(){ return UNITS; }, openVillage, startVillage, showWordCard, linkWords, openWordDex, wSlots, openBoard, BD, renderBoard, podG, guest, showAuth, submitAuth, setRegMode, openWardrobe, pickWard, wardDone, buildAvatar, WARD, logout, bootAuth, push, NET, get session(){ return SESSION; }, LISTEN, PL, ISLANDS, goMap, enterIsland, pickPortal, get active(){ return active === scene ? 'main' : active === mapS ? 'map' : 'portal'; }, update, answer, startBattle, upgrade, gacha, goHome, get tier(){ return tier; }, set tier(v){ tier = v; applyTier(); }, renderer };
 </script>
 </body>
 </html>
