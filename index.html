@@ -2615,6 +2615,7 @@ function spMakeRound(){
   return items;
 }
 const SPR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const spErr = c => ({ 'not-allowed':'🎤 麥克風被擋住了：請按網址列左邊的圖示，允許使用麥克風', 'service-not-allowed':'🎤 麥克風被擋住了：請按網址列左邊的圖示，允許使用麥克風', 'no-speech':'沒有聽到聲音，再說一次看看', 'aborted':'🎤 麥克風被別的分頁或程式占用了：請關掉其他用到麥克風的分頁（另一個飛行學院、倉鼠臉頰、視訊會議），再按一次；還是不行就先用打字', 'audio-capture':'🎤 找不到麥克風：請檢查耳機或麥克風有沒有插好', 'network':'🎤 網路不穩，語音辨識連不上：請再按一次，或先用打字' })[c] || '🎤 錄音有問題（' + c + '），請再按一次或先用打字';
 window.SP_STOP = () => { if (SP.listening) try { SP.rec.stop(); } catch (e) {} };
 const SP = { items:[], i:-1, correct:0, earned:0, rec:null, listening:false, text:'', run:0, ai:null, aiBusy:false };
 const spS = new THREE.Scene(); spS.background = new THREE.Color(0x120a3a);
@@ -2648,7 +2649,7 @@ function spListen(){
   if ('speechSynthesis' in window) speechSynthesis.cancel();
   const r = SP.rec = new SPR(); r.lang = 'en-US'; r.interimResults = true; r.continuous = true; r.maxAlternatives = 1; let fin = '';
   r.onresult = e => { let tmp = ''; for (let i = e.resultIndex; i < e.results.length; i++) { const t = e.results[i][0].transcript; if (e.results[i].isFinal) fin += t + ' '; else tmp += t; } $('#spText').value = (fin + tmp).trim(); };
-  r.onerror = e => { toast(e.error === 'not-allowed' ? '🎤 麥克風被擋住了：請按網址列左邊的圖示，允許使用麥克風' : e.error === 'no-speech' ? '沒有聽到聲音，再說一次看看' : '🎤 錄音有問題：' + e.error, 3000); };
+  r.onerror = e => { toast(spErr(e.error), 4500); };
   r.onend = () => { SP.listening = false; spMicBtn(); };
   try { r.start(); SP.listening = true; spMicBtn(); } catch (e) { toast('🎤 沒辦法開始錄音，請改用打字'); }
 }
@@ -3860,15 +3861,15 @@ function scEnd(){
 }
 
 /* ---------- 🎤 口說：像外師一樣問大問題，練「回答＋例子＋原因」 ---------- */
-function scMicStop(){ if (SC.listening && SC.rec) { SC.listening = false; try { SC.rec.abort(); } catch (e) {} } }
-function scListen(btn, area, done){
+function scMicStop(){ if (SC.listening && SC.rec) { SC.listening = false; SC.rec._me = 1; try { SC.rec.abort(); } catch (e) {} } }
+function scListen(btn, area, done, again){
   if (!SPR) return; if (SC.listening) { try { SC.rec.stop(); } catch (e) {} return; } if (SC.fresh) { area.value = ''; SC.fresh = false; }
   if ('speechSynthesis' in window) speechSynthesis.cancel();
   const r = SC.rec = new SPR(); r.lang = 'en-US'; r.interimResults = true; r.continuous = true; r.maxAlternatives = 1; let fin = area.value ? area.value.trim() + ' ' : '';
   const draw = () => { btn.textContent = SC.listening ? '⏹️ 說完了' : '🎤 按一下開始說'; btn.classList.toggle('on', SC.listening); };
   r.onresult = e => { let tmp = ''; for (let i = e.resultIndex; i < e.results.length; i++) { const t = e.results[i][0].transcript; if (e.results[i].isFinal) fin += t + ' '; else tmp += t; } area.value = (fin + tmp).trim(); };
-  r.onerror = e => toast(e.error === 'not-allowed' ? '🎤 麥克風被擋住了：請按網址列左邊的圖示，允許使用麥克風' : e.error === 'no-speech' ? '沒有聽到聲音，再說一次看看' : '🎤 錄音有問題：' + e.error, 3000);
-  r.onend = () => { SC.listening = false; draw(); if (done) done(); };
+  r.onerror = e => { if (r._me) return; if (e.error === 'aborted' && !again) { r._again = 1; return; } toast(spErr(e.error), 4500); };
+  r.onend = () => { if (SC.rec === r) SC.listening = false; draw(); if (r._again && !r._me && SC.rec === r) { setTimeout(() => { if (!SC.listening && SC.rec === r && document.body.contains(btn)) scListen(btn, area, done, 1); }, 400); return; } if (done && !r._me) done(); };
   try { r.start(); SC.listening = true; draw(); } catch (e) { toast('🎤 沒辦法開始錄音，請改用打字'); }
 }
 function scOralMenu(){
@@ -3961,7 +3962,7 @@ function oxScreen(prog, show, say, hint){
   $('#scBack').onclick = () => { if (confirm('確定不考了嗎？這次的成績不會記下來。')) oxMenu(); };
   $('#oxSay').onclick = () => speak(OX.say, 'M'); $('#scSaid').onpaste = e => e.preventDefault();
   if (SPR) $('#scMic').onclick = () => scListen($('#scMic'), $('#scSaid'));
-  const run = OX.run; setTimeout(() => { if (OX.run === run && OX.say === say) speak(say, 'M'); }, 350);
+  const run = OX.run; setTimeout(() => { if (OX.run === run && OX.say === say && !SC.listening) speak(say, 'M'); }, 350);
 }
 function oxTake(min){ const t = $('#scSaid').value.trim(); scMicStop(); if (scWords(t).length < (min || 2)) { toast('先按 🎤 說說看（或打字）喔！'); return null; } return t; }
 const oxFrame = q => q.frame.map((f, i) => `${['①','②','③'][i]} ${esc(f)}`).join('<br>');
@@ -4027,7 +4028,7 @@ function oxRead(){
     <div class="row">${OX.coach ? '<button class="btn" id="oxListen">🔊 先聽一次</button>' : ''}${SPR ? '<button class="btn egg" id="scMic">🎤 開始唸</button>' : '<button class="btn egg" id="oxNoMic">我大聲唸完了</button>'}</div>
     <div class="small">慢慢、清楚地唸，句點的地方停一下。唸完按「⏹️ 說完了」。</div><textarea id="scSaid" rows="2" class="hidden"></textarea></div><div id="scRes"></div>`;
   $('#scBack').onclick = () => { if (confirm('確定不考了嗎？這次的成績不會記下來。')) oxMenu(); };
-  $('#oxSay').onclick = () => speak(OX.say, 'M'); setTimeout(() => { if (OX.run === run) speak(OX.say, 'M'); }, 350);
+  $('#oxSay').onclick = () => speak(OX.say, 'M'); setTimeout(() => { if (OX.run === run && !SC.listening) speak(OX.say, 'M'); }, 350);
   if ($('#oxListen')) $('#oxListen').onclick = () => speak(r.x);
   if ($('#oxNoMic')) $('#oxNoMic').onclick = () => { OX.read = null; oxEnd(); };
   if (SPR) $('#scMic').onclick = () => { if (!SC.listening) $('#scSaid').value = ''; scListen($('#scMic'), $('#scSaid'), () => { if (OX.run === run) oxReadDone(); }); };
