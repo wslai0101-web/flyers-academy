@@ -3862,14 +3862,23 @@ function scEnd(){
 
 /* ---------- 🎤 口說：像外師一樣問大問題，練「回答＋例子＋原因」 ---------- */
 function scMicStop(){ if (SC.listening && SC.rec) { SC.listening = false; SC.rec._me = 1; try { SC.rec.abort(); } catch (e) {} } }
+function scMicFinish(then){ const r = SC.rec; if (!SC.listening || !r || r._me) return false; r._then = then; try { r.stop(); } catch (e) { return false; } toast('✍️ 正在把你說的話變成字…', 1500); return true; }
 function scListen(btn, area, done, again){
   if (!SPR) return; if (SC.listening) { try { SC.rec.stop(); } catch (e) {} return; } if (SC.fresh) { area.value = ''; SC.fresh = false; }
   if ('speechSynthesis' in window) speechSynthesis.cancel();
   const r = SC.rec = new SPR(); r.lang = 'en-US'; r.interimResults = true; r.continuous = true; r.maxAlternatives = 1; let fin = area.value ? area.value.trim() + ' ' : '';
   const draw = () => { btn.textContent = SC.listening ? '⏹️ 說完了' : '🎤 按一下開始說'; btn.classList.toggle('on', SC.listening); };
-  r.onresult = e => { let tmp = ''; for (let i = e.resultIndex; i < e.results.length; i++) { const t = e.results[i][0].transcript; if (e.results[i].isFinal) fin += t + ' '; else tmp += t; } area.value = (fin + tmp).trim(); };
+  const row = btn.closest('.row') || btn; let st = row.nextElementSibling; if (!st || !st.classList.contains('scMicSt')) { st = document.createElement('div'); st.className = 'small scMicSt'; st.style.cssText = 'text-align:center;margin:4px 0;font-weight:bold;color:#5b3fb0'; row.insertAdjacentElement('afterend', st); }
+  const say = s => { if (SC.rec === r) st.textContent = s; }; let aud = 0, snd = 0, got = 0; say('⏳ 正在打開麥克風…');
+  setTimeout(() => { if (SC.rec === r && SC.listening && !aud) say('⚠️ 麥克風一直沒打開：請按網址列左邊的圖示，確認「麥克風」是允許；也請關掉 LINE 通話、Meet 這類正在用麥克風的程式'); }, 3500);
+  r.onaudiostart = () => { aud = 1; say('🔴 麥克風打開了，請大聲說英文（說話時字會出現在下面）'); };
+  r.onsoundstart = () => { snd = 1; say('🔊 有聽到聲音了…'); };
+  r.onspeechstart = () => { snd = 1; say('🗣️ 聽到說話了，正在變成字…'); };
+  r.onresult = e => { got = 1; say('✍️ 聽到了！說完按「⏹️ 說完了」'); let tmp = ''; for (let i = e.resultIndex; i < e.results.length; i++) { const t = e.results[i][0].transcript; if (e.results[i].isFinal) fin += t + ' '; else tmp += t; } area.value = (fin + tmp).trim(); };
   r.onerror = e => { if (r._me) return; if (e.error === 'aborted' && !again) { r._again = 1; return; } toast(spErr(e.error), 4500); };
-  r.onend = () => { if (SC.rec === r) SC.listening = false; draw(); if (r._again && !r._me && SC.rec === r) { setTimeout(() => { if (!SC.listening && SC.rec === r && document.body.contains(btn)) scListen(btn, area, done, 1); }, 400); return; } if (done && !r._me) done(); };
+  r.onend = () => { if (SC.rec === r) SC.listening = false; draw(); if (r._again && !r._me && SC.rec === r) { setTimeout(() => { if (!SC.listening && SC.rec === r && document.body.contains(btn)) scListen(btn, area, done, 1); }, 400); return; }
+    if (!r._me) say(got ? '✅ 好了！可以看看下面的字對不對' : !aud ? '⚠️ 麥克風沒有打開，這次沒錄到。請看上面的提示，或先用打字' : !snd ? '⚠️ 麥克風沒收到聲音：檢查麥克風有沒有靜音、耳機有沒有插好；Chrome 網址列的 🎤 圖示可以換麥克風' : '⚠️ 有聲音但聽不出英文字：靠近麥克風、說大聲一點、慢一點再試；或先用打字');
+    if (done && !r._me) done(); if (r._then && !r._me) { const f = r._then; r._then = null; setTimeout(f, 80); } };
   try { r.start(); SC.listening = true; draw(); } catch (e) { toast('🎤 沒辦法開始錄音，請改用打字'); }
 }
 function scOralMenu(){
@@ -3906,6 +3915,7 @@ function scOral(q){
   $('#scOralGo').onclick = scOralGo; setTimeout(() => speak(q.q), 300);
 }
 function scOralGo(){
+  if (scMicFinish(scOralGo)) return;
   const O = SC.oral, q = O.q, text = $('#scSaid').value.trim(); scMicStop(); if (scWords(text).length < 2) return toast('先按 🎤 說說看（或打字）喔！');
   if (O.follow) { $('#scRes').innerHTML = `<div class="qbox good"><b>👍 回答了追問！</b>${scAiOn() ? '<div class="small">可以再請 AI 老師看看這次說得怎麼樣。</div>' : ''}</div>`; scAiOralBtn(text); return; }
   SC.fresh = true; const rows = scOralCheck(q, text), n = rows.filter(r => r[0]).length, stars = n >= 5 ? 3 : n >= 4 ? 2 : n >= 3 ? 1 : 0; O.tries++;
@@ -3964,7 +3974,7 @@ function oxScreen(prog, show, say, hint){
   if (SPR) $('#scMic').onclick = () => scListen($('#scMic'), $('#scSaid'));
   const run = OX.run; setTimeout(() => { if (OX.run === run && OX.say === say && !SC.listening) speak(say, 'M'); }, 350);
 }
-function oxTake(min){ const t = $('#scSaid').value.trim(); scMicStop(); if (scWords(t).length < (min || 2)) { toast('先按 🎤 說說看（或打字）喔！'); return null; } return t; }
+function oxTake(min){ if (scMicFinish(() => { const b = $('#oxGo'); if (b && !b.disabled) b.click(); })) return null; const t = $('#scSaid').value.trim(); scMicStop(); if (scWords(t).length < (min || 2)) { toast('先按 🎤 說說看（或打字）喔！'); return null; } return t; }
 const oxFrame = q => q.frame.map((f, i) => `${['①','②','③'][i]} ${esc(f)}`).join('<br>');
 function oxWarm(){
   oxScreen('開場', 'Hi! How are you today?', 'Hi! How are you today?', OX.coach ? '<div class="gtip">🧭 可以說：I\'m fine, thank you. How are you?</div>' : '');
