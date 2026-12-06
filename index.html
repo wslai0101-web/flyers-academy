@@ -2960,8 +2960,10 @@ const rpWeek = () => { const d = new Date(); d.setDate(d.getDate() - (d.getDay()
 function rpInit(){ if (!D.rp || !D.rp.done || !D.rp.sd) D.rp = Object.assign({ t:0, d:'', n:0, isl:0, done:{}, w:'', wd:0, sd:[] }, D.rp); const r = D.rp, t = dayStr(new Date()), w = rpWeek(); if (r.d !== t) Object.assign(r, { d:t, n:0, isl:0, done:{} }); if (r.w !== w) { r.w = w; r.wd = 0; } return r; }
 // key：同一件事一天只算一次
 function addRp(n, why, key){
-  const r = rpInit(); if (key && r.done[key]) return 0; if (key) r.done[key] = 1;
+  const r = rpInit(); if (key && r.done[key]) { toast(`✔ ${why}：這個今天已經拿過點數了，明天再來！`, 2600); return 0; } if (key) r.done[key] = 1;
   const x = Math.max(0, Math.min(n, RP_DAY - r.n)), t0 = r.t, n0 = r.n; r.n += x; r.t += x; let msg = x ? `🎟️ +${x} 獎勵點：${why}` : '';
+  // 今天點數拿滿了：不要沒聲音，改送金幣，讓努力還是有回饋
+  if (x < n) { const c = (n - x) * 5; D.coins += c; msg += `${msg ? '　' : ''}🎟️ 今天 ${RP_DAY} 點拿滿了！${why}改送 🪙 +${c} 金幣，明天再來拿點數`; }
   if (n0 < RP_HIT && r.n >= RP_HIT) { r.wd++; if (r.wd === RP_WEEK) { r.t += RP_BONUS; msg += `　🔥 這週練滿 ${RP_WEEK} 天，再 +${RP_BONUS}！`; } }
   const eggs = Math.floor(r.t / RP_EGG) - Math.floor(t0 / RP_EGG); if (eggs > 0) { D.freeEgg = (+D.freeEgg || 0) + eggs; msg += `　🎁 滿 ${Math.floor(r.t / RP_EGG) * RP_EGG} 點，送免費扭蛋！`; }
   save(); if (msg) toast(msg, eggs ? 4500 : 2400); rwPing(); return x;
@@ -3123,12 +3125,12 @@ function stQuiz(){
     $('#sbN').onclick = () => { SFX.click(); ST.q++; if (ST.q < 3) stQuiz(); else stEnd(); }; $('#sbN').scrollIntoView({ block:'nearest' }); });
 }
 /* ---------- 跟讀、結果 ---------- */
-const stNorm = t => String(t).toLowerCase().replace(/[^a-z0-9' ]/g, ' ').split(/\s+/).filter(Boolean);
+const stNorm = t => String(t).toLowerCase().replace(/\beveryday\b/g, 'every day').replace(/[^a-z0-9' ]/g, ' ').split(/\s+/).filter(Boolean);
 function stMatch(said, want){ const a = stNorm(said), b = stNorm(want); return b.filter(w => { const i = a.indexOf(w); if (i < 0) return false; a.splice(i, 1); return true; }).length / b.length; }
 function stEnd(){
   const s = ST.s, run = ++ST.run; stSet(s.id, 1, ST.ok); save(); SFX.win(); const r = rpInit();
   $('#sb').innerHTML = `<div class="sbTop"><button class="btn" id="sbBack">◀ 書架</button><b>${esc(s.t)}</b><span></span></div><div class="sbStar">${'⭐'.repeat(ST.ok)}<i>${'⭐'.repeat(3 - ST.ok)}</i></div><div style="text-align:center;font-weight:900">答對 ${ST.ok} / 3 題・🎟️ 今天 ${r.n} / ${RP_DAY} 點${tdDone() ? `<br>📅 今天的故事完成！這週 ${r.sd.length} / ${RP_WEEK} 個章` : ''}</div>
-    <div class="aiCard" style="margin-top:8px"><b>🎤 跟著唸一句（+1 點）</b><div class="sbSay">${esc(s.say)} <button class="mini" id="sbSs">🔊</button></div><button class="btn egg" id="sbMic" style="width:100%">🎤 按一下，跟著唸</button><div id="sbMr" class="small"></div></div>
+    <div class="aiCard" style="margin-top:8px"><b>🎤 跟著唸一句（${r.done['S' + s.id] ? '今天這篇拿過點了，可以再練' : r.n >= RP_DAY ? `今天 ${RP_DAY} 點拿滿了，唸對送 🪙 金幣` : '+1 點'}）</b><div class="sbSay">${esc(s.say)} <button class="mini" id="sbSs">🔊</button></div><button class="btn egg" id="sbMic" style="width:100%">🎤 按一下，跟著唸</button><div id="sbMr" class="small"></div></div>
     <div class="row"><button class="btn" id="sbAgain">🎧 再聽一次</button><button class="btn go" id="sbShelf">📖 選下一本</button></div>`;
   $('#sb').scrollTop = 0; $('#sbBack').onclick = $('#sbShelf').onclick = openShelf; $('#sbAgain').onclick = () => startStory(s.id); $('#sbSs').onclick = () => speak(s.say); speak(s.say);
   const mic = $('#sbMic'), out = $('#sbMr'); if (!SPR) { mic.classList.add('hidden'); out.textContent = '這個瀏覽器不能錄音，大聲跟著唸 3 次就好！（電腦的 Chrome 或 Edge 可以錄音）'; return; }
@@ -3139,7 +3141,7 @@ function stEnd(){
     R.onend = () => { ST.listening = false; if (ST.run === run) { mic.textContent = '🎤 再唸一次'; mic.classList.remove('on'); if (!got) out.textContent = '沒有聽到聲音，再唸一次看看'; } };
     try { R.start(); ST.listening = true; mic.textContent = '👂 我在聽…（唸完按一下）'; mic.classList.add('on'); } catch (e) { out.textContent = '沒辦法開始錄音'; } };
 }
-function stSaid(best, text){ const s = ST.s, ok = best >= .6; $('#sbMr').innerHTML = `我聽到：${esc(text)}<br><b style="color:${ok ? '#1f9c55' : '#d6336c'}">${best >= .9 ? '🌟 太棒了！' : ok ? '👍 唸得不錯！' : '再聽一次，慢慢唸，你可以的！'}</b>`; if (ok) { stSet(s.id, 2, 1); save(); addRp(1, '跟讀', 'S' + s.id); } }
+function stSaid(best, text){ const s = ST.s, ok = best >= .6; $('#sbMr').innerHTML = `我聽到：${esc(text)}<br><b style="color:${ok ? '#1f9c55' : '#d6336c'}">${best >= .9 ? '🌟 太棒了！' : ok ? '👍 唸得不錯！' : '再聽一次，慢慢唸，你可以的！'}</b>`; if (ok) { const r = rpInit(); $('#sbMr').innerHTML += `<br><span class="small">${r.done['S' + s.id] ? '（這篇今天已經拿過點數了）' : r.n >= RP_DAY ? `（今天 ${RP_DAY} 點拿滿了，改送金幣）` : '🎟️ +1 獎勵點！'}</span>`; stSet(s.id, 2, 1); save(); addRp(1, '跟讀', 'S' + s.id); } }
 /* ================= 📅 今天的任務：每天先聽一篇故事 ================= */
 // 今天的故事：已經開始的那一篇優先；不然選沒聽過的；都聽過就選星星少、沒跟讀、聽最少次的
 function tdOf(id){ const d = rpInit().done; return { L:!!d['L' + id], q:[0,1,2].filter(i => d['Q' + id + i]).length, S:!!d['S' + id] }; }
