@@ -362,7 +362,7 @@ html,body{background:#bfe4ff}
 .scSet{position:relative;overflow:hidden;text-align:left;background:#fff;color:var(--ink);border:3px solid #e2d9ff;border-radius:14px;padding:7px 10px 9px;font-family:inherit;font-size:15px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:6px}.scSet b{font-weight:900}.scSet span{font-weight:900;color:#7a55ee;white-space:nowrap}.scSet i{position:absolute;left:0;bottom:0;height:5px;background:#2fd17a}.scSet.done{border-color:#2fd17a}
 .scNote{background:rgba(255,255,255,.2);border-radius:14px;padding:8px 10px;font-size:14.5px;line-height:1.6;margin-top:10px}
 .scHp{position:relative;height:18px;background:rgba(0,0,0,.25);border-radius:9px;overflow:hidden;margin-bottom:6px}.scHp i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#ff5d8f,#ffb35c);transition:width .4s}.scHp span{position:relative;display:block;font-size:12px;line-height:18px;font-weight:900;padding-left:8px}
-.scTag{font-size:13.5px;font-weight:900;margin-bottom:4px}.scCard .scTag{color:#7a55ee}
+.scTag{font-size:13.5px;font-weight:900;margin-bottom:4px}.scEll{font-family:Arial,sans-serif;font-weight:bold;font-size:15px;color:#1d1640;background:#f3f0ff;border-left:4px solid #7a55ee;border-radius:6px;padding:5px 9px;margin:0 0 8px}.scTok.x{text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:#e0245e}.scCard .scTag{color:#7a55ee}
 .scCard{background:#fff;color:var(--ink);border-radius:18px;padding:10px 12px}
 .scQ{font-size:20px;font-weight:700;line-height:1.5;margin-bottom:8px}.scQ u{text-decoration-thickness:3px;color:#7a55ee}.scBl{display:inline-block;min-width:70px;border-bottom:3px solid #7a55ee}
 .scBox{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0;padding:8px;border:2px dashed #b9a6ff;border-radius:12px}
@@ -3620,9 +3620,44 @@ function scPlanBind(){
 }
 const scPaperNote = () => { const p = scPlanToday(); return p ? `<div class="scNow">🎮 今天的遊戲練完了！<b>現在拿出紙本練習卷：${esc(p.paper)}</b></div>` : ''; };
 
+/* ---------- 📘 ELL 講義原題：只出講義上的題目，標頁碼和講義的英文說明（IAN 對講義熟，換成別的題型會抗拒）---------- */
+const ELL_SAME = { mt:'A. Read each clue below. Then find the vocabulary word on the right that matches the clue.', qs:'Use a word from the box to answer each question. Then use the word in a sentence.', bb:'B. Choose two vocabulary words from the box above. Use each word in a sentence of your own.', ch:"Use the word chart to study this week's vocabulary words. (Context Sentence)" };
+const ELL_V = { d1:[1, 'A. Write each word next to its definition.'], d2:[8, 'A. Read each clue. Then write the vocabulary word that best fits the clue.'], d3:[16, ELL_SAME.mt], d4:[22, ELL_SAME.mt],
+  s1:[2, 'Use the context clues in each sentence to help you decide which vocabulary word fits best in the blank.'], s3:[15, ELL_SAME.ch], s5:[29, ELL_SAME.ch],
+  q4:[23, ELL_SAME.qs], q5:[30, ELL_SAME.qs], w2:[9, 'Finish each sentence using the vocabulary word provided.'],
+  m1:[1, 'B. Write two sentences. Use one vocabulary word in each sentence.'], m3:[16, ELL_SAME.bb], m4:[22, ELL_SAME.bb] };
+function ellOf(x){
+  if (x.src === 'own') return null;
+  if (x.sec === 'V') { const k = (x.id.match(/-([a-z0-9]+)$/) || [])[1], r = ELL_V[k + x.wk]; return r ? { pg:r[0], ins:r[1] } : null; }
+  const p = x.pg, q = x.q || '', t = {
+    6:'Read each sentence and circle the action verb. On the line, write past, present, or future.',
+    12:'Circle the present-tense verb in each sentence. Rewrite the sentence with the progressive form of the verb.',
+    21:x.rule === '加括號' ? 'B. Add parentheses where they are needed in each sentence.' : 'A. Read each sentence. Write the contraction for each set of underlined words.',
+    24:'Write the missing letter or letters. Then write the word and read it aloud.',
+    26:'Read each sentence and underline the linking verb. Write it on the line provided.',
+    10:x.t === 'ord' ? 'B. Write these spelling words in alphabetical order. Alphabetize them to the third letter.' : 'A. Fill in the missing letter of each word to form a spelling word.',
+    17:x.t === 'ch' ? 'A. Circle the spelling word in each row that rhymes with the word in bold type.' : 'B. Fill in the missing letter of each word to form a spelling word.',
+    18:/^S18-g/.test(x.id) ? 'A. Write the spelling word that belongs with the other words in each group.' : 'B. Write the spelling word that best completes each sentence.',
+    25:/ to ___/.test(q) ? 'A. An analogy is a statement that compares sets of words. Write the spelling word that best completes each analogy.' : 'B. Write the spelling word that matches each definition below.' }[p];
+  return t ? { pg:p, ins:t } : null;
+}
+function scEllSet(s){
+  if (!s) return s; if (s._ell) return s._ell;
+  const I0 = s.items || [], by = {}; I0.forEach(x => by[x.id] = x);
+  const items = I0.map(x => { const e = ellOf(x); return e ? Object.assign({}, x, { ell:e }) : null; }).filter(Boolean);
+  const box2 = (I0.find(x => x.id === 'V2-mistreated-d') || {}).box || [];
+  [['encouragement', 'support', 'The runners received shouts of support as they ran by the large crowd.', 'support（支持）≈ encouragement（鼓勵）'],
+   ['qualified', 'prepared', 'She had several years of experience and was prepared to do the job.', 'prepared（準備好的）≈ qualified（有資格、能勝任的）']].forEach(([w, v, q, zh]) => items.push({ id:`V2-${w}-x8`, sec:'V', wk:2, t:'x8', q, v, a:[w], box:box2, src:'作業本', zh:zh + '：意思一樣，所以把 ' + v + ' 劃掉，換成 ' + w + '。',
+    ell:{ pg:8, ins:'B. Read the sentences below. Then edit them by crossing out the word that can be substituted with a vocabulary word. Write that word on the line.' } }));
+  items.filter(x => /-q$/.test(x.id)).forEach(x => { const w = x.a[0], m = by[`V${x.wk}-${w}-m`], n = by[`V${x.wk}-${w}-n`]; if (!m) return; const id = x.id.replace(/-q$/, '-qs'); x.chainTo = id;
+    items.push(Object.assign({}, m, { id, q:'', chain:1, mine:1, ex:n ? n.q.replace(/_{3,}/, w) : '', zh:`接著上一題：用 ${w} 寫一個完整的句子。`, ell:{ pg:x.ell.pg, ins:'Then use the word in a sentence.' } })); });
+  return s._ell = Object.assign({}, s, { items });
+}
+function scChain(list){ const I = SC.set.items; return list.flatMap(x => { const c = x.chainTo && I.find(y => y.id === x.chainTo); return c && !list.includes(c) ? [x, c] : [x]; }); }
+
 /* ---------- 選單 ---------- */
 function openSchool(){
-  const s = SC.set = SC.sets[0]; if (!s) return toast('美語班還沒開放喔');
+  const s = SC.set = scEllSet(SC.sets[0]); if (!s) return toast('美語班還沒開放喔');
   SFX.click(); stStop && stStop(); hideAll(); active = scS; G.mode = 'school'; G.locked = true; scD(); scMicStop();
   scKid.refresh(); scKid.place(-4.5, 0, 0, 1.1); SC.bossHp = 1; SC.boss.rotation.z = 0; scBoard(s.board || 'FINAL EXAM'); walkIn(scS, () => scKid.g.position, 1.2);
   $('#sc').classList.remove('hidden'); ddWear(); scMenu();
@@ -3673,10 +3708,10 @@ function scStart(mode, sec, key){
   const cur = scCurGet(); if (cur && cur.m === mode && (mode !== 'set' || cur.k === sec + key)) return scResume(cur);
   const I = SC.set.items; let list; SC.setKey = mode === 'set' ? sec + key : '';
   if (mode === 'exam') { const take = (f, n) => shuffle(I.filter(f)).slice(0, n);
-    list = [].concat(take(x => x.sec === 'V' && x.t === 'voc', 9), take(x => x.sec === 'V' && x.t === 'sen' && !x.mine, 1), take(x => x.sec === 'G', 8), take(x => x.sec === 'S' && x.t !== 'ord', 7)); }
-  else if (mode === 'set') list = scPick(I.filter(x => x.sec === sec && (sec === 'V' ? x.wk === key : x.pg === key)), 10);
+    list = [].concat(take(x => x.sec === 'V' && x.t === 'voc' && !x.chainTo, 7), take(x => x.chainTo, 1), take(x => x.sec === 'V' && x.t === 'sen' && !x.mine, 1), take(x => x.sec === 'G', 8), take(x => x.sec === 'S' && x.t !== 'ord', 7)); }
+  else if (mode === 'set') list = scPick(I.filter(x => !x.chain && x.sec === sec && (sec === 'V' ? x.wk === key : x.pg === key)), 10);
   else { const used = {}; list = []; ['V','V','V','V','V','G','G','G','G','S','S','S'].forEach(s => { const x = scPick(I.filter(y => y.sec === s && !used[y.id] && !y.mine), 1)[0]; if (x) { used[x.id] = 1; list.push(x); } }); list = shuffle(list); }
-  Object.assign(SC, { mode, list, i:-1, ok:0, n:0, earned:0, again:{}, wrong:[], bossHp:1 }); SC.boss.rotation.z = 0; G.combo = 0;
+  list = scChain(list); Object.assign(SC, { mode, list, i:-1, ok:0, n:0, earned:0, again:{}, wrong:[], bossHp:1 }); SC.boss.rotation.z = 0; G.combo = 0;
   scNext();
 }
 function scNext(){
@@ -3685,13 +3720,14 @@ function scNext(){
   SC.step = 0; SC.picked = []; SC.done = false; SC.senTry = 0; G.locked = false; scCurSave(); save(); clearTimeout(SC.idleT); SC.hinted = false;
   const head = `<div class="scTop"><button class="mini" id="scBack">⬅ 回美語班</button><b>${exam ? '👾 期末模擬考' : SC.mode === 'daily' ? '📝 今日特訓' : '📚 練習'}</b><span class="scProg">${SC.i + 1}/${SC.list.length}　🪙 ${SC.earned}${G.combo > 1 ? '　🔥' + G.combo : ''}</span><span class="scEn">${ddBar()}</span></div>
     <div class="scHp"><i style="width:${Math.round(SC.bossHp * 100)}%"></i><span>期末魔王</span></div>
-    <div class="scTag">${SC_SEC[it.sec][0]} ${it.sec === 'V' ? 'Week ' + it.wk : 'p.' + it.pg}${it.rule ? '・' + esc(it.rule) : ''}${it.src === 'own' ? '' : '・作業本'}</div>`;
+    <div class="scTag">📘 ELL p.${it.ell ? it.ell.pg : it.pg || ''}　${SC_SEC[it.sec][0]}${it.sec === 'V' ? ' Week ' + it.wk : ''}</div>${it.ell ? `<div class="scEll">${esc(it.ell.ins)}</div>` : ''}`;
   let body = '';
   const sayBtn = t => `<button class="mini scSay" data-say="${esc(t)}">🔊</button>`;
   if (it.t === 'voc') body = `<div class="scQ">${scBlank(it.q)} ${sayBtn(it.q)}</div><div class="scBox">${it.box.map(w => `<button class="scW${typeIt ? ' ro' : ''}" data-w="${esc(w)}">${esc(w)}</button>`).join('')}</div>` + (typeIt ? '<div class="small">📌 先把整個句子讀完，想想框框裡哪個字放進空格<b>意思才通</b>，再把它拼出來</div>' + scInput('寫出單字') : '<div class="small">📌 先把整個句子讀完，想想空格放哪個字<b>意思才通</b>，再點那個字（下次要自己拼）</div>');
   else if (it.t === 'ty') body = `<div class="scQ">${scBlank(it.q.replace(/\[(.+?)\]/, '<u>$1</u>'), 1)} ${it.say ? sayBtn(it.say) : ''}</div><div class="small">${it.rule === '縮寫' ? '把底線的字寫成縮寫' : it.rule === '複數' ? '寫出複數' : '按 🔊 聽，寫出完整的字'}</div>` + scInput('');
   else if (it.t === 'rw') body = `<div class="scQ">${esc(it.q)} ${sayBtn(it.q)}</div><div class="small">${it.rule === '加括號' ? '在需要的地方加上括號 ( )，寫出整句' : '改成進行式（am／is／are＋ing），寫出整句'}</div>` + scInput('寫出整個句子', 1);
   else if (it.t === 'verb' || it.t === 'tap') body = `<div class="small">${it.t === 'verb' ? '① 點出句子裡的<b>動作動詞</b>' : '點出句子裡的<b>連綴動詞</b>（linking verb）'}</div><div class="scToks">${it.q.split(' ').map((w, i) => `<button class="scTok" data-i="${i}">${esc(w)}</button>`).join('')}</div><div id="scStep2"></div>`;
+  else if (it.t === 'x8') body = `<div class="scBox">${it.box.map(w => `<span class="scW ro">${esc(w)}</span>`).join('')}</div><div class="small">① 點句子裡<b>可以換成框框單字的那個字</b>，把它劃掉</div><div class="scToks">${it.q.split(' ').map((w, i) => `<button class="scTok" data-i="${i}">${esc(w)}</button>`).join('')}</div><div id="scStep2"></div>`;
   else if (it.t === 'ch') body = `<div class="scQ">${esc(it.q)} ${it.say ? sayBtn(it.say) : ''}</div><div class="scOpts">${shuffle(it.o).map(o => `<button class="btn scO" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
   else if (it.t === 'ord') body = `<div class="scQ">${esc(it.q)}</div><div class="scLine" id="scLine"></div><div class="scBox">${shuffle(it.o).map(w => `<button class="scW" data-w="${esc(w)}">${esc(w)}</button>`).join('')}</div><button class="mini" id="scOrdClr">↩️ 重排</button>`;
   else if (it.t === 'sen') body = `<div class="scQ">${it.q ? esc(it.q) + ' …' : `用 <b>${esc(it.word)}</b> 自己造一個句子`}</div><div class="small">${it.q ? `📌 <b>接句子</b>（不是填空）：開頭已經寫好了，用 <b>${esc(it.word)}</b> 把這句話<b>接下去寫完</b>，最後加句點。` : '開頭大寫、最後加句點，至少 6 個字'}</div>` + scInput(it.q ? '接著寫…' : 'Write your sentence.', 1) + `<div id="scAiS"></div>`;
@@ -3700,7 +3736,7 @@ function scNext(){
   document.querySelectorAll('#scIn .scSay').forEach(b => b.onclick = () => speak(b.dataset.say));
   if (it.t === 'voc' && !typeIt) document.querySelectorAll('#scIn .scW').forEach(b => b.onclick = () => scAnswer(b.dataset.w));
   if (it.t === 'ch') document.querySelectorAll('#scIn .scO').forEach(b => b.onclick = () => scAnswer(b.dataset.o));
-  if (it.t === 'verb' || it.t === 'tap') document.querySelectorAll('#scIn .scTok').forEach(b => b.onclick = () => scTap(b));
+  if (it.t === 'verb' || it.t === 'tap' || it.t === 'x8') document.querySelectorAll('#scIn .scTok').forEach(b => b.onclick = () => scTap(b));
   if (it.t === 'ord') { document.querySelectorAll('#scIn .scW').forEach(b => b.onclick = () => { if (SC.done) return; b.classList.add('hidden'); SC.picked.push(b.dataset.w); $('#scLine').textContent = SC.picked.join(' → '); if (SC.picked.length === it.o.length) scAnswer(SC.picked); }); $('#scOrdClr').onclick = () => { if (SC.done) return; SC.picked = []; $('#scLine').textContent = ''; document.querySelectorAll('#scIn .scW').forEach(b => b.classList.remove('hidden')); }; }
   const inp = $('#scInp'); if (inp) { inp.onpaste = e => e.preventDefault(); inp.ondrop = e => e.preventDefault(); inp.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); scSubmit(); } }; $('#scGo').onclick = scSubmit; setTimeout(() => { try { inp.focus({ preventScroll:true }); } catch (e) {} }, 50); }
   $('#scNx').onclick = scNext; scHint();
@@ -3712,7 +3748,7 @@ function scInput(ph, wide){ return `<div class="scInRow">${wide ? `<textarea id=
 const SC_HOW = { voc:'把句子讀完，找空格前後的線索字，想想哪個字放進去意思才通。不確定時，先把每個字的意思想一遍，不要用刪去法照順序猜。',
   ty:'看清楚題目要你寫什麼（縮寫、複數、完整的字），寫完再一個字母一個字母檢查。', rw:'把整句重寫：am／is／are＋動詞 ing，開頭大寫、最後加句點。',
   verb:'動作動詞＝真的在做的動作（run、cries）。will＋動作＝future、有 ed 或過去式＝past、現在的樣子＝present。', tap:'連綴動詞不是動作，是把主詞和後面的形容詞連起來（is、was、seems、looks、feels）。',
-  ch:'唸唸看，押韻就是最後的聲音一樣。', ord:'先看第一個字母，一樣的話看第二個，再一樣就看第三個。', sen:'句子要有「誰＋做什麼」，用到題目的單字，開頭大寫、最後加句點。' };
+  ch:'唸唸看，押韻就是最後的聲音一樣。', x8:'一個字一個字讀，找哪個字的意思跟框框裡的單字一樣（例如 support＝encouragement），劃掉它，再寫出那個單字。', ord:'先看第一個字母，一樣的話看第二個，再一樣就看第三個。', sen:'句子要有「誰＋做什麼」，用到題目的單字，開頭大寫、最後加句點。' };
 function scHint(){ if (SC.mode === 'exam') return; scIdleArm(); }
 function scIdleArm(){ clearTimeout(SC.idleT); if (SC.mode === 'exam' || SC.hinted) return; SC.idleT = setTimeout(scIdle, 25000); }
 function scIdle(){
@@ -3735,6 +3771,9 @@ function scTap(b){
     if (w.toLowerCase() === 'will' && it.t === 'verb') return toast('will 是幫手（helping verb），點它後面真正的動作！', 2600);
     document.querySelectorAll('#scIn .scTok').forEach(x => x.classList.remove('on')); b.classList.add('on');
     if (it.t === 'tap') return scAnswer(w);
+    if (it.t === 'x8') { if (w.toLowerCase() !== it.v) return scAnswer(w, [false, `要劃掉的是 <b>${esc(it.v)}</b>，它可以換成 <b>${esc(it.a[0])}</b>`]);
+      SC.step = 1; b.classList.add('ok', 'x'); $('#scStep2').innerHTML = `<div class="small" style="margin-top:8px">② <b>${esc(w)}</b> 可以換成框框裡的哪個單字？寫在線上</div>` + scInput('寫出單字');
+      const inp = $('#scInp'); inp.onpaste = e => e.preventDefault(); inp.ondrop = e => e.preventDefault(); inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); scSubmit(); } }; $('#scGo').onclick = scSubmit; inp.addEventListener('input', scIdleArm); try { inp.focus({ preventScroll:true }); } catch (e) {} return; }
     if (w.toLowerCase() !== it.v.toLowerCase()) return scAnswer(w);
     SC.step = 1; b.classList.add('ok'); $('#scStep2').innerHTML = `<div class="small" style="margin-top:8px">② <b>${esc(w)}</b> 是什麼時態？</div><div class="scOpts">${it.o.map(o => `<button class="btn scO" data-o="${o}">${o}</button>`).join('')}</div>`;
     document.querySelectorAll('#scStep2 .scO').forEach(x => x.onclick = () => scAnswer(x.dataset.o));
@@ -3766,7 +3805,7 @@ function scAnswer(v, forced){
   if (ok) { SC.ok++; G.combo++; const g = Math.round(coinGain() / 2); D.coins += g; SC.earned += g; SFX.coin(G.combo); scKid.jump = .6; scShoot(true); }
   else { G.combo = 0; SFX.hurt(); scShoot(false); SC.wrong.push(it); if (!exam && !SC.again[it.id] && SC.list.length - SC.i > 1) { SC.again[it.id] = 1; SC.list.splice(Math.min(SC.list.length, SC.i + 3), 0, it); } }
   SC.bossHp = Math.max(0, 1 - SC.ok / Math.max(1, SC.list.length - Object.keys(SC.again).length)); if (ok) ddGain(1); scCurSave(); save();
-  const ans = it.t === 'verb' ? `${it.v}（${it.a[0]}）` : it.t === 'tap' ? it.v : it.t === 'ord' ? it.a.join(' → ') : it.a[0];
+  const ans = it.t === 'x8' ? `劃掉 ${it.v} → ${it.a[0]}` : it.t === 'verb' ? `${it.v}（${it.a[0]}）` : it.t === 'tap' ? it.v : it.t === 'ord' ? it.a.join(' → ') : it.a[0];
   const good = (it.t === 'verb' ? [it.v, it.a[0]] : it.t === 'tap' ? [it.v] : it.t === 'ord' ? [] : [ok && typeof v === 'string' && it.a.some(x => scWord(x) === scWord(v)) ? v : it.a[0]]).map(scWord);   // 只標一個：答對標自己選的，答錯標作業本答案
   document.querySelectorAll('#scIn .scW,#scIn .scO,#scIn .scTok').forEach(b => { const t = scWord((b.dataset.w || b.dataset.o || b.textContent).replace(/[.,!?]+$/, '')); if (good.includes(t)) b.classList.add('ok'); });
   $('#scRes').innerHTML = exam ? `<div class="qbox"><b>${ok ? '✅' : '❌'}</b> 已作答，考完再一起看答案</div>`
@@ -4057,11 +4096,15 @@ function scReadDone(r){
 }
 
 /* ---------- 📄 整頁模擬考：跟紙本一樣整頁寫完再交卷（期中考就是講義原頁重考） ---------- */
-const SC_SHEET_TIP = { voc:'看框框裡的字，寫在空格上', ty:'寫出答案', rw:'寫出整個句子', verb:'寫出動作動詞，再選時態', tap:'寫出連綴動詞', ch:'選出押韻的字', ord:'照 ABC 順序寫', sen:'把句子寫完（大寫、句點）' };
+const SC_SHEET_TIP = { x8:'找出可以換掉的字，寫出換上去的單字', voc:'看框框裡的字，寫在空格上', ty:'寫出答案', rw:'寫出整個句子', verb:'寫出動作動詞，再選時態', tap:'寫出連綴動詞', ch:'選出押韻的字', ord:'照 ABC 順序寫', sen:'把句子寫完（大寫、句點）' };
 function scSheets(){
-  const I = SC.set.items, out = [];
-  [1,2,3,4,5].forEach(w => { const mine = I.filter(x => x.sec === 'V' && x.wk === w && x.mine); out.push({ key:'V' + w, name:`Vocabulary Week ${w}`, items:I.filter(x => x.sec === 'V' && x.wk === w && !x.mine && (/-(d|q)$/.test(x.id) || (/-[sw]$/.test(x.id) && x.src === '作業本'))).sort((a, b) => 'dsqw'.indexOf(a.id.slice(-1)) - 'dsqw'.indexOf(b.id.slice(-1))).concat(mine.slice(0, 2)) }); });
-  ['G','S'].forEach(sec => [...new Set(I.filter(x => x.sec === sec).map(x => x.pg))].sort((a, b) => a - b).forEach(p => out.push({ key:sec + p, name:`${SC_SEC[sec][1]} p.${p} ${SC_RULE[p] || ''}`, items:I.filter(x => x.sec === sec && x.pg === p && x.src === '作業本') })));
+  const I = SC.set.items, out = [], V = (w, k) => I.filter(x => x.sec === 'V' && x.wk === w && new RegExp('-' + k + '$').test(x.id));
+  const pg = (p, name, items) => { if (items.length) out.push({ key:'E' + p, name:`ELL p.${p}　${name}`, items }); };
+  pg(1, 'Vocabulary（Week 1 定義＋造句）', V(1, 'd').concat(V(1, 'm').slice(0, 2))); pg(2, 'Vocabulary（Week 1 蘋果園故事）', V(1, 's'));
+  pg(8, 'Vocabulary（Week 2 線索＋劃掉換字）', V(2, 'd').concat(V(2, 'x8'))); pg(9, 'Vocabulary（Week 2 接句子）', V(2, 'w'));
+  pg(16, 'Vocabulary（Week 3 連線＋造句）', V(3, 'd').concat(V(3, 'm').slice(0, 2))); pg(22, 'Vocabulary（Week 4 連線＋造句）', V(4, 'd').concat(V(4, 'm').slice(0, 2)));
+  pg(23, 'Vocabulary（Week 4 回答＋造句）', scChain(V(4, 'q'))); pg(30, 'Vocabulary（Week 5 回答＋造句）', scChain(V(5, 'q')));
+  ['G','S'].forEach(sec => [...new Set(I.filter(x => x.sec === sec).map(x => x.pg))].sort((a, b) => a - b).forEach(p => out.push({ key:sec + p, name:`ELL p.${p}　${SC_SEC[sec][1]} ${SC_RULE[p] || ''}`, items:I.filter(x => x.sec === sec && x.pg === p) })));
   return out;
 }
 function scSheetMenu(){
